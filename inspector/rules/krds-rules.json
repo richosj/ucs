@@ -1,0 +1,882 @@
+[
+  {
+    "id": "KRDS-INPUT-NAME",
+    "title": "텍스트 입력 필드의 접근 가능한 이름",
+    "category": "접근성",
+    "level": "required",
+    "source": {
+      "title": "디지털 정부서비스 UI/UX 가이드라인",
+      "version": "2025.08",
+      "url": "https://www.mois.go.kr/frt/bbs/type001/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000045&nttId=120220",
+      "section": "컴포넌트 / 입력 / 텍스트 입력 필드 / 접근성 03",
+      "pages": "695"
+    },
+    "appliesWhen": "현재 보조기술 트리에 노출된 한 줄 텍스트 입력 필드",
+    "method": "Chromium이 계산한 이름의 출처가 연결된 label, title, aria-label, aria-labelledby 중 하나인지 확인. placeholder 단독은 미충족."
+  },
+  {
+    "id": "KRDS-TEXTAREA-NAME",
+    "title": "텍스트 영역의 접근 가능한 이름",
+    "category": "접근성",
+    "level": "required",
+    "source": {
+      "title": "디지털 정부서비스 UI/UX 가이드라인",
+      "version": "2025.08",
+      "url": "https://www.mois.go.kr/frt/bbs/type001/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000045&nttId=120220",
+      "section": "컴포넌트 / 입력 / 텍스트 영역 / 접근성 02",
+      "pages": "684"
+    },
+    "appliesWhen": "현재 보조기술 트리에 노출된 여러 줄 입력 영역",
+    "method": "Chromium이 계산한 이름과 문서가 허용한 네 가지 이름 제공 방식을 확인."
+  },
+  {
+    "id": "KRDS-SELECT-NAME",
+    "title": "셀렉트의 접근 가능한 이름",
+    "category": "접근성",
+    "level": "required",
+    "source": {
+      "title": "디지털 정부서비스 UI/UX 가이드라인",
+      "version": "2025.08",
+      "url": "https://www.mois.go.kr/frt/bbs/type001/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000045&nttId=120220",
+      "section": "컴포넌트 / 선택 / 셀렉트 / 접근성 01",
+      "pages": "556"
+    },
+    "appliesWhen": "현재 보조기술 트리에 노출된 네이티브 select 및 식별 가능한 사용자 정의 셀렉트",
+    "method": "Chromium이 계산한 이름과 문서가 허용한 네 가지 이름 제공 방식을 확인."
+  },
+  {
+    "id": "KRDS-CHECKBOX-NAME",
+    "title": "체크박스의 접근 가능한 이름",
+    "category": "접근성",
+    "level": "required",
+    "source": {
+      "title": "디지털 정부서비스 UI/UX 가이드라인",
+      "version": "2025.08",
+      "url": "https://www.mois.go.kr/frt/bbs/type001/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000045&nttId=120220",
+      "section": "컴포넌트 / 선택 / 체크박스 / 접근성 05",
+      "pages": "549"
+    },
+    "appliesWhen": "현재 보조기술 트리에 노출된 체크박스",
+    "method": "Chromium이 계산한 이름과 문서가 허용한 네 가지 이름 제공 방식을 확인."
+  },
+  {
+    "id": "KRDS-RADIO-NAME",
+    "title": "라디오 버튼의 접근 가능한 이름",
+    "category": "접근성",
+    "level": "required",
+    "source": {
+      "title": "디지털 정부서비스 UI/UX 가이드라인",
+      "version": "2025.08",
+      "url": "https://www.mois.go.kr/frt/bbs/type001/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000045&nttId=120220",
+      "section": "컴포넌트 / 선택 / 라디오 버튼 / 접근성 05",
+      "pages": "536"
+    },
+    "appliesWhen": "현재 보조기술 트리에 노출된 라디오 버튼",
+    "method": "Chromium이 계산한 이름과 문서가 허용한 네 가지 이름 제공 방식을 확인."
+  },
+  {
+    "id": "KRDS-BUTTON-NAME",
+    "title": "버튼의 접근 가능한 이름",
+    "category": "접근성",
+    "level": "required",
+    "source": {
+      "title": "디지털 정부서비스 UI/UX 가이드라인",
+      "version": "2025.08",
+      "url": "https://www.mois.go.kr/frt/bbs/type001/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000045&nttId=120220",
+      "section": "컴포넌트 / 액션 / 버튼 / 접근성 01",
+      "pages": "518"
+    },
+    "appliesWhen": "현재 보조기술 트리에 노출된 버튼",
+    "method": "Chromium이 계산한 버튼 이름의 공란 여부를 확인. 텍스트, 이미지 대체 텍스트, ARIA 등 유효한 방법을 허용.",
+    "limitations": "이름이 기능을 올바르게 설명하는지는 03에 따라 사람이 확인."
+  },
+  {
+    "id": "KRDS-BUTTON-FOCUS-VISIBLE",
+    "title": "버튼 키보드 초점의 시각적 표시",
+    "category": "접근성",
+    "level": "required",
+    "source": {
+      "title": "디지털 정부서비스 UI/UX 가이드라인",
+      "version": "2025.08",
+      "url": "https://www.mois.go.kr/frt/bbs/type001/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000045&nttId=120220",
+      "section": "컴포넌트 / 액션 / 버튼 / 접근성 05",
+      "pages": "519"
+    },
+    "appliesWhen": "PC 화면에 표시된 활성 버튼. 접근성 역할이 탭인 요소는 탭 기준에 해당.",
+    "method": "키보드 모드에서 버튼에 초점을 두고 초점 전후 화면 픽셀을 비교. 일반적인 외곽선의 변화와 3:1 대비를 확인하고, 초점 중 표시 변화가 없는 위치를 판정에 기록.",
+    "limitations": "화면 내 버튼 최대 8개에서 측정. 화면 밖·가림·전환 효과·복합 초점 표시는 검토 필요. 버튼의 실제 Tab 순서와 실행은 별도 확인."
+  },
+  {
+    "id": "KRDS-IMAGE-ALT",
+    "title": "이미지 대체 텍스트 제공",
+    "category": "접근성",
+    "level": "required",
+    "source": {
+      "title": "디지털 정부서비스 UI/UX 가이드라인",
+      "version": "2025.08",
+      "url": "https://www.mois.go.kr/frt/bbs/type001/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000045&nttId=120220",
+      "section": "컴포넌트 / 레이아웃·표현 / 이미지 / 사용성 03 및 접근성 01",
+      "pages": "420, 422"
+    },
+    "appliesWhen": "현재 화면의 HTML 이미지",
+    "method": "값 있는 ALT는 제공 여부 확인. ALT 공란·누락을 구분하고, 공란이면서 장식 역할이 명시된 경우 예외. 설명 또는 이미지 목적을 확인해야 하는 경우 검토.",
+    "limitations": "대체 문구의 내용, 인접 설명의 타당성, CSS 배경 이미지 및 SVG는 자동 확정하지 않음."
+  },
+  {
+    "id": "KRDS-TEXT-CONTRAST",
+    "title": "일반 화면의 글자 명도 대비",
+    "category": "스타일",
+    "level": "required",
+    "source": {
+      "title": "디지털 정부서비스 UI/UX 가이드라인",
+      "version": "2025.08",
+      "url": "https://www.mois.go.kr/frt/bbs/type001/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000045&nttId=120220",
+      "section": "디자인 스타일 / 타이포그래피 / 글자 색상 / AA 최소",
+      "pages": "122"
+    },
+    "appliesWhen": "일반 모드에서 표시된 인쇄용이 아닌 웹 텍스트",
+    "method": "글자색과 단색 배경의 상대 휘도비를 계산하고 반투명 색상을 합성. 별도 배경 레이어가 겹치거나 배경이 복합적인 경우 Chromium 캡처에서 글자 아래 실제 배경을 분리해 측정. 일반 4.5:1, 24px 이상 또는 굵은 18.66px 이상 3:1.",
+    "limitations": "초기 화면의 분리 가능한 HTML 텍스트를 픽셀로 보조 측정. 화면 밖, 움직이는 배경, 글자와 배경이 분리되지 않는 경우 또는 픽셀값이 기준 경계에 있는 경우는 검토. 123쪽의 선명한 화면 모드는 별도 기준 적용."
+  },
+  {
+    "id": "KRDS-BADGE-CONTRAST",
+    "title": "배지 텍스트 명도 대비",
+    "category": "스타일",
+    "level": "required",
+    "source": {
+      "title": "디지털 정부서비스 UI/UX 가이드라인",
+      "version": "2025.08",
+      "url": "https://www.mois.go.kr/frt/bbs/type001/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000045&nttId=120220",
+      "section": "컴포넌트 / 레이아웃·표현 / 배지 / 접근성 02",
+      "pages": "404"
+    },
+    "appliesWhen": "공식 Kit의 krds-badge로 식별한 화면 내 배지",
+    "method": "글자와 배지 배경의 대비를 크기에 관계없이 4.5:1로 비교.",
+    "limitations": "단색 계산 또는 캡처로 글자와 배경을 분리할 수 있을 때 확정. 키트 표식 없는 배지는 탐지 범위 밖."
+  },
+  {
+    "id": "KRDS-FONT-PROFILE",
+    "title": "표준형·확장형 서체 적용",
+    "category": "스타일",
+    "level": "review",
+    "source": {
+      "title": "디지털 정부서비스 UI/UX 가이드라인",
+      "version": "2025.08",
+      "url": "https://www.mois.go.kr/frt/bbs/type001/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000045&nttId=120220",
+      "section": "디자인 스타일 / 디자인 스타일 소개 및 타이포그래피 / 서체·기본 사이즈",
+      "pages": "66–68, 103, 107"
+    },
+    "appliesWhen": "기관의 적용 유형과 본문을 알아야 하는 경우",
+    "method": "본문·제목 표본에서 계산된 첫 번째 서체와 Pretendard GOV 웹폰트 로드 여부를 확인.",
+    "limitations": "기관 유형, 전체 본문 적용 및 예외는 별도 확인. CSS 선언과 웹폰트 로드는 모든 글리프의 실제 서체를 보증하지 않음."
+  },
+  {
+    "id": "KRDS-MASTHEAD-SKIP",
+    "title": "공식 배너 앞 건너뛰기 링크",
+    "category": "구조",
+    "level": "required",
+    "source": {
+      "title": "디지털 정부서비스 UI/UX 가이드라인",
+      "version": "2025.08",
+      "url": "https://www.mois.go.kr/frt/bbs/type001/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000045&nttId=120220",
+      "section": "컴포넌트 / 아이덴티티 / 공식 배너 / 접근성 01",
+      "pages": "226"
+    },
+    "appliesWhen": "공식 배너가 제공된 화면. 배너 제공은 중앙행정기관과 지방자치단체 적용 기준이며 공공기관은 선택(15–17쪽).",
+    "method": "공식 배너 표준 문구를 찾아 배너 앞에 있는 건너뛰기 링크의 제공과 배치를 정적으로 확인.",
+    "limitations": "배너 적용 여부나 실제 탐색 순서가 불확실하면 검토. 이동 대상과 초점은 261쪽의 별도 항목에 기록."
+  },
+  {
+    "id": "KRDS-SKIP-TARGET",
+    "title": "건너뛰기 링크의 이동 대상",
+    "category": "구조",
+    "level": "review",
+    "source": {
+      "title": "디지털 정부서비스 UI/UX 가이드라인",
+      "version": "2025.08",
+      "url": "https://www.mois.go.kr/frt/bbs/type001/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000045&nttId=120220",
+      "section": "컴포넌트 / 탐색 / 건너뛰기 링크 / 접근성 03",
+      "pages": "261"
+    },
+    "appliesWhen": "초기 화면에서 건너뛰기 링크를 식별한 경우",
+    "method": "URL 조각이 가리키는 같은 문서의 대상 요소를 확인. 본문 바로가기가 메뉴·헤더 등 본문 밖 영역을 가리키는지 확인.",
+    "limitations": "동작에 앞서 확인하는 보조 항목이며 준수율에는 반영하지 않음."
+  },
+  {
+    "id": "KRDS-SKIP-DESTINATION",
+    "title": "본문 바로가기 키보드 동작",
+    "category": "구조",
+    "level": "required",
+    "source": {
+      "title": "디지털 정부서비스 UI/UX 가이드라인",
+      "version": "2025.08",
+      "url": "https://www.mois.go.kr/frt/bbs/type001/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000045&nttId=120220",
+      "section": "컴포넌트 / 탐색 / 건너뛰기 링크 / 접근성 03",
+      "pages": "261"
+    },
+    "appliesWhen": "초기 화면에서 건너뛰기 링크 후보를 확인한 경우",
+    "method": "Tab·Enter 후 목적지 노출과 초점·스크롤 변화를 확인. 조각 링크 이동 후 문서 자체에 초점이 있을 때는 다음 Tab으로 본문 진입 확인. 대상 ID가 없어도 Enter로 이동하지 않고 다음 Tab이 헤더·탐색 영역에 머무는지 확인.",
+    "limitations": "첫 본문 바로가기의 초기 Tab 최대 8회, Enter 뒤 약 0.8초 이내 관찰. 기본 조각 링크의 다음 Tab 진입은 탐색 시작점 이동을 확인하는 간접 증거. 본문·스크립트 이동이 불명확하면 검토 필요. 스크린리더는 별도 확인."
+  },
+  {
+    "id": "KRDS-TAB-STATE",
+    "title": "탭의 선택 상태 제공",
+    "category": "컴포넌트",
+    "level": "required",
+    "source": {
+      "title": "디지털 정부서비스 UI/UX 가이드라인",
+      "version": "2025.08",
+      "url": "https://www.mois.go.kr/frt/bbs/type001/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000045&nttId=120220",
+      "section": "컴포넌트 / 레이아웃·표현 / 탭 / 접근성 04",
+      "pages": "456"
+    },
+    "appliesWhen": "정적 DOM에서 식별되는 탭 목록",
+    "method": "선택된 탭의 aria-selected=true, 또는 문서 예시와 같은 title 상태 문구를 확인. 명확한 대안의 의미는 검토."
+  },
+  {
+    "id": "KRDS-TAB-RELATION",
+    "title": "탭과 패널의 역할 및 연결",
+    "category": "구조",
+    "level": "required",
+    "source": {
+      "title": "디지털 정부서비스 UI/UX 가이드라인",
+      "version": "2025.08",
+      "url": "https://www.mois.go.kr/frt/bbs/type001/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000045&nttId=120220",
+      "section": "컴포넌트 / 레이아웃·표현 / 탭 / 접근성 05",
+      "pages": "457"
+    },
+    "appliesWhen": "정적 DOM에서 식별되는 탭·탭 목록",
+    "method": "tablist, tab, tabpanel 역할과 고유 ID, aria-controls 대상 및 패널의 aria-labelledby 역참조를 확인."
+  },
+  {
+    "id": "KRDS-TAB-ACTION",
+    "title": "탭 키보드 전환 동작",
+    "category": "컴포넌트",
+    "level": "review",
+    "source": {
+      "title": "디지털 정부서비스 UI/UX 가이드라인",
+      "version": "2025.08",
+      "url": "https://www.mois.go.kr/frt/bbs/type001/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000045&nttId=120220",
+      "section": "컴포넌트 / 레이아웃·표현 / 탭 / 상호작용 가이드라인",
+      "pages": "458"
+    },
+    "appliesWhen": "초기 화면에서 탭과 연결된 두 패널의 상태를 확인할 수 있는 경우",
+    "method": "탭 조작부에 초점을 두고 실제 Enter를 보낸 뒤 선택 상태와 두 패널의 노출 변화를 비교.",
+    "limitations": "탭 한 쌍의 실행 확인이며 전체 순서·스크린리더·전 화면을 판정하지 않음. 준수율 제외."
+  },
+  {
+    "id": "KRDS-ACCORDION-ROLE",
+    "title": "아코디언 헤더의 버튼 역할",
+    "category": "컴포넌트",
+    "level": "required",
+    "source": {
+      "title": "디지털 정부서비스 UI/UX 가이드라인",
+      "version": "2025.08",
+      "url": "https://www.mois.go.kr/frt/bbs/type001/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000045&nttId=120220",
+      "section": "컴포넌트 / 레이아웃·표현 / 아코디언 / 접근성 03",
+      "pages": "414"
+    },
+    "appliesWhen": "공식 Kit의 accordion-header에 속한 헤더 조작부",
+    "method": "button 또는 role=button인지 확인.",
+    "limitations": "사용자 정의 아코디언과 정적 상태에서 식별되지 않는 헤더는 검토."
+  },
+  {
+    "id": "KRDS-DISCLOSURE-STATE",
+    "title": "디스클로저 확장·축소 상태",
+    "category": "컴포넌트",
+    "level": "required",
+    "source": {
+      "title": "디지털 정부서비스 UI/UX 가이드라인",
+      "version": "2025.08",
+      "url": "https://www.mois.go.kr/frt/bbs/type001/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000045&nttId=120220",
+      "section": "컴포넌트 / 레이아웃·표현 / 디스클로저 / 접근성 02",
+      "pages": "385"
+    },
+    "appliesWhen": "공식 Kit의 디스클로저 조작부",
+    "method": "유효한 aria-expanded 또는 상태를 나타내는 title을 확인. 세부 동작은 제외."
+  },
+  {
+    "id": "KRDS-MODAL-ORDER",
+    "title": "모달의 X 닫기 버튼 마크업 순서",
+    "category": "구조",
+    "level": "required",
+    "source": {
+      "title": "디지털 정부서비스 UI/UX 가이드라인",
+      "version": "2025.08",
+      "url": "https://www.mois.go.kr/frt/bbs/type001/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000045&nttId=120220",
+      "section": "컴포넌트 / 레이아웃·표현 / 모달 / 접근성 02",
+      "pages": "397"
+    },
+    "appliesWhen": "현재 표시된 모달에서 공식 Kit의 X 닫기 버튼을 식별한 경우",
+    "method": "닫기 버튼 뒤에 다른 콘텐츠가 남아 있는지 DOM 순서로 확인.",
+    "limitations": "닫힌 모달은 열지 않으며 범용 dialog에는 닫기 버튼의 목적을 추정하지 않음."
+  },
+  {
+    "id": "KRDS-CAROUSEL-STATIC",
+    "title": "캐러셀 기본 슬라이드의 노출 범위",
+    "category": "컴포넌트",
+    "level": "review",
+    "source": {
+      "title": "디지털 정부서비스 UI/UX 가이드라인",
+      "version": "2025.08",
+      "url": "https://www.mois.go.kr/frt/bbs/type001/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000045&nttId=120220",
+      "section": "컴포넌트 / 레이아웃·표현 / 캐러셀 / 접근성 04",
+      "pages": "442"
+    },
+    "appliesWhen": "정적 DOM에서 식별되는 캐러셀",
+    "method": "현재 슬라이드와 가려진 슬라이드의 접근 범위를 별도 검토.",
+    "limitations": "실제 키보드 조작과 자동 재생은 제외."
+  },
+  {
+    "id": "KRDS-CAROUSEL-ACTION",
+    "title": "캐러셀 다음 슬라이드 이동",
+    "category": "컴포넌트",
+    "level": "review",
+    "source": {
+      "title": "디지털 정부서비스 UI/UX 가이드라인",
+      "version": "2025.08",
+      "url": "https://www.mois.go.kr/frt/bbs/type001/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000045&nttId=120220",
+      "section": "컴포넌트 / 레이아웃·표현 / 캐러셀 / 상호작용 가이드라인",
+      "pages": "443"
+    },
+    "appliesWhen": "현재 슬라이드와 연결된 사용 가능한 다음 버튼을 확인한 경우",
+    "method": "브라우저에서 다음 버튼을 실제로 클릭하고 표시된 활성 슬라이드의 전후 상태를 비교. Swiper가 자동 재생 중이면 연결된 정지 버튼을 눌러 먼저 정지를 확인.",
+    "limitations": "대표 캐러셀 한 개의 다음 이동. 가려진 항목 접근, 자동 재생·정지 기능의 전체 판정은 별도로 검토. 준수율 제외."
+  },
+  {
+    "id": "KRDS-INPUT-BORDER",
+    "title": "텍스트 입력 경계와 주변 배경 대비",
+    "category": "스타일",
+    "level": "recommended",
+    "source": {
+      "title": "디지털 정부서비스 UI/UX 가이드라인",
+      "version": "2025.08",
+      "url": "https://www.mois.go.kr/frt/bbs/type001/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000045&nttId=120220",
+      "section": "컴포넌트 / 입력 / 텍스트 입력 필드 / 접근성 02",
+      "pages": "695"
+    },
+    "appliesWhen": "현재 표시된 한 줄 텍스트 입력 필드",
+    "method": "단색 배경에서 확인 가능한 테두리 또는 채움과 주변 배경의 상대 휘도 대비를 권장값 3:1과 비교.",
+    "limitations": "브라우저 기본 스타일, 불균일한 경계, 복합 배경 또는 처음 화면 밖 입력란은 별도 검토."
+  },
+  {
+    "id": "KRDS-MASTHEAD-TEXT",
+    "title": "공식 배너 표준 문구",
+    "category": "컴포넌트",
+    "level": "required",
+    "source": {
+      "title": "디지털 정부서비스 UI/UX 가이드라인",
+      "version": "2025.08",
+      "url": "https://www.mois.go.kr/frt/bbs/type001/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000045&nttId=120220",
+      "section": "컴포넌트 / 아이덴티티 / 공식 배너 / 사용성 03",
+      "pages": "224"
+    },
+    "appliesWhen": "웹 문서의 공식 배너가 식별되는 경우",
+    "method": "공식 누리집 안내 문구를 확인. 서비스에 맞는 예외 적용 여부는 별도 확인."
+  },
+  {
+    "id": "KRDS-MASTHEAD-POSITION",
+    "title": "공식 배너 상단 배치",
+    "category": "구조",
+    "level": "required",
+    "source": {
+      "title": "디지털 정부서비스 UI/UX 가이드라인",
+      "version": "2025.08",
+      "url": "https://www.mois.go.kr/frt/bbs/type001/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000045&nttId=120220",
+      "section": "컴포넌트 / 아이덴티티 / 공식 배너 / 사용성 01",
+      "pages": "222"
+    },
+    "appliesWhen": "공식 안내 문구가 화면에서 식별되는 경우",
+    "method": "초기 화면에서 배너의 렌더링 위치를 페이지 헤더·본문과 비교."
+  },
+  {
+    "id": "KRDS-IDENTIFIER-FOOTER",
+    "title": "운영기관 식별자의 푸터 포함",
+    "category": "구조",
+    "level": "required",
+    "source": {
+      "title": "디지털 정부서비스 UI/UX 가이드라인",
+      "version": "2025.08",
+      "url": "https://www.mois.go.kr/frt/bbs/type001/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000045&nttId=120220",
+      "section": "컴포넌트 / 아이덴티티 / 운영기관 식별자 / 접근성 01",
+      "pages": "232"
+    },
+    "appliesWhen": "운영기관 식별자 영역이 식별되는 경우",
+    "method": "푸터 요소 또는 동등한 contentinfo 랜드마크 내부에 있는지 확인."
+  },
+  {
+    "id": "KRDS-HEADER-LOGO-ALT",
+    "title": "헤더 이미지 로고의 대체 텍스트",
+    "category": "컴포넌트",
+    "level": "required",
+    "source": {
+      "title": "디지털 정부서비스 UI/UX 가이드라인",
+      "version": "2025.08",
+      "url": "https://www.mois.go.kr/frt/bbs/type001/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000045&nttId=120220",
+      "section": "컴포넌트 / 아이덴티티 / 헤더 / 접근성 02",
+      "pages": "245"
+    },
+    "appliesWhen": "헤더의 표시된 이미지 로고를 식별한 경우",
+    "method": "alt, 유효한 ARIA 이름과 대체 정보 후보를 확인. 문구 적절성은 제외."
+  },
+  {
+    "id": "KRDS-FOOTER-LANDMARK",
+    "title": "푸터의 랜드마크 제공",
+    "category": "구조",
+    "level": "required",
+    "source": {
+      "title": "디지털 정부서비스 UI/UX 가이드라인",
+      "version": "2025.08",
+      "url": "https://www.mois.go.kr/frt/bbs/type001/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000045&nttId=120220",
+      "section": "컴포넌트 / 아이덴티티 / 푸터 / 접근성 01",
+      "pages": "252"
+    },
+    "appliesWhen": "사이트 전체 푸터 후보가 확인되는 경우",
+    "method": "문서의 footer 또는 유효한 contentinfo 역할을 확인."
+  },
+  {
+    "id": "KRDS-FOOTER-LOGO-ALT",
+    "title": "푸터 이미지 로고의 대체 텍스트",
+    "category": "구조",
+    "level": "required",
+    "source": {
+      "title": "디지털 정부서비스 UI/UX 가이드라인",
+      "version": "2025.08",
+      "url": "https://www.mois.go.kr/frt/bbs/type001/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000045&nttId=120220",
+      "section": "컴포넌트 / 아이덴티티 / 푸터 / 접근성 02",
+      "pages": "252"
+    },
+    "appliesWhen": "푸터의 표시된 이미지 로고를 식별한 경우",
+    "method": "alt, 유효한 ARIA 이름과 대체 정보 후보를 확인. 문구 적절성은 제외."
+  },
+  {
+    "id": "KRDS-MAIN-NAV-LANDMARK",
+    "title": "메인 메뉴의 탐색 랜드마크",
+    "category": "구조",
+    "level": "required",
+    "source": {
+      "title": "디지털 정부서비스 UI/UX 가이드라인",
+      "version": "2025.08",
+      "url": "https://www.mois.go.kr/frt/bbs/type001/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000045&nttId=120220",
+      "section": "컴포넌트 / 탐색 / 메인 메뉴 / 접근성 01",
+      "pages": "277"
+    },
+    "appliesWhen": "메인 메뉴 컨테이너가 식별되는 경우",
+    "method": "nav 또는 role=navigation 내부에 제공되는지 확인."
+  },
+  {
+    "id": "KRDS-SIDE-NAV-LANDMARK",
+    "title": "사이드 메뉴의 탐색 랜드마크",
+    "category": "구조",
+    "level": "required",
+    "source": {
+      "title": "디지털 정부서비스 UI/UX 가이드라인",
+      "version": "2025.08",
+      "url": "https://www.mois.go.kr/frt/bbs/type001/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000045&nttId=120220",
+      "section": "컴포넌트 / 탐색 / 사이드 메뉴 / 접근성 01",
+      "pages": "304"
+    },
+    "appliesWhen": "사이드 메뉴 컨테이너가 식별되는 경우",
+    "method": "nav 또는 role=navigation 내부에 제공되는지 확인."
+  },
+  {
+    "id": "KRDS-BREADCRUMB-LABEL",
+    "title": "브레드크럼 탐색 영역과 이름",
+    "category": "컴포넌트",
+    "level": "required",
+    "source": {
+      "title": "디지털 정부서비스 UI/UX 가이드라인",
+      "version": "2025.08",
+      "url": "https://www.mois.go.kr/frt/bbs/type001/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000045&nttId=120220",
+      "section": "컴포넌트 / 탐색 / 브레드크럼 / 접근성 01",
+      "pages": "290"
+    },
+    "appliesWhen": "브레드크럼 후보가 표시되는 경우",
+    "method": "탐색 랜드마크와 유효한 이름 또는 제목 연결을 확인."
+  },
+  {
+    "id": "KRDS-BREADCRUMB-ORDER",
+    "title": "브레드크럼 경로의 순서 목록",
+    "category": "구조",
+    "level": "required",
+    "source": {
+      "title": "디지털 정부서비스 UI/UX 가이드라인",
+      "version": "2025.08",
+      "url": "https://www.mois.go.kr/frt/bbs/type001/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000045&nttId=120220",
+      "section": "컴포넌트 / 탐색 / 브레드크럼 / 접근성 02",
+      "pages": "290"
+    },
+    "appliesWhen": "브레드크럼 후보가 표시되는 경우",
+    "method": "경로에 ol 및 li 구성이 제공되는지 확인."
+  },
+  {
+    "id": "KRDS-PAGINATION-NAV",
+    "title": "페이지네이션의 탐색 랜드마크",
+    "category": "구조",
+    "level": "required",
+    "source": {
+      "title": "디지털 정부서비스 UI/UX 가이드라인",
+      "version": "2025.08",
+      "url": "https://www.mois.go.kr/frt/bbs/type001/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000045&nttId=120220",
+      "section": "컴포넌트 / 탐색 / 페이지네이션 / 접근성 01",
+      "pages": "333"
+    },
+    "appliesWhen": "숫자 또는 이전·다음 방식의 페이지네이션이 표시되는 경우",
+    "method": "페이지네이션 표기, 이름이 있는 탐색 영역, 같은 목록 주소의 반복 페이지 번호 또는 일정 간격의 offset으로 후보를 찾고 nav 또는 role=navigation을 확인.",
+    "limitations": "현재 화면에서 숨긴 변형은 표시된 변형과 구별. 페이지 링크는 따라가지 않음."
+  },
+  {
+    "id": "KRDS-PAGINATION-LIST",
+    "title": "페이지네이션 숫자 목록 구조",
+    "category": "구조",
+    "level": "required",
+    "source": {
+      "title": "디지털 정부서비스 UI/UX 가이드라인",
+      "version": "2025.08",
+      "url": "https://www.mois.go.kr/frt/bbs/type001/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000045&nttId=120220",
+      "section": "컴포넌트 / 탐색 / 페이지네이션 / 접근성 02",
+      "pages": "333"
+    },
+    "appliesWhen": "숫자 페이지가 2개 이상 표시되는 경우",
+    "method": "숫자 항목이 동일 목록에서 서로 다른 목록 항목으로 구분되는지 확인."
+  },
+  {
+    "id": "KRDS-PAGINATION-CURRENT",
+    "title": "페이지네이션 현재 페이지 정보",
+    "category": "컴포넌트",
+    "level": "required",
+    "source": {
+      "title": "디지털 정부서비스 UI/UX 가이드라인",
+      "version": "2025.08",
+      "url": "https://www.mois.go.kr/frt/bbs/type001/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000045&nttId=120220",
+      "section": "컴포넌트 / 탐색 / 페이지네이션 / 접근성 03",
+      "pages": "333"
+    },
+    "appliesWhen": "현재 항목을 식별할 수 있는 숫자 페이지네이션",
+    "method": "번호와 활성 표시를 찾아 aria-current 또는 보조기술에서 읽을 수 있는 현재 페이지 텍스트와 비교. 현재 항목을 확정할 수 없으면 검토.",
+    "limitations": "현재 페이지 정보가 하나로 전달되는지 확인합니다. 원문에 제시된 현재 링크의 href 제거와 aria-current=true 조합을 그대로 사용했는지는 별도 확인이 필요합니다."
+  },
+  {
+    "id": "KRDS-INPAGE-LOCAL-TARGET",
+    "title": "콘텐츠 내 탐색의 연결 대상",
+    "category": "컴포넌트",
+    "level": "review",
+    "source": {
+      "title": "디지털 정부서비스 UI/UX 가이드라인",
+      "version": "2025.08",
+      "url": "https://www.mois.go.kr/frt/bbs/type001/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000045&nttId=120220",
+      "section": "컴포넌트 / 탐색 / 콘텐츠 내 탐색 / 접근성 03",
+      "pages": "314"
+    },
+    "appliesWhen": "같은 문서 프래그먼트로 연결하는 콘텐츠 내 탐색",
+    "method": "대상이 하나인지 확인. 실제 초점 이동은 이 항목으로 확정하지 않음."
+  },
+  {
+    "id": "KRDS-CRITICAL-LANDMARK",
+    "title": "긴급 공지의 배너 역할",
+    "category": "구조",
+    "level": "required",
+    "source": {
+      "title": "디지털 정부서비스 UI/UX 가이드라인",
+      "version": "2025.08",
+      "url": "https://www.mois.go.kr/frt/bbs/type001/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000045&nttId=120220",
+      "section": "컴포넌트 / 레이아웃·표현 / 긴급 공지 / 접근성 01",
+      "pages": "367"
+    },
+    "appliesWhen": "긴급 공지 컴포넌트가 표시되는 경우",
+    "method": "긴급 공지 배너의 role=banner를 확인."
+  },
+  {
+    "id": "KRDS-DISCLOSURE-ROLE",
+    "title": "디스클로저 버튼 역할",
+    "category": "컴포넌트",
+    "level": "required",
+    "source": {
+      "title": "디지털 정부서비스 UI/UX 가이드라인",
+      "version": "2025.08",
+      "url": "https://www.mois.go.kr/frt/bbs/type001/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000045&nttId=120220",
+      "section": "컴포넌트 / 레이아웃·표현 / 디스클로저 / 접근성 01",
+      "pages": "385"
+    },
+    "appliesWhen": "디스클로저 조작부가 식별되는 경우",
+    "method": "button 또는 role=button 확인. 네이티브 details와 summary는 동등한 조작 방식으로 처리."
+  },
+  {
+    "id": "KRDS-ACCORDION-HEADING",
+    "title": "아코디언 헤더 제목 구조",
+    "category": "구조",
+    "level": "required",
+    "source": {
+      "title": "디지털 정부서비스 UI/UX 가이드라인",
+      "version": "2025.08",
+      "url": "https://www.mois.go.kr/frt/bbs/type001/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000045&nttId=120220",
+      "section": "컴포넌트 / 레이아웃·표현 / 아코디언 / 접근성 01",
+      "pages": "414"
+    },
+    "appliesWhen": "아코디언 헤더 조작부가 표시되는 경우",
+    "method": "제목 태그 또는 ARIA 제목 역할과 수준의 연결을 확인."
+  },
+  {
+    "id": "KRDS-ACCORDION-STATE",
+    "title": "아코디언 확장·축소 상태",
+    "category": "컴포넌트",
+    "level": "required",
+    "source": {
+      "title": "디지털 정부서비스 UI/UX 가이드라인",
+      "version": "2025.08",
+      "url": "https://www.mois.go.kr/frt/bbs/type001/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000045&nttId=120220",
+      "section": "컴포넌트 / 레이아웃·표현 / 아코디언 / 접근성 02",
+      "pages": "414"
+    },
+    "appliesWhen": "아코디언 헤더 조작부가 표시되는 경우",
+    "method": "aria-expanded 또는 현재 상태를 전달하는 텍스트 단서 확인."
+  },
+  {
+    "id": "KRDS-TABLE-STRUCTURE",
+    "title": "데이터 표의 머리글 구조",
+    "category": "구조",
+    "level": "required",
+    "source": {
+      "title": "디지털 정부서비스 UI/UX 가이드라인",
+      "version": "2025.08",
+      "url": "https://www.mois.go.kr/frt/bbs/type001/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000045&nttId=120220",
+      "section": "컴포넌트 / 레이아웃·표현 / 표 / 접근성 01",
+      "pages": "469"
+    },
+    "appliesWhen": "여러 행과 열이 있는 데이터 표 후보",
+    "method": "단순 표에서 데이터가 있는 각 열의 머리글 또는 각 행의 머리글을 확인.",
+    "limitations": "병합·여러 단계 머리글, 복합 그리드 및 판단하기 어려운 표는 검토 필요. headers 속성의 연결은 별도 규칙으로 확인."
+  },
+  {
+    "id": "KRDS-TABLE-HEADER-REF",
+    "title": "데이터 표의 명시적 머리글 연결",
+    "category": "구조",
+    "level": "required",
+    "source": {
+      "title": "디지털 정부서비스 UI/UX 가이드라인",
+      "version": "2025.08",
+      "url": "https://www.mois.go.kr/frt/bbs/type001/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000045&nttId=120220",
+      "section": "컴포넌트 / 레이아웃·표현 / 표 / 접근성 01",
+      "pages": "469"
+    },
+    "appliesWhen": "headers 속성을 명시한 여러 행 표",
+    "method": "headers의 각 ID가 같은 표의 유일한 머리글에 연결되는지 확인하고, 단순 표에서는 참조한 행·열 위치를 대조.",
+    "limitations": "병합·다단 표와 머리글 이름 또는 연결 방향이 불명확한 경우 검토 필요. 끊긴 참조·중복 ID는 미준수. 암묵 연결은 별도."
+  },
+  {
+    "id": "KRDS-LINK-NAME",
+    "title": "링크 레이블의 프로그램 제공",
+    "category": "컴포넌트",
+    "level": "required",
+    "source": {
+      "title": "디지털 정부서비스 UI/UX 가이드라인",
+      "version": "2025.08",
+      "url": "https://www.mois.go.kr/frt/bbs/type001/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000045&nttId=120220",
+      "section": "컴포넌트 / 액션 / 링크 / 접근성 02",
+      "pages": "507"
+    },
+    "appliesWhen": "접근성 트리에 있는 활성 링크",
+    "method": "브라우저 접근성 트리에서 이름을 확인. 문구와 목적지 의미의 적절성은 별도 확인."
+  },
+  {
+    "id": "KRDS-RADIO-GROUP-LABEL",
+    "title": "라디오 그룹의 공통 레이블",
+    "category": "컴포넌트",
+    "level": "required",
+    "source": {
+      "title": "디지털 정부서비스 UI/UX 가이드라인",
+      "version": "2025.08",
+      "url": "https://www.mois.go.kr/frt/bbs/type001/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000045&nttId=120220",
+      "section": "컴포넌트 / 선택 / 라디오 버튼 / 접근성 06",
+      "pages": "536"
+    },
+    "appliesWhen": "같은 폼과 name을 공유하는 라디오 2개 이상 또는 명시적 라디오 그룹",
+    "method": "공통 fieldset/legend 또는 이름 있는 ARIA 그룹의 실제 포괄 관계를 확인."
+  },
+  {
+    "id": "KRDS-CHECKBOX-GROUP-LABEL",
+    "title": "체크박스 그룹의 공통 레이블",
+    "category": "컴포넌트",
+    "level": "required",
+    "source": {
+      "title": "디지털 정부서비스 UI/UX 가이드라인",
+      "version": "2025.08",
+      "url": "https://www.mois.go.kr/frt/bbs/type001/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000045&nttId=120220",
+      "section": "컴포넌트 / 선택 / 체크박스 / 접근성 06",
+      "pages": "549"
+    },
+    "appliesWhen": "fieldset 또는 role=group으로 명시한 체크박스 그룹",
+    "method": "2개 이상이 동일 그룹으로 지정된 경우 그룹 레이블을 확인."
+  },
+  {
+    "id": "KRDS-SWITCH-NAME",
+    "title": "토글 스위치의 접근 가능한 이름",
+    "category": "컴포넌트",
+    "level": "required",
+    "source": {
+      "title": "디지털 정부서비스 UI/UX 가이드라인",
+      "version": "2025.08",
+      "url": "https://www.mois.go.kr/frt/bbs/type001/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000045&nttId=120220",
+      "section": "컴포넌트 / 선택 / 토글 스위치 / 접근성 04",
+      "pages": "579"
+    },
+    "appliesWhen": "접근성 트리에서 식별되는 스위치",
+    "method": "브라우저 접근성 트리에서 이름과 유효한 label, aria-labelledby, aria-label 연결 중 하나를 확인. title 단독은 미충족.",
+    "limitations": "스위치 역할을 가진 요소는 스위치 이름으로만 집계하며 일반 버튼·체크박스 이름에서 중복 집계하지 않습니다."
+  },
+  {
+    "id": "KRDS-STEP-LIST",
+    "title": "단계 표시기의 순서 목록",
+    "category": "구조",
+    "level": "required",
+    "source": {
+      "title": "디지털 정부서비스 UI/UX 가이드라인",
+      "version": "2025.08",
+      "url": "https://www.mois.go.kr/frt/bbs/type001/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000045&nttId=120220",
+      "section": "컴포넌트 / 피드백 / 단계 표시기 / 접근성 01",
+      "pages": "588"
+    },
+    "appliesWhen": "단계 표시기가 식별되는 경우",
+    "method": "단계를 ol·li로 제공하는지 확인."
+  },
+  {
+    "id": "KRDS-STEP-CURRENT",
+    "title": "단계 표시기의 현재 단계 정보",
+    "category": "구조",
+    "level": "required",
+    "source": {
+      "title": "디지털 정부서비스 UI/UX 가이드라인",
+      "version": "2025.08",
+      "url": "https://www.mois.go.kr/frt/bbs/type001/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000045&nttId=120220",
+      "section": "컴포넌트 / 피드백 / 단계 표시기 / 접근성 03",
+      "pages": "588"
+    },
+    "appliesWhen": "현재 단계가 식별되거나 단계 표시기 구조가 있는 경우",
+    "method": "aria-current 또는 읽을 수 있는 현재 단계 텍스트 확인."
+  },
+  {
+    "id": "KRDS-SPINNER-LIVE",
+    "title": "로딩 안내의 라이브 영역 우선순위",
+    "category": "컴포넌트",
+    "level": "required",
+    "source": {
+      "title": "디지털 정부서비스 UI/UX 가이드라인",
+      "version": "2025.08",
+      "url": "https://www.mois.go.kr/frt/bbs/type001/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000045&nttId=120220",
+      "section": "컴포넌트 / 피드백 / 스피너 / 접근성 02",
+      "pages": "595"
+    },
+    "appliesWhen": "표시된 스피너 또는 명시적으로 연결된 상태 영역",
+    "method": "aria-live=polite 또는 동등한 status 역할을 확인. 시작·종료 메시지는 별도 확인."
+  },
+  {
+    "id": "KRDS-DATE-NAME",
+    "title": "날짜 입력의 프로그램 레이블",
+    "category": "컴포넌트",
+    "level": "required",
+    "source": {
+      "title": "디지털 정부서비스 UI/UX 가이드라인",
+      "version": "2025.08",
+      "url": "https://www.mois.go.kr/frt/bbs/type001/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000045&nttId=120220",
+      "section": "컴포넌트 / 입력 / 날짜 입력 필드 / 접근성 02",
+      "pages": "675"
+    },
+    "appliesWhen": "표시된 HTML 날짜 입력 또는 Kit 날짜 입력",
+    "method": "브라우저 접근성 트리의 연결된 이름을 확인. 레이블 내용과 입력 형식은 별도 확인."
+  },
+  {
+    "id": "KRDS-FILE-NAME",
+    "title": "파일 선택의 프로그램 레이블",
+    "category": "컴포넌트",
+    "level": "required",
+    "source": {
+      "title": "디지털 정부서비스 UI/UX 가이드라인",
+      "version": "2025.08",
+      "url": "https://www.mois.go.kr/frt/bbs/type001/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000045&nttId=120220",
+      "section": "컴포넌트 / 입력 / 파일 업로드 / 접근성 01",
+      "pages": "710"
+    },
+    "appliesWhen": "표시된 네이티브 파일 입력",
+    "method": "연결된 레이블과 접근성 트리의 이름을 확인. 선택 버튼의 브라우저 기본 문구만으로 통과하지 않음."
+  },
+  {
+    "id": "KRDS-ACCORDION-ACTION",
+    "title": "아코디언 키보드 펼침·접힘",
+    "category": "컴포넌트",
+    "level": "review",
+    "source": {
+      "title": "디지털 정부서비스 UI/UX 가이드라인",
+      "version": "2025.08",
+      "url": "https://www.mois.go.kr/frt/bbs/type001/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000045&nttId=120220",
+      "section": "컴포넌트 / 레이아웃·표현 / 아코디언 / 상호작용 가이드라인",
+      "pages": "415"
+    },
+    "appliesWhen": "같은 화면에서 조작부와 패널 관계를 확인한 아코디언",
+    "method": "Enter와 Space로 펼침·복원, 패널 가시성과 헤더 초점 유지를 실제 확인.",
+    "limitations": "URL당 확인 가능한 대표 조작. 초기 화면과 측정 경로 범위로 한정. 준수율 제외."
+  },
+  {
+    "id": "KRDS-DISCLOSURE-ACTION",
+    "title": "디스클로저 키보드 펼침·접힘",
+    "category": "컴포넌트",
+    "level": "review",
+    "source": {
+      "title": "디지털 정부서비스 UI/UX 가이드라인",
+      "version": "2025.08",
+      "url": "https://www.mois.go.kr/frt/bbs/type001/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000045&nttId=120220",
+      "section": "컴포넌트 / 레이아웃·표현 / 디스클로저 / 상호작용 가이드라인",
+      "pages": "386"
+    },
+    "appliesWhen": "같은 화면에서 조작부와 패널을 확인한 디스클로저",
+    "method": "Enter와 Space로 상태가 바뀌고 되돌아오는지 실제 확인.",
+    "limitations": "URL당 확인 가능한 대표 조작. 초기 화면과 측정 경로 범위로 한정. 준수율 제외."
+  },
+  {
+    "id": "KRDS-MODAL-ACTION",
+    "title": "모달 열기·닫기와 초점 복귀",
+    "category": "컴포넌트",
+    "level": "review",
+    "source": {
+      "title": "디지털 정부서비스 UI/UX 가이드라인",
+      "version": "2025.08",
+      "url": "https://www.mois.go.kr/frt/bbs/type001/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000045&nttId=120220",
+      "section": "컴포넌트 / 레이아웃·표현 / 모달 / 접근성 01 및 상호작용",
+      "pages": "397, 398"
+    },
+    "appliesWhen": "명시적으로 연결된 모달 열기와 닫기 버튼이 있는 경우",
+    "method": "Enter로 열고 내부 초점을 확인한 뒤 Esc로 닫으며 기존 버튼의 초점 복귀를 측정.",
+    "limitations": "URL당 확인 가능한 대표 조작. 초기 화면과 측정 경로 범위로 한정. 준수율 제외."
+  },
+  {
+    "id": "KRDS-LINK-TARGET-SIZE",
+    "title": "독립 링크의 클릭·터치 영역",
+    "category": "스타일",
+    "level": "recommended",
+    "source": {
+      "title": "디지털 정부서비스 UI/UX 가이드라인",
+      "version": "2025.08",
+      "url": "https://www.mois.go.kr/frt/bbs/type001/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000045&nttId=120220",
+      "section": "컴포넌트 / 액션 / 링크 / 접근성 04",
+      "pages": "508"
+    },
+    "appliesWhen": "현재 뷰포트에서 개별 상호작용 영역으로 식별되는 활성 링크",
+    "method": "화면에서 독립 링크의 실제 레이아웃 폭과 높이를 마우스 17×17 또는 터치 44×44 CSS px 권장값과 비교.",
+    "limitations": "문장 안 링크·화면 밖·가려진 대상은 검토 또는 제외."
+  },
+  {
+    "id": "KRDS-TEXTAREA-BORDER",
+    "title": "텍스트 영역 경계와 주변 배경 대비",
+    "category": "스타일",
+    "level": "recommended",
+    "source": {
+      "title": "디지털 정부서비스 UI/UX 가이드라인",
+      "version": "2025.08",
+      "url": "https://www.mois.go.kr/frt/bbs/type001/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000045&nttId=120220",
+      "section": "컴포넌트 / 입력 / 텍스트 영역 / 접근성 01",
+      "pages": "684"
+    },
+    "appliesWhen": "현재 표시된 활성 HTML textarea",
+    "method": "측정 가능한 경계나 채움과 주변 배경을 권장값 3:1과 비교.",
+    "limitations": "기본 브라우저 스타일, 복합 배경, 화면 밖과 불균일 경계는 검토."
+  }
+]

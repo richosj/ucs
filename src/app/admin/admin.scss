@@ -1,0 +1,189 @@
+@use "sass:meta";
+
+// ucsadmin의 공통 스타일과 KRDS 입력 요소 중 프로젝트 관리에 사용하는 부분만 적용한다.
+html:has(.ucs-admin) {
+  font-size: 62.5%;
+}
+
+.ucs-admin {
+  --side: 252px;
+  --bar: 72px;
+  --nav: 58px;
+  --gap: 22px;
+  --pad: 26px;
+  --ink: #172237;
+  --sub: #546178;
+  --muted: #464c53;
+  --rule: #e2e7ef;
+  --bg: #f5f7fb;
+  --primary: #0b50d0;
+  --primary-dark: #083891;
+  --border: #58616a;
+  min-height: 100dvh;
+  font: 400 1.6rem/1.5 Pretendard, system-ui, sans-serif;
+  letter-spacing: -.025em;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+  background: var(--bg);
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  [hidden] { display: none !important; }
+  ul { list-style: none; }
+  a, button { color: inherit; cursor: pointer; text-decoration: none; }
+  button { border: 0; background: none; }
+  button, select, input, textarea { font: inherit; letter-spacing: inherit; }
+  h1 { font-size: 3rem; letter-spacing: -.045em; }
+  h2 { font-size: 2rem; letter-spacing: -.04em; }
+  .lucide { flex-shrink: 0; width: 20px; height: 20px; vertical-align: middle; }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  :is(a, button, select, input, textarea, [tabindex="0"]):focus-visible,
+  .krds-btn:has(input:focus-visible) {
+    outline: 3px solid var(--primary-dark);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px white;
+  }
+  :is(a, button, select, input, textarea, [tabindex]) {
+    scroll-margin-top: calc(var(--bar) + var(--nav) + 12px);
+  }
+  .skip {
+    position: fixed;
+    top: -200px;
+    left: 1.6rem;
+    z-index: 100;
+    background: white;
+    padding: 1rem 2rem;
+    &:focus { top: .8rem; }
+  }
+  .icon-btn {
+    display: inline-grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+  }
+  .icon-btn:hover, .profile:hover { background: #f0f4fa; }
+  .panel {
+    min-width: 0;
+    background: white;
+    border: 1px solid var(--rule);
+    border-radius: 15px;
+    padding: var(--pad);
+    box-shadow: 0 2px 5px rgb(34 60 108 / 3%);
+  }
+  .panel-head, .page-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .panel-head { margin-bottom: 20px; }
+  .panel-head > span, .more { font-size: 1.4rem; color: var(--muted); }
+  .more {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    &:hover { color: var(--primary); }
+    svg { width: 16px; }
+  }
+  .notice {
+    background: #eaf2ff;
+    color: #154c99;
+    border-radius: 8px;
+    padding: 12px 16px;
+  }
+  .required, .input-error { color: #bf2936; }
+  .input-error { font-size: 1.5rem; }
+  input:not([type="file"], [type="checkbox"]), select, textarea {
+    width: 100%;
+    min-width: 0;
+    font-weight: 400;
+    color: var(--ink);
+    background: white;
+    border: 1px solid var(--border);
+    padding: 0 15px;
+    height: 4.8rem;
+    font-size: 1.7rem;
+    border-radius: 6px;
+    &::placeholder { color: var(--muted); opacity: 1; }
+    &:disabled { background: var(--bg); color: var(--sub); }
+    &.small { font-size: 1.5rem; height: 4rem; }
+  }
+  textarea {
+    resize: vertical;
+    padding: 12px 15px;
+    height: auto;
+  }
+  select { cursor: pointer; padding-inline: 12px; }
+  .krds-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    gap: 6px;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    font-size: 1.7rem;
+    min-height: 4.8rem;
+    padding: 5px 15px;
+    cursor: pointer;
+    white-space: nowrap;
+    .lucide { width: 18px; height: 18px; }
+    &.small { padding-inline: 12px; font-size: 1.5rem; min-height: 4rem; }
+    &.large { border-radius: 8px; font-size: 1.9rem; min-height: 5.6rem; }
+    &.primary {
+      color: white;
+      background: var(--primary);
+      &:hover { background: var(--primary-dark); }
+    }
+    &.secondary {
+      border-color: var(--primary);
+      background: #ecf2fe;
+      color: var(--primary);
+      &:hover { background: #d8e5fd; }
+    }
+    &.tertiary {
+      border-color: var(--border);
+      background: white;
+      &:hover { background: #f0f4fa; }
+    }
+    &:disabled, &:disabled:hover, &:has(input:disabled) {
+      color: var(--muted);
+      background: #e6e8ea;
+      cursor: default;
+    }
+  }
+  @media (max-width: 1200px) {
+    --side: 226px;
+    --gap: 16px;
+    --pad: 20px;
+  }
+  @media (max-width: 900px) {
+    --bar: 62px;
+    --nav: 46px;
+  }
+  @media (max-width: 600px) {
+    --gap: 14px;
+    --pad: 17px;
+    h1 { font-size: 2.4rem; }
+    h2 { font-size: 1.8rem; }
+    .panel { border-radius: 12px; }
+    .page-head .krds-btn { font-size: 1.4rem; padding-inline: 10px; }
+  }
+  @media (forced-colors: active) {
+    :focus-visible { outline: 3px solid Highlight !important; }
+    [aria-current="page"], [aria-pressed="true"] { text-decoration: underline; }
+  }
+
+  @include meta.load-css("shell");
+  @include meta.load-css("login");
+  @include meta.load-css("projects");
+}
+

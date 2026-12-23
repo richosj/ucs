@@ -1,0 +1,14 @@
+.inspector {
+  display: block;
+  width: 100%;
+  height: calc(100dvh - 66px);
+  min-height: 420px;
+  border: 0;
+}
+.guide { border-top: 2px solid; }
+.guide summary { padding: 22px var(--pad); font-size: 18px; font-weight: 800; cursor: pointer; }
+.guide p { line-height: 1.6; }
+.guide > p { margin: 0 var(--pad) 32px; }
+@media (max-width: 900px) {
+  .inspector { height: calc(100dvh - 104px); }
+}

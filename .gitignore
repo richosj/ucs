@@ -1,0 +1,16 @@
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+.env*
+!.env.example
+.ucs-local/
+test-results/
+playwright-report/
+*.log
+
+inspector/dist/
+
+.vercel/
+.preview-build/
+

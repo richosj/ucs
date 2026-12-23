@@ -1,0 +1,30 @@
+.page .intro { padding-block: 32px 30px; min-height: 0 }
+.intro :global(.headline) { line-height: 1.2; letter-spacing: -.06em }
+.intro :global(.dotfield) { left: 50%; top: 32px; mask-image: linear-gradient(black, transparent) }
+.intro :global(.info-card) { padding: 22px 18px 14px; top: 30px }
+.intro :global(.info-card) h2 em { color: white }
+.group { padding-inline: var(--pad) }
+.group + .group { margin-top: clamp(40px, 3.6vw, 70px) }
+.group h2 { display: flex; align-items: baseline; gap: 16px; font-size: clamp(26px, 2vw, 36px); padding-bottom: 12px; border-bottom: 3px solid }
+.group small { color: #777; font-size: 14px; font-weight: 500 }
+.grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(20px,2.8vw,54px); margin-top: clamp(20px,2.1vw,40px) }
+.card { position: relative; border: 3px solid; border-radius: 20px }
+.canvas { margin: clamp(12px,1.05vw,20px); aspect-ratio: 1.72; border: 2px solid; border-radius: 16px; background: #f1f1f1 }
+.actions { display: flex; align-items: center; gap: 5px; padding: 12px 16px; min-height: 68px; border-top: 3px solid }
+.actions h3 { flex: 1; font-size: 16px; letter-spacing: -.03em }
+.actions small { display: block; font-size: 12px; margin-bottom: 4px }
+.actions button { border: 2px solid var(--ink); border-radius: 99px; font-size: 13px; font-weight: 700; min-height: 36px; padding-inline: clamp(8px,.85vw,16px); cursor: default }
+.actions button:last-child { background: var(--green); color: white }
+@media(max-width:1100px){
+  .grid { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  .intro :global(.dotfield) { display:none }
+}
+@media(max-width:760px){
+  .grid { grid-template-columns: 1fr }
+  .page .intro { padding-block: 16px 30px }
+  .intro :global(.headline) { font-size: 18vw }
+  .intro :global(.info-card) { position:relative; inset:auto; width:100%; margin-top:18px }
+  .actions { padding-inline:10px }
+  .actions h3 { font-size:14px }
+  .actions button { font-size:12px; padding-inline:7px }
+}

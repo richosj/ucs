@@ -1,0 +1,93 @@
+.page {
+  --sc: var(--yellow);
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+}
+
+.content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 36px 16px clamp(48px, 9svh, 120px);
+  overflow: clip;
+  text-align: center;
+}
+
+.art {
+  width: min(100%, 104svh, 960px);
+  margin-bottom: clamp(24px, 4svh, 46px);
+}
+
+.window {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: appear .58s var(--pop) backwards;
+}
+
+.art > g:nth-of-type(2) .window { animation-delay: .14s }
+.art > g:nth-of-type(3) .window { animation-delay: .07s }
+.cursor { animation: drift 3s ease-in-out infinite alternate }
+
+@keyframes appear {
+  from { opacity: 0; transform: scale(.85) translateY(18px) }
+}
+
+@keyframes drift {
+  from { transform: translate(-2px, 2px) }
+  to { transform: translate(11px, -10px) }
+}
+
+.content h1 {
+  font-weight: 800;
+  font-size: clamp(24px, 3.3vw, 48px);
+  letter-spacing: -.045em;
+  line-height: 1.25;
+}
+
+.content p {
+  margin-top: 12px;
+  font-size: clamp(15px, 1.25vw, 19px);
+  font-weight: 500;
+  letter-spacing: -.02em;
+  line-height: 1.55;
+  text-wrap: balance;
+  color: #555;
+}
+
+.actions {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: clamp(24px, 4svh, 38px);
+}
+
+.actions a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 3px solid var(--ink);
+  border-radius: 999px;
+  min-height: 56px;
+  padding: 10px 26px;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -.025em;
+  transition: translate .25s var(--pop), box-shadow .25s var(--pop);
+}
+
+.actions a:first-child { background: var(--blue); color: white }
+.actions a:hover, .actions a:focus-visible { translate: -3px -3px; box-shadow: 4px 4px var(--ink) }
+.actions a:active { translate: 0 0; box-shadow: none }
+.actions span { font-size: 1.15em }
+
+@media (max-width: 600px) {
+  .art { width: 104vw }
+  .content h1 { font-size: clamp(23px, 7vw, 32px) }
+  .content p { max-width: 23em }
+  .actions { gap: 8px }
+  .actions a { gap: 6px; border-width: 2px; min-height: 48px; font-size: 15px; padding: 8px 15px }
+}
