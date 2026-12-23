@@ -1,0 +1,40 @@
+2:"$Sreact.fragment"
+3:I[1133,[],""]
+4:I[4297,[],""]
+8:"static/chunks/568-aceb081e0d867e50.js"
+9:"static/chunks/app/(site)/(sub)/layout-3130eee274c3b99e.js"
+a:I[3743,["568","$8","904","$9"],"PortfolioHeader"]
+b:"static/chunks/app/(site)/page-ee1ee3734826b5bb.js"
+c:I[9568,["568","$8","13","$b"],""]
+12:"static/chunks/app/(site)/(sub)/about/page-21dff5427b2969c0.js"
+13:I[4660,["473","$12"],"Letters"]
+14:I[7966,["473","$12"],"Reveal"]
+15:I[573,["473","$12"],"Numbers"]
+19:"ViewportBoundary"
+1a:I[1872,[],"$19"]
+1b:"MetadataBoundary"
+1c:I[1872,[],"$1b"]
+1d:"$Sreact.suspense"
+:HL["/ucs/_next/static/css/5bbfdbd9fa236691.css","style"]
+:HL["/ucs/_next/static/css/3a72eb1fd15d2441.css","style"]
+:HL["/ucs/_next/static/css/a9b8535c67f05f89.css","style"]
+6:X
+10:X
+10:C
+11:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[[["$","section",null,{"className":"hero","children":[["$","div",null,{"className":"dotfield"}],["$","h1",null,{"className":"headline","aria-label":"About","children":["$","$L13",null,{"text":"About"}]}],["$","aside",null,{"className":"info-card","children":[["$","h2",null,{"children":["$","em",null,{"children":"UCS:"}]}],["$","ul",null,{"children":[["$","li",null,{"children":"Planning & UX Research"}],["$","li",null,{"children":"UI Design System"}],["$","li",null,{"children":"Web Publishing"}],["$","li",null,{"children":"Accessibility"}],["$","li",null,{"children":"Prototyping"}]]}]]}]]}],["$","$L14",null,{"children":[["$","p",null,{"className":"statement reveal","children":["UCS는 올포랜드 UI/UX팀의 ",["$","span",null,{"className":"word c-blue","children":[["$","i",null,{}],["$","i",null,{}],"기록"]}],"이자"," ",["$","span",null,{"className":"word c-green","children":[["$","i",null,{}],["$","i",null,{}],"실험실"]}],"입니다. ",["$","span",null,{"className":"word c-orange","children":[["$","i",null,{}],["$","i",null,{}],"기획"]}],"부터"," ",["$","span",null,{"className":"word c-pink","children":[["$","i",null,{}],["$","i",null,{}],"디자인"]}],", ",["$","span",null,{"className":"word c-yellow","children":[["$","i",null,{}],["$","i",null,{}],"퍼블리싱"]}],"까지 사용자의 시선을 사로잡는 UI/UX를 만듭니다."]}],["$","div",null,{"className":"section-title","children":[["$","h3",null,{"children":"Numbers"}],["$","span",null,{"children":"UCS 프로젝트 페이지 등록 기준"}]]}],["$","$L15",null,{"stats":{"count":76,"years":10,"firstYear":"2017","latestYear":"2026","range":"2017 — 2026","clients":37,"returningPercent":70}}],["$","div",null,{"className":"section-title","children":[["$","h3",null,{"children":"What we do"}],["$","span",null,{"children":"UI Creative Service"}]]}],["$","div",null,{"className":"services","children":[["$","div","PLANNING",{"className":"card svc reveal","children":[["$","div",null,{"className":"face c-blue","children":["$","svg",null,{"viewBox":"0 0 120 100","aria-hidden":"true","children":[["$","circle",null,{"cx":"50","cy":"44","r":"30","fill":"#fff"}],["$","path",null,{"d":"M72 66 L104 96"}],["$","path",null,{"d":"M36 44 H64 M50 30 V58"}]]}]}],["$","div",null,{"className":"body","children":[["$","h4",null,{"children":["PLANNING",["$","small",null,{"children":"기획"}]]}],["$","p",null,{"children":"체계적인 사이트 분석 및 개선 제안, UX와 트렌드 분석을 통한 통합 서비스를 제안합니다."}]]}]]}],["$","div","DESIGN",{"className":"card svc reveal","children":[["$","div",null,{"className":"face c-green","children":["$","svg",null,{"viewBox":"0 0 120 100","aria-hidden":"true","children":[["$","path",null,{"d":"M60 6 L100 62 L80 84 H40 L20 62 Z","fill":"#fff"}],["$","circle",null,{"cx":"60","cy":"52","r":"7","fill":"#141414"}],["$","path",null,{"d":"M60 6 V44"}],["$","path",null,{"d":"M38 94 H82"}]]}]}],["$","div",null,{"className":"body","children":[["$","h4",null,{"children":["DESIGN",["$","small",null,{"children":"디자인"}]]}],["$","p",null,{"children":"최신 트렌드와 진보적인 기술로 지금까지의 경험을 뛰어넘는 새로운 UI/UX 디자인을 제공합니다."}]]}]]}],["$","div","PUBLISHING",{"className":"card svc reveal","children":[["$","div",null,{"className":"face c-orange","children":["$","svg",null,{"viewBox":"0 0 120 100","aria-hidden":"true","children":[["$","rect",null,{"x":"8","y":"12","width":"104","height":"76","rx":"10","fill":"#fff"}],["$","path",null,{"d":"M8 30 H112"}],["$","path",null,{"d":"M44 48 L30 60 L44 72 M76 48 L90 60 L76 72 M66 44 L54 76"}]]}]}],["$","div",null,{"className":"body","children":[["$","h4",null,{"children":["PUBLISHING",["$","small",null,{"children":"퍼블리싱"}]]}],["$","p",null,{"children":"비즈니스 모델별, 환경과 접근성에 맞는 다양한 플랫폼을 지원하며 표준화된 기본 환경을 설계합니다."}]]}]]}]]}],["$","div",null,{"className":"section-title","children":[["$","h3",null,{"children":"Contact"}],["$","span",null,{"children":"UI/UX 업무 지원"}]]}],["$","div",null,{"className":"card contact reveal","children":[["$","h3",null,{"children":["UI/UX 업무에 대한",["$","br",null,{}],"지원이 필요하신가요?"]}],["$","div",null,{"className":"go","children":[["$","a",null,{"className":"pill-btn main","href":"https://ucs.all4land.com/ucs/support.do","target":"_blank","rel":"noopener","children":"Support 요청 ↗"}],"$L16"]}]]}]]}]],null,"$L17"]}],"p":"$@18","v":null,"s":"$6"}}]]
+e:[["children",{"s":"about","h":96,"d":{"r":["$","$2","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]]}],"p":"$@f","v":"$10","s":"$6"},"c":"$Q11"}]]
+7:[["children",{"s":"(sub)","h":96,"d":{"r":["$","$2","c",{"children":[null,[["$","$La",null,{}],["$","main",null,{"children":["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]}],["$","footer",null,{"className":"foot","children":[["$","span",null,{"className":"footer-brand","children":[["$","b",null,{"children":"UCS"}]," Creative Service"]}],["$","$Lc",null,{"href":"/","children":"← 메인으로"}]]}]]]}],"p":"$@d","v":null,"s":"$6"},"c":"$Qe"}]]
+1:[["children",{"s":"(site)","h":64,"d":{"r":["$","$2","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/ucs/_next/static/css/5bbfdbd9fa236691.css","precedence":"next"}],["$","link","1",{"rel":"stylesheet","href":"/ucs/_next/static/css/3a72eb1fd15d2441.css","precedence":"next"}],["$","link","2",{"rel":"stylesheet","href":"/ucs/_next/static/css/a9b8535c67f05f89.css","precedence":"next"}]],["$","div",null,{"className":"ucs-site","children":["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]}]]}],"p":"$@5","v":null,"s":"$6"},"c":"$Q7"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L1a",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1c",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1d",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"About — UCS Creative Service"}]]}]}],null]}],null]}],"p":"$@1e","v":null,"s":"$6"}},"u":"$@1f","b":"tqicbO29rGVyyQFx-_5i4"}
+20:I[1872,[],"OutletBoundary"]
+16:["$","a",null,{"className":"pill-btn","href":"https://www.all4land.com/","target":"_blank","rel":"noopener","children":"ALL4LAND ↗"}]
+17:["$","$L20",null,{"children":["$","$1d",null,{"name":"Next.MetadataOutlet","children":"$@21"}]}]
+1f:true
+6:300
+21:null
+6:C
+f:"$undefined"
+d:"$undefined"
+5:"$undefined"
+1e:"$undefined"
+18:"$undefined"

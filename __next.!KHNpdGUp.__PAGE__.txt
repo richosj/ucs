@@ -1,0 +1,27 @@
+2:"$Sreact.fragment"
+3:I[1133,[],""]
+4:I[4297,[],""]
+8:"static/chunks/568-aceb081e0d867e50.js"
+9:"static/chunks/app/(site)/page-ee1ee3734826b5bb.js"
+a:I[4493,["568","$8","13","$9"],"default"]
+b:I[9568,["568","$8","13","$9"],""]
+c:I[1872,[],"OutletBoundary"]
+d:"$Sreact.suspense"
+10:"ViewportBoundary"
+11:I[1872,[],"$10"]
+12:"MetadataBoundary"
+13:I[1872,[],"$12"]
+:HL["/ucs/_next/static/css/5bbfdbd9fa236691.css","style"]
+:HL["/ucs/_next/static/css/3a72eb1fd15d2441.css","style"]
+:HL["/ucs/_next/static/css/a9b8535c67f05f89.css","style"]
+6:X
+7:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[["$","$La",null,{"count":76,"clients":37,"firstYear":"2017","latestYear":"2026","children":[["$","section",null,{"className":"info","children":[["$","h2",null,{"children":[["$","span",null,{"className":"t-u","children":"U"}],["$","span",null,{"className":"t-c","children":"C"}],["$","span",null,{"className":"t-s","children":"S"}],":",["$","i",null,{"className":"caret"}]]}],["$","ul",null,{"children":[["$","li","Planning",{"style":{"--i":0},"children":"Planning"}],["$","li","Design",{"style":{"--i":1},"children":"Design"}],["$","li","Web Publishing",{"style":{"--i":2},"children":"Web Publishing"}],["$","li","Prototyping",{"style":{"--i":3},"children":"Prototyping"}],["$","li","Web Accessibility",{"style":{"--i":4},"children":"Web Accessibility"}],["$","li","UX Optimization",{"style":{"--i":5},"children":"UX Optimization"}]]}]]}],["$","nav",null,{"className":"menu","aria-label":"메뉴","children":[["$","$Lb","krds",{"href":"/krds","children":"KRDS"}],["$","$Lb","project",{"href":"/projects","children":"Project"}],["$","$Lb","templates",{"href":"/templates","children":"Template"}],["$","$Lb","about",{"href":"/about","children":"About"}]]}],["$","div",null,{"className":"foot-pink","children":"ALL4LAND UI/UX Team · Since 2017"}]]}],null,["$","$Lc",null,{"children":["$","$d",null,{"name":"Next.MetadataOutlet","children":"$@e"}]}]]}],"p":"$@f","v":null,"s":"$6"}}]]
+1:[["children",{"s":"(site)","h":64,"d":{"r":["$","$2","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/ucs/_next/static/css/5bbfdbd9fa236691.css","precedence":"next"}],["$","link","1",{"rel":"stylesheet","href":"/ucs/_next/static/css/3a72eb1fd15d2441.css","precedence":"next"}],["$","link","2",{"rel":"stylesheet","href":"/ucs/_next/static/css/a9b8535c67f05f89.css","precedence":"next"}]],["$","div",null,{"className":"ucs-site","children":["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]}]]}],"p":"$@5","v":null,"s":"$6"},"c":"$Q7"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L11",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L13",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$d",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"UCS — Creative Archive & Lab"}]]}]}],null]}],null]}],"p":"$@14","v":null,"s":"$6"}},"u":"$@15","b":"tqicbO29rGVyyQFx-_5i4"}
+e:null
+15:true
+6:300
+6:C
+5:"$undefined"
+14:"$undefined"
+f:"$undefined"

@@ -1,0 +1,35 @@
+2:"$Sreact.fragment"
+3:I[1133,[],""]
+4:I[4297,[],""]
+8:"static/chunks/568-aceb081e0d867e50.js"
+9:"static/chunks/app/(site)/(sub)/layout-3130eee274c3b99e.js"
+a:I[3743,["568","$8","904","$9"],"PortfolioHeader"]
+b:"static/chunks/app/(site)/page-ee1ee3734826b5bb.js"
+c:I[9568,["568","$8","13","$b"],""]
+12:I[1872,[],"OutletBoundary"]
+13:"$Sreact.suspense"
+16:"ViewportBoundary"
+17:I[1872,[],"$16"]
+18:"MetadataBoundary"
+19:I[1872,[],"$18"]
+:HL["/ucs/_next/static/css/5bbfdbd9fa236691.css","style"]
+:HL["/ucs/_next/static/css/3a72eb1fd15d2441.css","style"]
+:HL["/ucs/_next/static/css/a9b8535c67f05f89.css","style"]
+:HL["/ucs/_next/static/css/0e81696d81d0d956.css","style"]
+6:X
+10:X
+10:C
+11:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[["$","iframe",null,{"title":"KRDS Inspector","src":"/ucs/krds/inspector/index.html","className":"inspector_inspector__hmTP5"}],[["$","link","0",{"rel":"stylesheet","href":"/ucs/_next/static/css/0e81696d81d0d956.css","precedence":"next"}]],["$","$L12",null,{"children":["$","$13",null,{"name":"Next.MetadataOutlet","children":"$@14"}]}]]}],"p":"$@15","v":null,"s":"$6"}}]]
+e:[["children",{"s":"krds","h":96,"d":{"r":["$","$2","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]]}],"p":"$@f","v":"$10","s":"$6"},"c":"$Q11"}]]
+7:[["children",{"s":"(sub)","h":96,"d":{"r":["$","$2","c",{"children":[null,[["$","$La",null,{}],["$","main",null,{"children":["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]}],["$","footer",null,{"className":"foot","children":[["$","span",null,{"className":"footer-brand","children":[["$","b",null,{"children":"UCS"}]," Creative Service"]}],["$","$Lc",null,{"href":"/","children":"← 메인으로"}]]}]]]}],"p":"$@d","v":null,"s":"$6"},"c":"$Qe"}]]
+1:[["children",{"s":"(site)","h":64,"d":{"r":["$","$2","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/ucs/_next/static/css/5bbfdbd9fa236691.css","precedence":"next"}],["$","link","1",{"rel":"stylesheet","href":"/ucs/_next/static/css/3a72eb1fd15d2441.css","precedence":"next"}],["$","link","2",{"rel":"stylesheet","href":"/ucs/_next/static/css/a9b8535c67f05f89.css","precedence":"next"}]],["$","div",null,{"className":"ucs-site","children":["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]}]]}],"p":"$@5","v":null,"s":"$6"},"c":"$Q7"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L17",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L19",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$13",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"KRDS Guide — UCS Creative Service"}]]}]}],null]}],null]}],"p":"$@1a","v":null,"s":"$6"}},"u":"$@1b","b":"tqicbO29rGVyyQFx-_5i4"}
+14:null
+1b:true
+6:300
+6:C
+f:"$undefined"
+d:"$undefined"
+5:"$undefined"
+1a:"$undefined"
+15:"$undefined"

@@ -1,0 +1,35 @@
+2:"$Sreact.fragment"
+3:I[1133,[],""]
+4:I[4297,[],""]
+8:"static/chunks/568-aceb081e0d867e50.js"
+9:"static/chunks/app/(site)/(sub)/layout-3130eee274c3b99e.js"
+a:I[3743,["568","$8","904","$9"],"PortfolioHeader"]
+b:"static/chunks/app/(site)/page-ee1ee3734826b5bb.js"
+c:I[9568,["568","$8","13","$b"],""]
+12:I[1872,[],"OutletBoundary"]
+13:"$Sreact.suspense"
+16:"ViewportBoundary"
+17:I[1872,[],"$16"]
+18:"MetadataBoundary"
+19:I[1872,[],"$18"]
+:HL["/ucs/_next/static/css/5bbfdbd9fa236691.css","style"]
+:HL["/ucs/_next/static/css/3a72eb1fd15d2441.css","style"]
+:HL["/ucs/_next/static/css/a9b8535c67f05f89.css","style"]
+:HL["/ucs/_next/static/css/17024aee5706b56f.css","style"]
+6:X
+10:X
+10:C
+11:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[["$","div",null,{"className":"templates_page__goR_E","children":[["$","header",null,{"className":"hero templates_intro__iTbKw","children":[["$","div",null,{"className":"dotfield"}],["$","h1",null,{"className":"headline","children":"Template"}],["$","p",null,{"className":"lead","children":["KRDS 기준으로 만든 ALL4LAND 화면 템플릿입니다.",["$","br",null,{}],"업무에 맞는 화면을 미리 보고 저장하세요."]}],["$","aside",null,{"className":"info-card","children":[["$","span",null,{"className":"chrome","aria-hidden":"true","children":"×　»"}],["$","h2",null,{"children":["$","em",null,{"children":"Template:"}]}],["$","ul",null,{"children":[["$","li",null,{"children":"Map"}],["$","li",null,{"children":"Admin"}],["$","li",null,{"children":"KRDS Based"}],["$","li",null,{"children":"Preview & Download"}]]}]]}]]}],[["$","section","지도",{"className":"templates_group__b3oOC","children":[["$","h2",null,{"children":["지도",["$","small",null,{"children":[3,"건"]}]]}],["$","div",null,{"className":"templates_grid__MA92l","children":[["$","article","기본형",{"className":"templates_card__Uhdzv","children":[["$","span",null,{"className":"chrome","aria-hidden":"true","children":"×　»"}],["$","div",null,{"className":"templates_canvas__uT96R","aria-hidden":"true"}],["$","div",null,{"className":"templates_actions__ozwM5","children":[["$","h3",null,{"children":[["$","small",null,{"children":"지도"}],"기본형"]}],["$","button",null,{"disabled":true,"children":"미리보기"}],["$","button",null,{"disabled":true,"children":"다운로드 ↓"}]]}]]}],["$","article","좌측 패널형",{"className":"templates_card__Uhdzv","children":[["$","span",null,{"className":"chrome","aria-hidden":"true","children":"×　»"}],["$","div",null,{"className":"templates_canvas__uT96R","aria-hidden":"true"}],["$","div",null,{"className":"templates_actions__ozwM5","children":[["$","h3",null,{"children":[["$","small",null,{"children":"지도"}],"좌측 패널형"]}],["$","button",null,{"disabled":true,"children":"미리보기"}],["$","button",null,{"disabled":true,"children":"다운로드 ↓"}]]}]]}],["$","article","검색 패널형",{"className":"templates_card__Uhdzv","children":[["$","span",null,{"className":"chrome","aria-hidden":"true","children":"×　»"}],["$","div",null,{"className":"templates_canvas__uT96R","aria-hidden":"true"}],["$","div",null,{"className":"templates_actions__ozwM5","children":[["$","h3",null,{"children":[["$","small",null,{"children":"지도"}],"검색 패널형"]}],["$","button",null,{"disabled":true,"children":"미리보기"}],["$","button",null,{"disabled":true,"children":"다운로드 ↓"}]]}]]}]]}]]}],["$","section","관리자",{"className":"templates_group__b3oOC","children":[["$","h2",null,{"children":["관리자",["$","small",null,{"children":[2,"건"]}]]}],["$","div",null,{"className":"templates_grid__MA92l","children":[["$","article","목록 중심형",{"className":"templates_card__Uhdzv","children":[["$","span",null,{"className":"chrome","aria-hidden":"true","children":"×　»"}],["$","div",null,{"className":"templates_canvas__uT96R","aria-hidden":"true"}],["$","div",null,{"className":"templates_actions__ozwM5","children":[["$","h3",null,{"children":[["$","small",null,{"children":"관리자"}],"목록 중심형"]}],["$","button",null,{"disabled":true,"children":"미리보기"}],["$","button",null,{"disabled":true,"children":"다운로드 ↓"}]]}]]}],["$","article","목록·상세 분할형",{"className":"templates_card__Uhdzv","children":[["$","span",null,{"className":"chrome","aria-hidden":"true","children":"×　»"}],["$","div",null,{"className":"templates_canvas__uT96R","aria-hidden":"true"}],["$","div",null,{"className":"templates_actions__ozwM5","children":[["$","h3",null,{"children":[["$","small",null,{"children":"관리자"}],"목록·상세 분할형"]}],["$","button",null,{"disabled":true,"children":"미리보기"}],["$","button",null,{"disabled":true,"children":"다운로드 ↓"}]]}]]}]]}]]}]]]}],[["$","link","0",{"rel":"stylesheet","href":"/ucs/_next/static/css/17024aee5706b56f.css","precedence":"next"}]],["$","$L12",null,{"children":["$","$13",null,{"name":"Next.MetadataOutlet","children":"$@14"}]}]]}],"p":"$@15","v":null,"s":"$6"}}]]
+e:[["children",{"s":"templates","h":96,"d":{"r":["$","$2","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]]}],"p":"$@f","v":"$10","s":"$6"},"c":"$Q11"}]]
+7:[["children",{"s":"(sub)","h":96,"d":{"r":["$","$2","c",{"children":[null,[["$","$La",null,{}],["$","main",null,{"children":["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]}],["$","footer",null,{"className":"foot","children":[["$","span",null,{"className":"footer-brand","children":[["$","b",null,{"children":"UCS"}]," Creative Service"]}],["$","$Lc",null,{"href":"/","children":"← 메인으로"}]]}]]]}],"p":"$@d","v":null,"s":"$6"},"c":"$Qe"}]]
+1:[["children",{"s":"(site)","h":64,"d":{"r":["$","$2","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/ucs/_next/static/css/5bbfdbd9fa236691.css","precedence":"next"}],["$","link","1",{"rel":"stylesheet","href":"/ucs/_next/static/css/3a72eb1fd15d2441.css","precedence":"next"}],["$","link","2",{"rel":"stylesheet","href":"/ucs/_next/static/css/a9b8535c67f05f89.css","precedence":"next"}]],["$","div",null,{"className":"ucs-site","children":["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]}]]}],"p":"$@5","v":null,"s":"$6"},"c":"$Q7"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L17",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L19",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$13",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Template — UCS Creative Service"}]]}]}],null]}],null]}],"p":"$@1a","v":null,"s":"$6"}},"u":"$@1b","b":"tqicbO29rGVyyQFx-_5i4"}
+14:null
+1b:true
+6:300
+6:C
+f:"$undefined"
+d:"$undefined"
+5:"$undefined"
+1a:"$undefined"
+15:"$undefined"
