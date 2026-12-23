@@ -16,7 +16,6 @@ body.tool-marquee,body.tool-pen{cursor:crosshair}
 .stage .dotfield{position:absolute; z-index:0; background:var(--dots); opacity:.9}
 .dot-1{left:22vw; top:1vh; width:16vw; height:7vh}
 .dot-2{left:0; top:66vh; width:6vw; height:20vh}
-.dot-3{right:10vw; top:44vh; width:10vw; height:12vh}
 .dot-4{left:30vw; bottom:0; width:14vw; height:5vh}
 .stage .dot-logo{position:absolute; z-index:0; pointer-events:none; height:auto}
 .stage .dot-logo-1{left:81.23vw; top:41.99vh; width:14vw; opacity:.28}
@@ -328,6 +327,7 @@ body.tool-marquee,body.tool-pen{cursor:crosshair}
   .anatomy .diamond.back{left:8%}
   .anatomy .diamond.front{left:36%}
 }
+
 
 
 

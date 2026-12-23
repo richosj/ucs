@@ -6,7 +6,7 @@ import { useLayoutEffect } from "react";
 import { navigation } from "@/lib/navigation";
 
 export function PortfolioHeader() {
-  const pathname = usePathname();
+  const pathname = usePathname().replace(/\/$/, "");
   const section = navigation.find((item) => item.href === pathname)?.id;
 
   useLayoutEffect(() => {

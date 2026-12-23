@@ -14,3 +14,4 @@ inspector/dist/
 .vercel/
 .preview-build/
 
+.pages-build/

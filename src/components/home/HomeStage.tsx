@@ -62,7 +62,7 @@ export default function HomeStage({ count, clients, firstYear, latestYear, child
         <div key={headline} className={headline ? "headline swap" : "headline"} id="headline" aria-hidden="true">
           {titles[headline % titles.length]}
         </div>
-        {[1, 2, 3, 4].map((i) => <div key={i} className={`dotfield dot-${i}`} />)}
+        {[1, 2, 4].map((i) => <div key={i} className={`dotfield dot-${i}`} />)}
         <img className="dot-logo dot-logo-1" src="/ucs/dot-logo-1.svg" alt="" width={269} height={206} />
         <img className="dot-logo dot-logo-2" src="/ucs/dot-logo-2.svg" alt="" width={325} height={248} />
         {letters.map((letter) => (
