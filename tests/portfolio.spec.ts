@@ -60,15 +60,14 @@ test("모바일에서 홈과 공통 메뉴를 통해 공개 화면 이동", asyn
   const total = await page.locator("#count b").first().innerText();
   await nav.getByRole("link", { name: "KRDS Guide" }).click();
   await expect(page).toHaveURL("/ucs/krds");
-  await expect(nav.locator('[aria-current="page"]')).toHaveText("KRDS Guide");
+  await expect(nav.locator('[aria-current="page"]')).toHaveText("KRDS");
   await nav.getByRole("link", { name: "About" }).click();
   await expect(page).toHaveURL("/ucs/about");
   await expect(nav.locator('[aria-current="page"]')).toHaveText("About");
   const count = page.locator(".stat b").first();
   await count.scrollIntoViewIfNeeded();
   await expect(count).toHaveText(total);
-  await page.locator(".brand").click();
+  await page.locator(".topbar .brand").click();
   await expect(page).toHaveURL("/ucs");
   await expect(page.locator(".stage")).toBeVisible();
 });
-

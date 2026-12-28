@@ -61,7 +61,7 @@ button.card{width:100%}
 .pill-btn:hover{translate:0 -2px}
 
 /* 하단 */
-.foot{display:flex; justify-content:flex-end; align-items:center; gap:20px; margin-top:60px; padding:26px var(--pad) 30px; border-top:3px solid var(--ink)}
+.foot{display:flex; justify-content:space-between; align-items:center; gap:20px; margin-top:60px; padding:26px var(--pad) 30px; border-top:3px solid var(--ink)}
 .foot a{border-bottom:2px solid currentColor; font-weight:800; font-size:14px}
 .foot a:hover{color:var(--blue)}
 
@@ -259,11 +259,9 @@ body[data-sec="krds"] .tabs a.on,body[data-sec="krds"] .info-card h2 em,body[dat
   .contact{flex-direction:column; align-items:flex-start}
 }
 body[data-sec="templates"]{--sc:var(--green)}
-.footer-brand{display:none}
 body[data-sec="templates"] .foot{margin-top:38px;padding-block:26px}
-body[data-sec="templates"] .footer-brand{display:flex;align-items:center;gap:8px;margin-right:auto;font-size:11px;color:#666}
-.footer-brand b{padding:5px 10px;background:var(--ink);color:white;border-radius:6px;font-size:14px}
-body[data-sec="templates"] .foot a{border:2px solid var(--ink);padding:8px 20px;border-radius:99px;font-size:12px}
+body[data-sec="krds"] .foot{margin-top:0;padding-block:24px}
+body:is([data-sec="templates"],[data-sec="krds"]) .foot a:not(.brand){border:2px solid var(--ink);padding:8px 20px;border-radius:99px;font-size:12px}
 @media(max-width:540px){
   .ucs-site .tabs{gap:3px;justify-content:space-between}
   .ucs-site .tabs a{padding:7px 1.5vw;font-size:clamp(11px,3.2vw,14px);border-width:2px}
@@ -271,5 +269,3 @@ body[data-sec="templates"] .foot a{border:2px solid var(--ink);padding:8px 20px;
 .pj .thumb img[hidden]{display:none}
 .pj .thumb:has(.wide)::before{content:"";position:absolute;inset:-12%;background:var(--cover) center/cover;filter:blur(20px)}
 .pj .thumb img.wide{position:relative;object-fit:contain}
-
-

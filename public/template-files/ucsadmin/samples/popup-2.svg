@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480" viewBox="0 0 640 480" xml:lang="ko" role="img">
+  <title>봄맞이 도서관 문화 강좌</title>
+  <defs>
+    <linearGradient id="sky" x2="1" y2="1">
+      <stop stop-color="#f7fcf3"/>
+      <stop offset="1" stop-color="#d6f4df"/>
+    </linearGradient>
+    <linearGradient id="paper">
+      <stop stop-color="#dcece1"/>
+      <stop offset=".32" stop-color="#fff"/>
+    </linearGradient>
+    <g id="flower">
+      <path d="M0-14C-24-55-59-7-20 2c-46 14-1 55 12 15 5 43 58 14 20-6 39 14 42-43 3-23C41-49-17-57 0-14Z" fill="#ff9c94"/>
+      <circle r="11" fill="#ffe18a"/>
+    </g>
+    <g id="leaf">
+      <path d="M0 0Q-20-46-72-39-57 7 0 0" fill="#49b890"/>
+      <path d="m-5-3-41-22" stroke="#22946b" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <g id="page">
+      <path d="M0 0Q73-43 174-25v94Q93 53 0 88Z" fill="#d4e8da"/>
+      <path d="M0 0q82-44 164-41v94Q80 50 0 84Z" fill="#fff" stroke="#c0dccc" stroke-width="3"/>
+      <path d="M0 0q55-55 149-58v91Q77 33 0 82Z" fill="url(#paper)"/>
+      <path d="M24 8q41-27 98-35M24 27q38-26 98-34M24 46q27-17 61-25" fill="none" stroke="#abcec3" stroke-width="4" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h640v480H0z"/>
+  <circle cx="538" cy="137" r="75" fill="#ffedab"/>
+  <path d="M0 354c156-117 232 96 398-11 112-73 147-124 242-100v237H0Z" fill="#bbeacb"/>
+  <path d="M0 432c168 15 255-104 405-68s161 53 235 64v52H0Z" fill="#94d9b9"/>
+  <g font-family="'Pretendard GOV','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-weight="700" letter-spacing="-3">
+    <text x="46" y="93" font-size="57" fill="#164236">봄맞이 도서관</text>
+    <text x="44" y="175" font-size="72" fill="#06734f">문화 강좌</text>
+  </g>
+  <ellipse cx="380" cy="432" rx="195" ry="15" fill="#409f7d" opacity=".39"/>
+  <g fill="none" stroke="#17805c" stroke-width="6" stroke-linecap="round">
+    <path d="M382 354q16-101 80-182M387 350q-19-74-80-99M397 339q38-52 104-58"/>
+  </g>
+  <use href="#leaf" transform="translate(411 258) rotate(32)"/>
+  <use href="#leaf" transform="translate(428 227) scale(-.92 .92)"/>
+  <use href="#leaf" transform="translate(397 309) rotate(-5)"/>
+  <use href="#flower" transform="translate(469 164) scale(1.18)"/>
+  <use href="#flower" transform="translate(298 245) scale(.8)"/>
+  <use href="#flower" transform="translate(512 277) rotate(38) scale(.63)"/>
+  <g transform="translate(385 346)">
+    <path d="M-185-15Q-88-36 0 0q88-36 185-15v97Q85 67 16 96h-32q-69-29-169-14Z" fill="#096454" stroke="#096454" stroke-linejoin="round" stroke-width="9"/>
+    <use href="#page"/>
+    <use href="#page" transform="scale(-1 1)"/>
+    <path d="M-99-44l-20-7v72l10-12 10 6Z" fill="#f98471"/>
+  </g>
+  <path d="M84 254q-27-3-16-30 20 0 16 30M571 235q-4-31 27-28-4 24-27 28M131 383q-24-2-29-25 27-6 29 25" fill="#fc978f"/>
+  <path d="M151 309q14-44 41-39-7 32-41 39M548 77q-25-3-24-28 29 1 24 28" fill="#60bc87"/>
+</svg>

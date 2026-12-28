@@ -1,0 +1,90 @@
+.inspection-overview {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 226px;
+  padding: 36px clamp(16px, 3vw, 36px);
+  background: #f1f1f1;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.scope-intro { max-width: 900px; }
+.scope-intro b { display: block; font-size: 12px; font-weight: 600; text-transform: uppercase; color: #555; }
+.scope-intro h2 { margin: 8px 0; font-size: clamp(24px, 2.2vw, 30px); font-weight: 800; }
+.scope-intro p { margin: 0; font-size: 14px; }
+.audit-controls { display: grid; gap: 10px; flex: none; }
+.audit-pagination, .inspection-overview button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 116px;
+  min-height: 32px;
+  padding: 0;
+  border: 2px solid var(--ink);
+  border-radius: 99px;
+  background: white;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+}
+.audit-pagination {
+  justify-content: space-between;
+  padding: 2px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  color: #666;
+}
+.audit-pagination strong { color: var(--ink); }
+.audit-pagination button { width: 24px; min-height: 24px; border: 0; }
+.audit-pagination button::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-style: solid;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(135deg);
+}
+#audit-next { background: #556168; color: white; }
+#audit-next::before { transform: rotate(-45deg); }
+.inspection-overview button:not(:disabled):hover, #audit-next:hover { background: var(--ink); color: white; }
+
+#audit-dialog {
+  width: min(840px, 94vw);
+  max-height: 88dvh;
+  padding: 0 clamp(16px, 3vw, 32px) 24px;
+  border: 3px solid;
+  border-radius: 20px;
+  color: var(--ink);
+  overscroll-behavior: contain;
+}
+#audit-dialog::backdrop { background: #14141480; }
+#audit-dialog header {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px 0;
+  border-bottom: 2px solid;
+  background: white;
+}
+#audit-close { flex: none; width: 66px; font-size: 14px; }
+#audit-dialog > p { font-size: 18px; line-height: 1.65; }
+#audit-dialog article { padding: 16px 0; border-top: 1px solid var(--border); }
+#audit-dialog article b { color: var(--blue); font-size: 13px; }
+#audit-dialog h3 { margin: 6px 0; }
+#audit-dialog article p { margin: 0; color: var(--subtle); }
+#audit-dialog .inspection-sources { display: flex; flex-wrap: wrap; gap: 12px; margin: 20px 0 0; }
+#audit-dialog .inspection-sources a { font-size: 14px; font-weight: 700; text-underline-offset: .2em; }
+
+@media (max-width: 640px) {
+  .inspection-overview { flex-direction: column; align-items: stretch; padding-block: 28px; }
+  .audit-controls { display: flex; justify-content: space-between; }
+  .audit-pagination, #audit-expand { width: 46%; min-height: 40px; }
+  .audit-pagination button { width: 32px; min-height: 32px; }
+  #audit-dialog h2 { font-size: 20px; }
+  #audit-dialog .inspection-list > div { grid-template-columns: 1fr; }
+}

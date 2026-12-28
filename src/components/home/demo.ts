@@ -99,11 +99,6 @@ export function startDemo({ stage, ghost, frames, editor, showCoord, select, upd
     await moveTo(palette.querySelector('[data-mode="fill"]')!, "Fill", 420);
   }
 
-  async function type() {
-    await moveTo(pick(stage.querySelectorAll(".abox")), "Type");
-    editor.nextTitle();
-    await wait(700);
-  }
 
   async function nudge() {
     const frame = pick(frames);
@@ -129,7 +124,7 @@ export function startDemo({ stage, ghost, frames, editor, showCoord, select, upd
     await wait(delay);
     place(gx, gy);
     ghost.classList.add("on");
-    const actions = [pen, type, mode, pen, nudge, type];
+    const actions = [pen, mode, pen, nudge];
     let index = Math.floor(Math.random() * actions.length);
     while (ghost.classList.contains("on")) {
       await actions[index++ % actions.length]();

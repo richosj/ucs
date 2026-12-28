@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>KRDS 현황 · 기본형</title>
+    <meta
+      name="description"
+      content="왼쪽 목록과 지도 필터로 KRDS를 찾는 기본 화면"
+    />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link
+      rel="stylesheet"
+      href="./assets/fonts.css"
+    />
+    <script defer src="./assets/main-BmmoPbKd.js"></script>
+    <link rel="stylesheet" href="./assets/main-CqZlmnXM.css">
+  </head>
+  <body data-layout="type1">
+    <div id="krds-skip-link">
+      <a href="#container">본문 바로가기</a>
+    </div>
+
+    <div id="wrap" class="app">
+      <div id="krds-masthead">
+  <div class="toggle-wrap">
+    <div class="toggle-head">
+      <div class="inner">
+        <span class="nuri-txt">이 누리집은 대한민국 공식 전자정부 누리집입니다.</span>
+        <button
+          type="button"
+          class="krds-btn xsmall text toggle-btn"
+          data-action="masthead"
+          aria-expanded="false"
+          aria-controls="masthead-body"
+        >
+          <span class="masthead-prefix">공식 누리집</span> 확인방법
+          <span class="sr-only">열림</span>
+        </button>
+      </div>
+    </div>
+    <div class="toggle-body" id="masthead-body" hidden>
+      <div class="inner">
+        <ul class="krds-info-list decimal masthead-help">
+          <li>웹 브라우저 주소창의 주소가 <strong>go.kr</strong> 또는 <strong>or.kr</strong>로 끝나는지 확인합니다.</li>
+          <li>주소창의 자물쇠를 눌러 보안 연결이 적용됐는지 확인합니다.</li>
+          <li>누리집 안내에서 운영 주체와 개인정보 처리 안내가 있는지 확인합니다.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+      <div id="container" class="app-body">
+        <div class="side-rail" id="side-rail">
+          <aside class="sidebar" id="sidebar" aria-label="KRDS 목록">
+            <div class="sidebar-logo">
+              <h1>
+                <a href="#map" data-action="home" aria-label="KRDS 종합정보 홈">
+                  <img src="./icons/ico_logo_krds.svg" width="101" height="32" alt="KRDS" />
+                </a>
+              </h1>
+              <div class="brand-actions">
+  <button type="button" class="open-modal" data-auth-guest data-auth="login" data-target="modal_login" aria-haspopup="dialog" aria-label="로그인" title="로그인">
+    <i class="mu-icon ico-my" aria-hidden="true"></i>
+  </button>
+  <button type="button" data-auth-user data-auth="logout" aria-label="로그아웃" title="로그아웃" hidden>
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5M9 12h12m-5-5 5 5-5 5" />
+    </svg>
+  </button>
+  <button type="button" class="open-modal" data-target="modal_help" aria-haspopup="dialog" aria-label="도움말" title="도움말">
+    <i class="mu-icon ico-help" aria-hidden="true"></i>
+  </button>
+</div>
+
+            </div>
+                <button type="button" class="sheet-handle" id="sheet-handle" aria-label="목록 펼치기">
+    <span class="sheet-handle-bar" aria-hidden="true"></span>
+    <span class="sheet-label"></span>
+  </button>
+
+
+  <div class="sidebar-head">
+    <form class="search-combo" id="search-form" role="search">
+      <label class="sr-only" for="search-scope">검색 범위</label>
+      <select id="search-scope" class="krds-form-select medium search-scope" title="검색 범위">
+        <option value="all">전체</option>
+        <option value="name">원문명</option>
+        <option value="code">관리번호</option>
+        <option value="region">지역</option>
+      </select>
+      <label class="sr-only" for="search-keyword">검색어</label>
+      <input
+        id="search-keyword"
+        class="krds-input medium"
+        type="search"
+        placeholder="지역, 관리번호 검색"
+        autocomplete="off"
+      />
+      <button type="submit" class="search-submit" aria-label="검색">
+        <i class="mu-icon ico-sch" aria-hidden="true"></i>
+        <span class="sr-only">검색</span>
+      </button>
+    </form>
+
+  </div>
+
+  <div class="view-switch" role="tablist" aria-label="목록 보기 방식">
+    <button
+      type="button"
+      class="view-switch-btn is-active"
+      role="tab"
+      id="tab-view-card"
+      aria-controls="panel-view-card"
+      aria-selected="true"
+      data-view="card"
+    >
+      <i class="mu-icon ico-legend" aria-hidden="true"></i> 목록
+    </button>
+    <button
+      type="button"
+      class="view-switch-btn"
+      role="tab"
+      id="tab-view-tree"
+      aria-controls="panel-view-tree"
+      aria-selected="false"
+      data-view="tree"
+    >
+      <i class="mu-icon ico-layer" aria-hidden="true"></i> 지역별 트리
+    </button>
+  </div>
+
+    <div class="sidebar-toolbar">
+    <p id="result-count" class="result-count" aria-live="polite"></p>
+    <button type="button" class="krds-btn xsmall text" data-action="reset-filter">
+      <i class="mu-icon ico-reset" aria-hidden="true"></i>
+      조건 초기화
+    </button>
+  </div>
+
+    <div class="tree-mode-bar" id="tree-mode-bar" hidden>
+    <span class="tree-mode-label">선택</span>
+    <div class="tree-mode-options krds-check-area" role="radiogroup" aria-label="트리 선택 방식">
+      <div class="krds-form-check tree-mode-option">
+        <input type="radio" name="tree-select-mode" id="tree-mode-checkbox" value="checkbox" checked />
+        <label for="tree-mode-checkbox">체크</label>
+      </div>
+      <div class="krds-form-check tree-mode-option">
+        <input type="radio" name="tree-select-mode" id="tree-mode-radio" value="radio" />
+        <label for="tree-mode-radio">라디오</label>
+      </div>
+    </div>
+  </div>
+
+  <div class="sidebar-main">
+    <div id="panel-view-card" class="view-panel is-active" role="tabpanel" aria-labelledby="tab-view-card">
+      <ul id="island-list" class="island-list"></ul>
+    </div>
+    <div id="panel-view-tree" class="view-panel" role="tabpanel" aria-labelledby="tab-view-tree" hidden>
+      <div id="island-tree" class="island-tree"></div>
+    </div>
+    <div id="island-empty" class="island-empty" hidden>
+      <strong>검색 결과가 없습니다</strong>
+      <p>검색어나 필터를 바꿔 보세요.</p>
+      <button type="button" class="krds-btn small tertiary" data-action="reset-filter">조건 지우기</button>
+    </div>
+  </div>
+
+
+  <nav class="sidebar-pager" aria-label="목록 페이지">
+    <div id="island-pagination" class="krds-pagination"></div>
+  </nav>
+
+
+          </aside>
+          <aside
+  id="detail-panel"
+  class="detail-panel"
+  hidden
+  aria-hidden="true"
+  aria-labelledby="detail-title"
+>
+  <div class="detail-sheet" role="dialog" aria-modal="true" aria-labelledby="detail-title" tabindex="-1">
+    <div class="detail-handle" aria-hidden="true">
+      <span></span>
+    </div>
+
+    <header class="detail-head">
+      <button type="button" class="detail-back" data-action="back-detail" aria-label="목록으로">
+        <i class="mu-icon ico-angle is-back" aria-hidden="true"></i>
+        <span>목록</span>
+      </button>
+      <strong class="detail-head-label">상세정보</strong>
+      <button type="button" class="detail-close" data-action="close-detail" aria-label="상세 닫기">
+        <i class="mu-icon ico-close" aria-hidden="true"></i>
+      </button>
+    </header>
+
+    <div class="detail-scroll">
+      <div class="detail-hero">
+        <h2 id="detail-title" class="detail-title">상세</h2>
+        <p id="detail-region" class="detail-region"></p>
+        <div id="detail-badges" class="detail-badges"></div>
+      </div>
+
+      <div class="krds-tab-area layer detail-tabs">
+        <div class="tab line full">
+          <ul role="tablist">
+            <li id="tab_detail_info" class="active" aria-controls="panel_detail_info">
+              <button type="button" class="btn-tab" data-detail-tab="info">
+                기본정보 <i class="sr-only created"> 선택됨</i>
+              </button>
+            </li>
+            <li id="tab_detail_rule" aria-controls="panel_detail_rule">
+              <button type="button" class="btn-tab" data-detail-tab="rule">관리기준</button>
+            </li>
+          </ul>
+        </div>
+        <div class="tab-conts-wrap">
+          <section id="panel_detail_info" class="tab-conts active" aria-labelledby="tab_detail_info">
+            <h3 class="sr-only">기본정보</h3>
+            <dl id="detail-table" class="detail-dl"></dl>
+            <p id="detail-summary" class="detail-summary"></p>
+          </section>
+          <section id="panel_detail_rule" class="tab-conts" aria-labelledby="tab_detail_rule" hidden>
+            <h3 class="sr-only">관리기준</h3>
+            <p id="detail-rule" class="detail-copy"></p>
+            <p id="detail-note" class="detail-copy"></p>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <footer class="detail-foot">
+      <button type="button" class="krds-btn medium tertiary" data-action="close-detail">닫기</button>
+      <button type="button" class="krds-btn medium primary" id="detail-focus" data-action="focus-detail">
+        지도에서 보기
+      </button>
+    </footer>
+  </div>
+  <button type="button" class="detail-backdrop" data-action="close-detail" aria-label="상세 닫기"></button>
+</aside>
+
+        </div>
+        <main class="map-stage" id="map-stage" tabindex="-1">
+  <h2 class="sr-only">KRDS 지도</h2>
+
+  <div class="map-categories" role="group" aria-label="지도 카테고리">
+    <div class="category-row">
+      <button type="button" class="category-more" aria-label="전체 카테고리 보기" aria-expanded="false" aria-controls="category-panel">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <circle cx="10" cy="4" r="1.7"/><circle cx="10" cy="10" r="1.7"/><circle cx="10" cy="16" r="1.7"/>
+        </svg>
+      </button>
+    </div>
+    <section id="category-panel" aria-labelledby="category-title" hidden>
+      <div class="picker-head">
+        <h3 id="category-title">전체 카테고리</h3>
+        <button type="button" class="category-reset"><i class="mu-icon ico-reset" aria-hidden="true"></i>초기화</button>
+        <button type="button" class="category-close" aria-label="카테고리 닫기"><i class="mu-icon ico-close" aria-hidden="true"></i></button>
+      </div>
+      <div class="category-groups"></div>
+    </section>
+  </div>
+
+  <div class="map-filter-bar" role="search" aria-label="지도 필터">
+    <label class="map-filter">
+      <span class="map-filter-key">관리유형</span>
+      <select id="type-filter" class="map-filter-select" title="관리유형">
+        <option value="all">전체</option>
+        <option value="mixed" hidden>선택 유형</option>
+        <option value="absolute">절대보전</option>
+        <option value="semi">준보전</option>
+        <option value="use">이용가능</option>
+        <option value="dev">개발가능</option>
+      </select>
+    </label>
+
+    <label class="map-filter">
+      <span class="map-filter-key">해역</span>
+      <select id="sea-filter" class="map-filter-select" title="해역">
+        <option value="all">전체</option>
+        <option value="mixed" hidden>선택 해역</option>
+        <option value="서해">서해</option>
+        <option value="남해">남해</option>
+        <option value="동해">동해</option>
+        <option value="제주">제주</option>
+      </select>
+    </label>
+
+    <label class="map-filter">
+      <span class="map-filter-key">면적</span>
+      <select id="area-filter" class="map-filter-select" title="면적">
+        <option value="all">전체</option>
+        <option value="0-10">10ha 미만</option>
+        <option value="10-30">10~30ha</option>
+        <option value="30-100">30~100ha</option>
+        <option value="100+">100ha 이상</option>
+      </select>
+    </label>
+  </div>
+
+  <div id="map" class="map-canvas" role="application" aria-label="KRDS OpenLayers 지도"></div>
+
+  <div class="map-tools" role="toolbar" aria-label="지도 도구">
+    <div class="tool-list">
+      <button type="button" class="tool-btn" id="tool-layer" aria-label="레이어" aria-expanded="false" aria-controls="pop-layer">
+        <span class="tool-ico"><i class="mu-icon ico-layer" aria-hidden="true"></i></span>
+        <span class="tool-name">레이어</span>
+      </button>
+      <button type="button" class="tool-btn" id="tool-base" aria-label="배경지도" aria-expanded="false" aria-controls="pop-base">
+        <span class="tool-ico"><i class="mu-icon ico-basemap" aria-hidden="true"></i></span>
+        <span class="tool-name">배경지도</span>
+      </button>
+      <button type="button" class="tool-btn" id="tool-home" aria-label="전체지도">
+        <span class="tool-ico"><i class="mu-icon ico-extent" aria-hidden="true"></i></span>
+        <span class="tool-name">전체지도</span>
+      </button>
+      <button type="button" class="tool-btn" id="tool-draw" aria-label="그리기" aria-expanded="false" aria-controls="pop-draw">
+        <span class="tool-ico"><i class="mu-icon ico-draw" aria-hidden="true"></i></span>
+        <span class="tool-name">그리기</span>
+      </button>
+      <button type="button" class="tool-btn" id="tool-measure" aria-label="측정" aria-expanded="false" aria-controls="pop-measure">
+        <span class="tool-ico"><i class="mu-icon ico-measure" aria-hidden="true"></i></span>
+        <span class="tool-name">측정</span>
+      </button>
+      <button type="button" class="tool-btn" id="tool-legend" aria-label="범례" aria-expanded="false" aria-controls="pop-legend">
+        <span class="tool-ico"><i class="mu-icon ico-legend" aria-hidden="true"></i></span>
+        <span class="tool-name">범례</span>
+      </button>
+    </div>
+
+    <div class="tool-level">
+      <div class="tool-zoom">
+        <button type="button" id="zoom-in" aria-label="지도 확대" title="확대">
+          <i class="mu-icon ico-plus" aria-hidden="true"></i>
+        </button>
+        <div
+          class="zoom-ladder"
+          id="zoom-ladder"
+          role="slider"
+          aria-label="지도 레벨"
+          aria-valuemin="6"
+          aria-valuemax="16"
+          aria-valuenow="7"
+          tabindex="0"
+        ></div>
+        <p class="zoom-readout">
+          <span class="zoom-level" id="zoom-level">7</span>
+          <span>레벨</span>
+        </p>
+        <button type="button" id="zoom-out" aria-label="지도 축소" title="축소">
+          <i class="mu-icon ico-minus" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <button type="button" class="tool-btn" id="tool-reset" aria-label="초기화">
+      <span class="tool-ico"><i class="mu-icon ico-reset" aria-hidden="true"></i></span>
+      <span class="tool-name">초기화</span>
+    </button>
+  </div>
+
+  <section id="pop-base" class="map-pop tool-picker" hidden aria-labelledby="pop-base-title">
+    <div class="picker-head">
+      <h3 id="pop-base-title">배경지도</h3>
+      <button type="button" id="close-base" aria-label="배경지도 닫기">
+        <i class="mu-icon ico-close" aria-hidden="true"></i>
+      </button>
+    </div>
+    <div class="picker-grid" role="radiogroup" aria-labelledby="pop-base-title">
+      <label class="picker-option">
+        <input type="radio" name="basemap" id="base-light" value="light" checked />
+        <span class="picker-card">
+          <span class="basemap-preview"><img alt="" loading="lazy" /></span>
+          밝은 지도
+        </span>
+      </label>
+      <label class="picker-option">
+        <input type="radio" name="basemap" id="base-street" value="street" />
+        <span class="picker-card">
+          <span class="basemap-preview"><img alt="" loading="lazy" /></span>
+          일반 지도
+        </span>
+      </label>
+      <label class="picker-option">
+        <input type="radio" name="basemap" id="base-satellite" value="satellite" />
+        <span class="picker-card">
+          <span class="basemap-preview"><img alt="" loading="lazy" /></span>
+          위성 지도
+        </span>
+      </label>
+    </div>
+    <small class="basemap-credit">© OpenStreetMap contributors · Tiles © Esri</small>
+  </section>
+
+  <section id="pop-layer" class="map-pop tool-picker" hidden aria-labelledby="pop-layer-title">
+    <div class="picker-head">
+      <h3 id="pop-layer-title">레이어 리스트</h3>
+      <button type="button" aria-label="레이어 닫기"><i class="mu-icon ico-close" aria-hidden="true"></i></button>
+    </div>
+    <div class="layer-toolbar">
+      <select id="layer-sort" aria-label="레이어 정렬">
+        <option value="manual">직접 설정한 순</option>
+        <option value="name">가나다순</option>
+        <option value="visible">표시 중인 순</option>
+      </select>
+      <button type="button" id="layer-reset"><i class="mu-icon ico-reset" aria-hidden="true"></i>초기화</button>
+    </div>
+    <div class="layer-groups" id="layer-checks"></div>
+    <div class="layer-footer">
+      <span id="layer-help">그룹별 1개 이상 선택하세요.</span>
+      <button type="button" data-action="layers-all">전체 선택</button>
+    </div>
+  </section>
+
+  <section id="pop-legend" class="map-pop tool-picker" hidden aria-labelledby="pop-legend-title">
+    <div class="picker-head">
+      <h3 id="pop-legend-title">범례</h3>
+      <button type="button" aria-label="범례 닫기"><i class="mu-icon ico-close" aria-hidden="true"></i></button>
+    </div>
+    <ul id="legend-list" class="legend-list"></ul>
+  </section>
+
+  <section id="pop-draw" class="map-pop tool-picker" data-sketch="draw" hidden aria-labelledby="pop-draw-title">
+    <div class="picker-head">
+      <h3 id="pop-draw-title">그리기</h3>
+      <button type="button" aria-label="그리기 닫기"><i class="mu-icon ico-close" aria-hidden="true"></i></button>
+    </div>
+    <div class="picker-grid" role="radiogroup" aria-labelledby="pop-draw-title" aria-describedby="draw-help">
+      <label class="picker-option">
+        <input type="radio" name="draw-kind" id="draw-point" value="point" />
+        <span class="picker-card">
+          <svg class="sketch-preview" viewBox="0 0 100 72" aria-hidden="true">
+            <circle cx="50" cy="36" r="16" fill="currentColor" opacity=".15" stroke="none" />
+            <circle cx="50" cy="36" r="8" fill="currentColor" stroke="white" />
+          </svg>
+          점
+        </span>
+      </label>
+      <label class="picker-option">
+        <input type="radio" name="draw-kind" id="draw-line" value="line" />
+        <span class="picker-card">
+          <svg class="sketch-preview" viewBox="0 0 100 72" aria-hidden="true">
+            <path d="M18 51 37 20 55 48 76 30" fill="none" />
+            <circle cx="18" cy="51" r="4" /><circle cx="37" cy="20" r="4" />
+            <circle cx="55" cy="48" r="4" /><circle cx="76" cy="30" r="4" />
+          </svg>
+          선
+        </span>
+      </label>
+      <label class="picker-option">
+        <input type="radio" name="draw-kind" id="draw-polygon" value="polygon" />
+        <span class="picker-card">
+          <svg class="sketch-preview" viewBox="0 0 100 72" aria-hidden="true">
+            <path d="M19 47 38 14 78 30 63 58Z" fill="currentColor" fill-opacity=".2" />
+            <circle cx="19" cy="47" r="4" /><circle cx="38" cy="14" r="4" />
+            <circle cx="78" cy="30" r="4" /><circle cx="63" cy="58" r="4" />
+          </svg>
+          면
+        </span>
+      </label>
+    </div>
+    <p class="sketch-help" id="draw-help" aria-live="polite">그릴 도형을 선택한 뒤 지도를 눌러 주세요.</p>
+    <div class="sketch-actions">
+      <button type="button" data-action="clear-sketch"><i class="mu-icon ico-reset" aria-hidden="true"></i>도형 지우기</button>
+      <button type="button" data-action="stop-sketch" disabled>그리기 종료</button>
+    </div>
+  </section>
+
+  <section id="pop-measure" class="map-pop tool-picker" data-sketch="measure" hidden aria-labelledby="pop-measure-title">
+    <div class="picker-head">
+      <h3 id="pop-measure-title">측정</h3>
+      <button type="button" aria-label="측정 닫기"><i class="mu-icon ico-close" aria-hidden="true"></i></button>
+    </div>
+    <div class="picker-grid" role="radiogroup" aria-labelledby="pop-measure-title" aria-describedby="measure-help">
+      <label class="picker-option">
+        <input type="radio" name="measure-kind" id="measure-distance" value="distance" />
+        <span class="picker-card">
+          <svg class="sketch-preview" viewBox="0 0 120 72" aria-hidden="true">
+            <path d="M22 42H98M22 34V50M98 34V50M41 42V48M60 42V51M79 42V48" />
+            <text x="60" y="32">m</text>
+          </svg>
+          거리
+        </span>
+      </label>
+      <label class="picker-option">
+        <input type="radio" name="measure-kind" id="measure-area" value="area" />
+        <span class="picker-card">
+          <svg class="sketch-preview" viewBox="0 0 120 72" aria-hidden="true">
+            <path d="M25 52 36 17 83 17 94 52Z" fill="currentColor" fill-opacity=".16" />
+            <circle cx="25" cy="52" r="3.5" /><circle cx="36" cy="17" r="3.5" />
+            <circle cx="83" cy="17" r="3.5" /><circle cx="94" cy="52" r="3.5" />
+            <text x="60" y="41">m²</text>
+          </svg>
+          면적
+        </span>
+      </label>
+    </div>
+    <p class="sketch-help" id="measure-help" aria-live="polite">거리 또는 면적을 선택한 뒤 지도를 눌러 주세요.</p>
+    <div class="sketch-actions">
+      <button type="button" data-action="clear-sketch"><i class="mu-icon ico-reset" aria-hidden="true"></i>측정 지우기</button>
+      <button type="button" data-action="stop-sketch" disabled>측정 종료</button>
+    </div>
+  </section>
+
+  <button type="button" class="list-toggle" data-action="open-list">
+    <i class="mu-icon ico-expand" aria-hidden="true"></i>
+    목록 <span id="list-toggle-count"></span>
+  </button>
+</main>
+
+        <aside id="status-panel" class="status-panel" aria-label="KRDS 현황" hidden>
+  <div id="status-body" class="status-body">
+    <header class="status-head">
+      <h2>KRDS 현황</h2>
+      <button type="button" class="status-close" data-action="close-status" aria-label="현황 닫기">
+        <i class="mu-icon ico-close" aria-hidden="true"></i>
+      </button>
+    </header>
+    <div class="status-summary">
+      <p>검색 결과<strong><span id="stat-total">0</span>곳</strong></p>
+      <p>현재 지도 범위<strong><span id="stat-bounds">0</span>곳</strong></p>
+    </div>
+    <p class="status-lead">막대는 검색 결과에서 각 항목이 차지하는 비율입니다.</p>
+
+    <section>
+      <h3>관리유형</h3>
+      <ul id="stat-types" class="stat-list"></ul>
+    </section>
+    <section>
+      <h3>해역</h3>
+      <ul id="stat-seas" class="stat-list"></ul>
+    </section>
+    <section>
+      <h3>선택한 도서</h3>
+      <div id="stat-selected" class="stat-selected">
+        <p>목록이나 지도에서 도서를 선택하면 요약이 표시됩니다.</p>
+      </div>
+    </section>
+    <p class="status-note">면적·좌표·관리유형은 화면 구성용 표본이며 고시 정보와 다를 수 있습니다.</p>
+  </div>
+</aside>
+
+      </div>
+    </div>
+
+    <!-- 전체메뉴는 헤더의 KRDS 모바일 메뉴를 사용합니다. -->
+
+    <section id="modal_guide" class="krds-modal fade" role="dialog" aria-labelledby="tit_modal_guide">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="tit_modal_guide" class="modal-title">KRDS 관리유형</h2>
+      </div>
+      <div class="modal-conts">
+        <div class="conts-area">
+          <p class="detail-copy">
+            KRDS의 보전 및 관리에 관한 법률에 따라 KRDS는 보전 가치와 이용 가능성에 따라 네 유형으로 나뉩니다.
+            이 화면의 유형 배정은 안내를 위한 표본입니다.
+          </p>
+          <ul class="guide-list">
+            <li>
+              <span class="krds-badge outline-danger">절대보전</span>
+              <p>보전 가치가 매우 높아 출입, 채취, 건축 등 인위적 행위를 원칙적으로 제한하는 도서입니다.</p>
+            </li>
+            <li>
+              <span class="krds-badge outline-warning">준보전</span>
+              <p>보전을 전제로 조사와 제한적 출입처럼 허용된 행위만 할 수 있는 도서입니다.</p>
+            </li>
+            <li>
+              <span class="krds-badge outline-success">이용가능</span>
+              <p>규정된 범위에서 출입과 체험 등 이용이 가능한 도서입니다.</p>
+            </li>
+            <li>
+              <span class="krds-badge outline-information">개발가능</span>
+              <p>관리계획에 따라 개발 행위를 검토할 수 있는 도서입니다.</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="modal-btn btn-wrap">
+        <button type="button" class="krds-btn medium primary close-modal">확인</button>
+      </div>
+      <button type="button" class="krds-btn medium icon btn-close close-modal">
+        <span class="sr-only">닫기</span>
+        <i class="mu-icon ico-close" aria-hidden="true"></i>
+      </button>
+    </div>
+  </div>
+  <div class="modal-back"></div>
+</section>
+
+<section id="modal_help" class="krds-modal fade" role="dialog" aria-labelledby="tit_modal_help">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="tit_modal_help" class="modal-title">이용안내</h2>
+      </div>
+      <div class="modal-conts">
+        <div class="conts-area">
+          <ol class="help-list">
+            <li>왼쪽 목록에서 도서를 고르거나 지도의 점을 누르면 위치가 맞춰집니다.</li>
+            <li>도서명, 관리번호, 지역으로 검색할 수 있습니다.</li>
+            <li>지도 왼쪽 위의 관리유형과 레이어는 같은 조건을 목록과 지도에 함께 적용합니다.</li>
+            <li class="help-tree">검색 결과를 <strong>도서 목록</strong>이나 <strong>지역별 트리</strong>로 볼 수 있습니다.</li>
+            <li class="help-regions"><strong>목록 보기</strong>에서 <strong>지역별 트리</strong>를 열고 해역 아래 시·도를 누르면 해당 지역의 도서 목록이 열립니다. 여러 지역을 함께 보려면 체크박스를 선택하세요.</li>
+            <li><strong>상세보기</strong>에서 도서별 기본정보와 관리기준을 확인합니다.</li>
+          </ol>
+          <p class="detail-copy">슬래시(/) 키로 검색창에 초점을 옮기고, Esc로 열린 메뉴와 패널을 닫을 수 있습니다.</p>
+        </div>
+      </div>
+      <div class="modal-btn btn-wrap">
+        <button type="button" class="krds-btn medium primary close-modal">확인</button>
+      </div>
+      <button type="button" class="krds-btn medium icon btn-close close-modal">
+        <span class="sr-only">닫기</span>
+        <i class="mu-icon ico-close" aria-hidden="true"></i>
+      </button>
+    </div>
+  </div>
+  <div class="modal-back"></div>
+</section>
+
+<section id="modal_privacy" class="krds-modal fade" role="dialog" aria-labelledby="tit_modal_privacy">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="tit_modal_privacy" class="modal-title">개인정보 처리 안내</h2>
+      </div>
+      <div class="modal-conts">
+        <div class="conts-area">
+          <p class="detail-copy">로그인 정보는 이 브라우저 세션에만 남고 서버로 보내지 않습니다. 검색 이력도 저장하지 않습니다.</p>
+          <p class="detail-copy">내 위치 버튼은 브라우저의 위치 정보만 사용하며, 허용한 동안에만 지도 중심을 옮기는 데 쓰입니다. 좌표는 전송하거나 저장하지 않습니다.</p>
+        </div>
+      </div>
+      <div class="modal-btn btn-wrap">
+        <button type="button" class="krds-btn medium primary close-modal">확인</button>
+      </div>
+      <button type="button" class="krds-btn medium icon btn-close close-modal">
+        <span class="sr-only">닫기</span>
+        <i class="mu-icon ico-close" aria-hidden="true"></i>
+      </button>
+    </div>
+  </div>
+  <div class="modal-back"></div>
+</section>
+
+<section id="modal_login" class="krds-modal fade" role="dialog" aria-labelledby="tit_modal_login">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="tit_modal_login" class="modal-title">로그인</h2>
+      </div>
+      <div class="modal-conts">
+        <div class="conts-area">
+          <form id="login-form" class="auth-fields">
+            <label>아이디
+              <input class="krds-input" name="userId" autocomplete="username" placeholder="아이디를 입력해 주세요" required />
+            </label>
+            <label>비밀번호
+              <input class="krds-input" type="password" name="password" autocomplete="current-password" placeholder="비밀번호를 입력해 주세요" required />
+            </label>
+            <p id="login-error" role="alert" hidden></p>
+            <button type="submit" class="krds-btn medium primary">로그인</button>
+          </form>
+          <div class="auth-links">
+            <button type="button" class="auth-join-link open-modal" id="login-to-join" data-auth="join" data-target="modal_join">회원가입 바로가기</button>
+            <button type="button" class="auth-join-link is-sub open-modal" data-target="modal_login_guide">로그인 안내</button>
+          </div>
+          <p class="auth-note">체험용 로그인입니다. 이 탭에서 가입한 정보로 이용하세요. 실제 비밀번호는 입력하지 마세요.</p>
+        </div>
+      </div>
+      <button type="button" class="krds-btn medium icon btn-close close-modal">
+        <span class="sr-only">닫기</span>
+        <i class="mu-icon ico-close" aria-hidden="true"></i>
+      </button>
+    </div>
+  </div>
+  <div class="modal-back"></div>
+</section>
+
+<section id="modal_join" class="krds-modal fade" role="dialog" aria-labelledby="tit_modal_join">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="tit_modal_join" class="modal-title">회원가입</h2>
+      </div>
+      <div class="modal-conts">
+        <div class="conts-area">
+          <form id="join-form" class="auth-fields">
+            <label>이름
+              <input class="krds-input" name="name" autocomplete="name" required />
+            </label>
+            <label>아이디
+              <input class="krds-input" name="userId" autocomplete="username" required />
+            </label>
+            <label>비밀번호
+              <input class="krds-input" type="password" name="password" autocomplete="new-password" required />
+            </label>
+            <button type="submit" class="krds-btn medium primary">가입하고 로그인</button>
+          </form>
+          <p class="auth-note">체험용 가입입니다. 실제 개인정보와 비밀번호는 입력하지 마세요. 가입 정보는 이 탭을 닫으면 사라집니다.</p>
+        </div>
+      </div>
+      <button type="button" class="krds-btn medium icon btn-close close-modal">
+        <span class="sr-only">닫기</span>
+        <i class="mu-icon ico-close" aria-hidden="true"></i>
+      </button>
+    </div>
+  </div>
+  <div class="modal-back"></div>
+</section>
+
+<section id="modal_login_guide" class="krds-modal fade" role="dialog" aria-labelledby="tit_modal_login_guide">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="tit_modal_login_guide" class="modal-title">로그인 안내</h2>
+      </div>
+      <div class="modal-conts">
+        <div class="conts-area">
+          <ol class="help-list">
+            <li>로그인 창의 <strong>회원가입 바로가기</strong>를 눌러 체험용 정보를 입력합니다.</li>
+            <li>가입이 끝나면 그 아이디로 로그인된 상태가 됩니다.</li>
+            <li>로그아웃한 뒤에는 같은 탭에서 같은 아이디와 비밀번호로 다시 로그인할 수 있습니다.</li>
+            <li><strong>로그아웃</strong>을 누르면 이 브라우저의 로그인 상태가 지워집니다.</li>
+          </ol>
+          <p class="auth-note">이 화면의 회원 기능은 누리집 구성을 보여 주기 위한 것입니다. 입력값은 서버에 저장되지 않습니다.</p>
+        </div>
+      </div>
+      <div class="modal-btn btn-wrap">
+        <button type="button" class="krds-btn medium primary close-modal">확인</button>
+      </div>
+      <button type="button" class="krds-btn medium icon btn-close close-modal">
+        <span class="sr-only">닫기</span>
+        <i class="mu-icon ico-close" aria-hidden="true"></i>
+      </button>
+    </div>
+  </div>
+  <div class="modal-back"></div>
+</section>
+
+<section id="modal_law" class="krds-modal fade" role="dialog" aria-labelledby="tit_modal_law">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="tit_modal_law" class="modal-title">관련 법령</h2>
+      </div>
+      <div class="modal-conts">
+        <div class="conts-area">
+          <p class="detail-copy">KRDS의 보전 및 관리에 관한 법률에 따라 KRDS는 절대보전, 준보전, 이용가능, 개발가능으로 나뉩니다.</p>
+          <p class="detail-copy">이 화면의 법령 안내는 템플릿용 요약입니다. 실제 조문과 관리계획 고시는 연결하지 않습니다.</p>
+        </div>
+      </div>
+      <div class="modal-btn btn-wrap">
+        <button type="button" class="krds-btn medium primary close-modal">확인</button>
+      </div>
+      <button type="button" class="krds-btn medium icon btn-close close-modal">
+        <span class="sr-only">닫기</span>
+        <i class="mu-icon ico-close" aria-hidden="true"></i>
+      </button>
+    </div>
+  </div>
+  <div class="modal-back"></div>
+</section>
+
+<section id="modal_notice" class="krds-modal fade" role="dialog" aria-labelledby="tit_modal_notice">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="tit_modal_notice" class="modal-title">공지사항</h2>
+      </div>
+      <div class="modal-conts">
+        <div class="conts-area">
+          <ul class="help-list">
+            <li>2026.12.01 KRDS 현황 지도 화면을 열었습니다.</li>
+            <li>2026.11.18 관리유형 범례 색을 정리했습니다.</li>
+            <li>2026.10.02 회원서비스 안내를 추가했습니다.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="modal-btn btn-wrap">
+        <button type="button" class="krds-btn medium primary close-modal">확인</button>
+      </div>
+      <button type="button" class="krds-btn medium icon btn-close close-modal">
+        <span class="sr-only">닫기</span>
+        <i class="mu-icon ico-close" aria-hidden="true"></i>
+      </button>
+    </div>
+  </div>
+  <div class="modal-back"></div>
+</section>
+
+<section id="modal_archive" class="krds-modal fade" role="dialog" aria-labelledby="tit_modal_archive">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="tit_modal_archive" class="modal-title">자료실</h2>
+      </div>
+      <div class="modal-conts">
+        <div class="conts-area">
+          <ul class="help-list">
+            <li>KRDS 관리유형 안내문</li>
+            <li>현황지도 이용 안내</li>
+            <li>개인정보 처리 안내</li>
+          </ul>
+          <p class="auth-note">자료 파일은 이 템플릿에 포함하지 않았습니다.</p>
+        </div>
+      </div>
+      <div class="modal-btn btn-wrap">
+        <button type="button" class="krds-btn medium primary close-modal">확인</button>
+      </div>
+      <button type="button" class="krds-btn medium icon btn-close close-modal">
+        <span class="sr-only">닫기</span>
+        <i class="mu-icon ico-close" aria-hidden="true"></i>
+      </button>
+    </div>
+  </div>
+  <div class="modal-back"></div>
+</section>
+
+<section id="modal_faq" class="krds-modal fade" role="dialog" aria-labelledby="tit_modal_faq">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="tit_modal_faq" class="modal-title">자주 묻는 질문</h2>
+      </div>
+      <div class="modal-conts">
+        <div class="conts-area">
+          <p class="detail-copy"><strong>로그인은 꼭 해야 하나요?</strong><br />지도와 목록은 로그인 없이 볼 수 있습니다.</p>
+          <p class="detail-copy"><strong>비밀번호를 잊으면 어떻게 하나요?</strong><br />이 화면은 서버 계정이 없습니다. 로그아웃한 뒤 회원가입으로 다시 만들면 됩니다.</p>
+        </div>
+      </div>
+      <div class="modal-btn btn-wrap">
+        <button type="button" class="krds-btn medium primary close-modal">확인</button>
+      </div>
+      <button type="button" class="krds-btn medium icon btn-close close-modal">
+        <span class="sr-only">닫기</span>
+        <i class="mu-icon ico-close" aria-hidden="true"></i>
+      </button>
+    </div>
+  </div>
+  <div class="modal-back"></div>
+</section>
+
+
+    <div id="toast" class="app-toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

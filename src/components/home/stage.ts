@@ -6,7 +6,6 @@ export type Editor = {
   setTool: (tool: Tool) => void;
   setPoint: (letter: Letter, index: number, point: Point) => void;
   setMode: (letter: Letter, mode: Mode) => void;
-  nextTitle: () => void;
   reset: (letter?: Letter) => void;
 };
 

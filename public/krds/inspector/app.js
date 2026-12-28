@@ -44,11 +44,6 @@ function route() {
     current = 0;
     history.replaceState(null,'','#scan-setup');
   }
-  const activeLink = current < 0 ? '#overview-title' : location.hash;
-  for (const link of document.querySelectorAll('.topbar nav a')) {
-    if (link.hash === activeLink) link.setAttribute('aria-current','page');
-    else link.removeAttribute('aria-current');
-  }
   select('#home').hidden = current !== -1;
   select('#workspace').hidden = current === -1;
   stepButtons.forEach((button,i) => {

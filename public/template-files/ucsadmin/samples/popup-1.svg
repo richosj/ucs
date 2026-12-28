@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480" viewBox="0 0 640 480" xml:lang="ko" role="img">
+  <title>포털 서비스 정기 점검 안내</title>
+  <defs>
+    <linearGradient id="sky" x2="1" y2="1">
+      <stop stop-color="#f2f8ff"/>
+      <stop offset="1" stop-color="#d7eaff"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#398dfa"/>
+      <stop offset="1" stop-color="#164fb7"/>
+    </linearGradient>
+    <g id="server">
+      <rect width="222" height="56" y="6" rx="14" fill="#19499b"/>
+      <rect width="222" height="56" rx="14" fill="url(#blue)"/>
+      <path d="M26 21v14m14-14v14m14-14v14" stroke="#a7d9ff" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="172" cy="28" r="6" fill="#97f6dc"/>
+      <circle cx="194" cy="28" r="6" fill="#fff"/>
+    </g>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h640v480H0z"/>
+  <circle cx="610" cy="356" r="242" fill="#c4e0ff"/>
+  <path d="M0 416C156 416 232 311 384 347S541 424 640 390v90H0z" fill="#afceff"/>
+  <g fill="none" stroke="#fff" stroke-width="3">
+    <path d="M0 358h81a20 20 0 0 0 20-20v-27a20 20 0 0 1 20-20h63"/>
+    <path d="M640 188h-48a24 24 0 0 0-24 24v36a24 24 0 0 1-24 24h-40"/>
+    <circle cx="192" cy="291" r="8" fill="#70a8f3"/>
+  </g>
+  <g font-family="'Pretendard GOV','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-weight="700" letter-spacing="-3">
+    <text x="46" y="93" font-size="57" fill="#12315e">포털 서비스</text>
+    <text x="44" y="175" font-size="72" fill="#154aa0">정기 점검 안내</text>
+  </g>
+  <ellipse cx="388" cy="434" rx="201" ry="16" fill="#749fde" opacity=".48"/>
+  <rect x="259" y="235" width="194" height="180" rx="12" fill="#12366a"/>
+  <use href="#server" x="245" y="221"/>
+  <use href="#server" x="245" y="294"/>
+  <use href="#server" x="245" y="367"/>
+  <g transform="translate(501 356)">
+    <circle cy="6" r="85" fill="#16468e"/>
+    <circle r="85" fill="#2178df"/>
+    <circle r="73" fill="#fff"/>
+    <path d="M0-61v7m61 54h-7M0 61v-7M-61 0h7" stroke="#80abe2" stroke-width="6" stroke-linecap="round"/>
+    <path d="M0-42V0l31 18" fill="none" stroke="#153968" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle r="9" fill="#ff9943"/>
+  </g>
+  <path d="m528 70 5 15 15 5-15 5-5 15-5-15-15-5 15-5zM153 373l4 12 12 4-12 4-4 12-4-12-12-4 12-4z" fill="#5488d9"/>
+  <circle cx="566" cy="58" r="6" fill="#95bcf2"/>
+</svg>

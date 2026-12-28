@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480" viewBox="0 0 640 480" xml:lang="ko" role="img">
+  <title>온라인 민원 이용 안내</title>
+  <defs>
+    <linearGradient id="sky" x2="1" y2="1">
+      <stop stop-color="#fff9ef"/>
+      <stop offset="1" stop-color="#ffe6c5"/>
+    </linearGradient>
+    <linearGradient id="screen" x2="1" y2="1">
+      <stop stop-color="#ffce7e"/>
+      <stop offset="1" stop-color="#fb9852"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h640v480H0z"/>
+  <circle cx="545" cy="293" r="204" fill="#ffdcab"/>
+  <path d="M0 368c150 35 234-63 346-12s166 27 294-13v137H0z" fill="#ffc892"/>
+  <g font-family="'Pretendard GOV','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-weight="700" letter-spacing="-3">
+    <text x="46" y="93" font-size="57" fill="#542e22">온라인 민원</text>
+    <text x="44" y="175" font-size="72" fill="#a54014">이용 안내</text>
+  </g>
+  <g transform="translate(78 87) scale(.8)">
+    <ellipse cx="390" cy="435" rx="202" ry="15" fill="#d18657" opacity=".39"/>
+    <path d="M351 365h82l8 58h-98z" fill="#acb7d0"/>
+    <rect x="306" y="418" width="172" height="16" rx="8" fill="#f8faff"/>
+    <rect x="214" y="184" width="356" height="206" rx="20" fill="#333b59"/>
+    <rect x="228" y="198" width="328" height="162" rx="10" fill="url(#screen)"/>
+    <circle cx="392" cy="375" r="5" fill="#aab7d4"/>
+    <path d="M313 360V165q0-14 14-14h113l50 50v159" fill="#bf5722" opacity=".25"/>
+    <path d="M305 360V157q0-14 14-14h113l50 50v167Z" fill="#fff"/>
+    <path d="M432 143v37q0 13 13 13h37Z" fill="#ffd48c"/>
+    <g stroke-linecap="round">
+      <path d="M337 197h58" stroke="#fa9047" stroke-width="13"/>
+      <path d="M337 235h111m-111 27h111m-111 27h61m-61 27h76" stroke="#e5d8cc" stroke-width="8"/>
+    </g>
+    <circle cx="289" cy="302" r="58" fill="#19675e"/>
+    <circle cx="289" cy="298" r="58" fill="#138c7a"/>
+    <path d="m262 298 19 19 36-39" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="m467 297 108 43-42 13 35 40-23 20-35-41-19 38Z" stroke="#313857" stroke-width="7" stroke-linejoin="round" fill="#fff"/>
+    <path d="M153 303h29m-11-50 23 18m-22 82 21-18" stroke="#f69a50" stroke-width="8" stroke-linecap="round"/>
+  </g>
+  <path d="m522 65 6 18 18 6-18 6-6 18-6-18-18-6 18-6zM99 378l4 12 12 4-12 4-4 12-4-12-12-4 12-4z" fill="#eb8942"/>
+</svg>

@@ -19,11 +19,22 @@ npm run dev
 | `/ucs` | 홈. V 이동, M 선택, P 펜, R 초기화 |
 | `/ucs/projects` | 연도별 목록과 상세. 방향키로 이동하고 Esc로 닫기 |
 | `/ucs/krds` | KRDS Inspector 및 UCS 적용 가이드 |
+| `/ucs/templates` | UCSMAP과 UCSADMIN 미리보기 및 ZIP 다운로드 |
 | `/ucs/about` | About |
 | `/ucs/admin/login` | 관리자 로그인 |
 | `/ucs/admin/projects` | 검색, 필터, 페이지 이동 |
 | `/ucs/admin/projects/new` | 프로젝트 등록 |
 | `/ucs/admin/projects/[id]/edit` | 프로젝트 수정 |
+
+## 템플릿 파일
+
+`public/template-files`에 미리보기와 ZIP을 함께 보관합니다. 압축을 모두 풀고 Chrome이나 Edge에서 `index.html`을 열면 됩니다. UCSMAP의 배경지도에는 인터넷 연결이 필요합니다. UCSADMIN은 브라우저에 예시 데이터를 저장하며 UCS 운영 계정이나 DB에 연결하지 않습니다.
+
+원본을 갱신할 때 두 Vite 프로젝트에서 각각 `npm ci`와 `npm run build`를 실행한 뒤 UCS 루트에서 아래 명령을 실행합니다. 두 경로는 각 프로젝트의 루트입니다. 패키징은 UCSADMIN에 설치된 esbuild와 fflate를 사용합니다.
+
+```powershell
+node preview/package-templates.mjs "$HOME\muindo-map" "..\ucsadmin"
+```
 
 ## KRDS Guide
 

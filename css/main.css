@@ -15,11 +15,10 @@ body.tool-marquee,body.tool-pen{cursor:crosshair}
 
 .stage .dotfield{position:absolute; z-index:0; background:var(--dots); opacity:.9}
 .dot-1{left:22vw; top:1vh; width:16vw; height:7vh}
-.dot-2{left:0; top:66vh; width:6vw; height:20vh}
 .dot-4{left:30vw; bottom:0; width:14vw; height:5vh}
 .stage .dot-logo{position:absolute; z-index:0; pointer-events:none; height:auto}
-.stage .dot-logo-1{left:81.23vw; top:41.99vh; width:14vw; opacity:.28}
-.stage .dot-logo-2{left:70.43vw; top:1.56vh; width:16.92vw; opacity:.16}
+.stage .dot-logo-1{left:82vw; top:36vh; width:15.5vw; opacity:.28}
+.stage .dot-logo-2{left:-1vw; top:32vh; width:16.92vw; opacity:.16}
 
 .edge-arrow{position:absolute; z-index:30; width:46px; height:30px}
 .edge-arrow svg{width:100%; height:100%}
@@ -65,12 +64,10 @@ body.tool-marquee,body.tool-pen{cursor:crosshair}
 .f-s      {--i:2; --c:var(--orange); left:54.1vw; top:7vh;    width:24.9vw; height:55vh; z-index:5}
 .f-krds   {--i:3; --c:var(--blue);   left:68.1vw; top:68.5vh; width:19vw;   height:22vh; z-index:7}
 .f-project{--i:4; --c:var(--orange); left:47vw;   top:74.7vh; width:19vw;   height:19vh; z-index:8}
-.f-yellow {--i:5;                    left:-1.5vw; top:24vh;   width:14vw;   height:30vh; z-index:1}
 .f-pill   {--i:6;                    left:39.5vw; top:12vh;   width:13vw;   height:16vh; z-index:6}
 .f-measure{--i:7;                    left:23vw;   top:66vh;   width:10.5vw; height:21vh; z-index:2}
 
 /* 프레임 안 그림 */
-.f-yellow .shape{position:absolute; inset:14% 14% 14% 18%; background:var(--yellow); border:3px solid var(--ink); border-radius:30px}
 .frame .art{position:absolute; inset:0; width:100%; height:100%; overflow:visible}
 .f-pill .pill{fill:var(--blue); transform-box:fill-box; transform-origin:center; animation:breath 2.6s ease-in-out infinite alternate}
 .f-measure .disc{fill:var(--yellow)}
@@ -208,7 +205,6 @@ body.tool-marquee,body.tool-pen{cursor:crosshair}
 
 /* 화살표 옆 실시간 좌표 */
 .coordtag{position:absolute; z-index:30; padding:2px 4px; background:#fff; font-size:11px; font-weight:700; line-height:1.3; font-variant-numeric:tabular-nums; pointer-events:none}
-#ctL{left:8px; top:calc(33vh + 36px)}
 #ctR{right:8px; top:calc(58vh - 34px); text-align:right}
 
 /* --------------------------------------------------------------------------
@@ -234,16 +230,14 @@ body.tool-marquee,body.tool-pen{cursor:crosshair}
   opacity:0; scale:.7; transition:opacity .4s .6s, scale .7s var(--pop) .6s}
 .ready .anatomy{opacity:1; scale:1}
 .anatomy .diamond{position:absolute; top:0; width:73.9%; aspect-ratio:1; border:3px solid var(--ink); rotate:45deg}
-.anatomy .diamond.back{left:36.9%; background:#000}
-.anatomy .diamond.front{left:63.1%; background:var(--pink)}
+.anatomy .diamond.back{left:36.9%; background:white}
+.anatomy .diamond.front{left:63.1%; background:#ffede5}
 .anatomy span{position:absolute; z-index:2; display:flex; align-items:center; gap:.45em; height:10.6%; padding:0 .7em 0 .55em;
   background:#fff; border:2.5px solid var(--ink); border-radius:99px; font-size:clamp(12px, 1.05vw, 18px); font-weight:800; letter-spacing:-.02em}
 .anatomy span::before{content:''; width:.7em; height:.7em; border:2px solid var(--ink); border-radius:50%; background:var(--c)}
 .anatomy .planning{--c:var(--blue); left:43.7%; top:27%}
 .anatomy .design{--c:var(--green); left:47.4%; top:44.7%}
 .anatomy .publishing{--c:var(--orange); left:51%; top:62.4%}
-.coord{position:absolute; right:1.6vw; bottom:5.6vh; z-index:21; font-size:10px; font-weight:500; line-height:1.4; text-align:right}
-.foot-pink{position:absolute; right:1.6vw; bottom:.8vh; z-index:24; color:var(--pink); font-weight:800; font-size:clamp(13px, 1.5vw, 22px); letter-spacing:-.02em}
 
 /* --------------------------------------------------------------------------
    유령 커서 — 가만히 있을 때 혼자 화면을 만지는 데모 (main.js)
@@ -266,7 +260,7 @@ body.tool-marquee,body.tool-pen{cursor:crosshair}
   .f-u{width:24.1vw;height:54.6vh}
   .f-c{left:33vw;top:31.2vh;width:25.1vw;height:52.6vh}
   .f-s{left:55.1vw;top:7vh;width:24vw;height:55.6vh}
-  .f-c .glyph{inset:5.5% 6.5%;width:87%;height:89%}
+  .f-c .glyph{inset:4% 4%;width:92%;height:92%}
   .f-s .glyph{inset:6% 3.5%;width:93%;height:88%;scale:.96 1.09;translate:0 5%}
   .f-u .glyph{translate:0 -1%}
   .f-project{--c:#ff8b3e;top:75.4vh}
@@ -282,17 +276,14 @@ body.tool-marquee,body.tool-pen{cursor:crosshair}
   .stage:not(:has(.frame:hover .glyph,.palette:focus-within)) .inspector{display:none}
   .anatomy{left:77.4vw;top:60.5vh;width:25.8vw;height:33.9vh}
   .anatomy .diamond{width:52.6%;top:50%;translate:0 -50%;border-radius:15%}
-  .anatomy .diamond.back{left:10%;background:#000}
+  .anatomy .diamond.back{left:10%;background:white}
   .anatomy .diamond.front{left:36.2%}
   .anatomy span{width:32%;height:11.8%;font-size:.91vw;justify-content:center;gap:.4em;padding:0;font-weight:700}
   .anatomy .planning{left:42.8%;top:26%}
   .anatomy .design{left:46.5%;top:44%}
   .anatomy .publishing{left:50.2%;top:62%}
   .edge-arrow.r{top:58.5vh}
-  .foot-pink{bottom:0;right:1vw;font-size:1.1vw;line-height:1.1}
-  .coord{bottom:4.5vh}
-  .dot-1,.dot-2,.dot-4{--dots:radial-gradient(#888 1.1px,transparent 1.5px) 0 0 / 10px 10px}
-  .stage .dot-2{top:66vh;height:12vh}
+  .dot-1,.dot-4{--dots:radial-gradient(#888 1.1px,transparent 1.5px) 0 0 / 10px 10px}
   .stage .dot-4{height:4vh}
   .f-krds .shape-btn{height:62%}
   .f-project .shape-btn{height:59%}
@@ -303,6 +294,35 @@ body.tool-marquee,body.tool-pen{cursor:crosshair}
   .stage .anatomy::before{content:"";position:absolute;left:60%;top:34%;height:33%;border-left:1.5px dashed var(--ink);rotate:-15deg}
 
 
+}
+@media (min-width:861px){
+  .stage .headline{left:1.45vw;top:1vh;letter-spacing:-.02em;color:#ffe3da}
+  .stage .dot-1{left:auto;right:0;top:0;width:13vw;height:14vh;opacity:.45}
+  .f-u{left:11.5vw;top:10vh;width:24vw;height:54vh}
+  .f-c{left:33vw;top:29.2vh;width:25vw;height:52vh}
+  .f-s{left:55.65vw;top:14vh;width:24vw;height:55vh}
+  .stage .f-s .glyph{translate:0 0;scale:1 1.06}
+  .f-project{left:41.4vw;top:77.5vh;height:19vh}
+  .f-krds{left:61.8vw;top:72vh;height:19vh}
+  .f-measure{left:24.2vw;top:66vh;width:7.7vw;height:15.5vh}
+  .f-pill{left:43.4vw;top:15vh;width:9.1vw;height:11.2vh}
+  .stage .menu{top:65.6vh;line-height:8vh;font-size:min(3.6vw,6.5vh);letter-spacing:-.04em}
+  .stage .info{top:10vh;right:1.25vw}
+  .stage .toolbar{left:1.8vw;top:11.3vh}
+  .stage .abox-1{left:36.2vw;top:13vh}
+  .stage .abox-2{left:80.2vw;top:33vh}
+  .stage .abox-3{left:44.5vw;top:61vh}
+  .stage .deco-1{left:19vw;top:19vh}
+  .stage .deco-3{left:72vw;top:22vh}
+  .stage .anatomy{left:73.3vw;top:62.6vh}
+  .stage .anatomy .diamond.front{left:41%}
+  .stage .anatomy .diamond.back{left:26%}
+  .stage .anatomy .planning{left:48%}
+  .stage .anatomy .design{left:51.7%}
+  .stage .anatomy .publishing{left:55.4%}
+  .stage .anatomy::before{left:67%}
+  .stage .edge-arrow.r{top:54vh}
+  #ctR{top:51vh}
 }
 @media (min-width:861px) and (min-aspect-ratio: 19/10){
   .stage .headline{font-size:6.25vw;scale:1 .88;transform-origin:left top}
@@ -315,11 +335,10 @@ body.tool-marquee,body.tool-pen{cursor:crosshair}
 }
 @media (max-width:860px){
   body:has(.stage){overflow:auto}
-  .toolbar,.deco,.edge-arrow,.dotfield,.dot-logo,.coord,.palette,.abox,.coordtag,.xy,.props,.f-pill,.f-measure{display:none!important}
+  .toolbar,.deco,.edge-arrow,.dotfield,.dot-logo,.palette,.abox,.coordtag,.xy,.props,.f-pill,.f-measure{display:none!important}
   .stage{display:grid; gap:18px; padding:110px 16px 30px}
   :where(.stage) .menu{font-size:clamp(20px, 4vw, 26px); width:auto}
   :where(.stage) .menu a{line-height:1.7}
-  .foot-pink{position:static; text-align:right}
   .frame,.info,.inspector,.menu,.anatomy{position:relative!important; left:auto!important; right:auto!important; top:auto!important; bottom:auto!important; width:auto!important}
   .frame{height:62vw!important}
   .anatomy{width:70vw!important; height:70vw!important; margin:0 auto}
@@ -327,8 +346,6 @@ body.tool-marquee,body.tool-pen{cursor:crosshair}
   .anatomy .diamond.back{left:8%}
   .anatomy .diamond.front{left:36%}
 }
-
-
-
-
-
+.stage .menu img{width:1.8em;height:auto;margin-left:.18em;margin-right:auto}
+.stage .menu a{justify-content:space-between}
+@media(max-width:860px){.stage .menu img{width:3.2em}}

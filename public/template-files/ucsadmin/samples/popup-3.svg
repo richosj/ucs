@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480" viewBox="0 0 640 480" xml:lang="ko" role="img">
+  <title>시민 의견 설문조사</title>
+  <defs>
+    <linearGradient id="sky" x2="1" y2="1">
+      <stop stop-color="#f8f6ff"/>
+      <stop offset="1" stop-color="#e3ddff"/>
+    </linearGradient>
+    <linearGradient id="board" x2="1" y2="1">
+      <stop stop-color="#8e77e9"/>
+      <stop offset="1" stop-color="#5743b9"/>
+    </linearGradient>
+    <g id="row">
+      <rect width="29" height="29" rx="7" fill="#e6e2ff"/>
+      <path d="M49 8h101M49 22h68" stroke="#c7bff3" stroke-width="6" stroke-linecap="round"/>
+    </g>
+    <path id="tick" d="m7 13 7 8L32 2" fill="none" stroke="#5a43c0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h640v480H0z"/>
+  <circle cx="525" cy="331" r="211" fill="#dad1ff"/>
+  <path d="M0 420Q172 316 361 375t279-36v141H0z" fill="#c7bbff"/>
+  <g font-family="'Pretendard GOV','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-weight="700" letter-spacing="-3">
+    <text x="46" y="93" font-size="57" fill="#35256d">시민 의견</text>
+    <text x="44" y="175" font-size="72" fill="#5938b7">설문조사</text>
+  </g>
+  <ellipse cx="449" cy="440" rx="163" ry="16" fill="#8c79cf" opacity=".4"/>
+  <g transform="translate(351 157) rotate(6 115 141)">
+    <rect width="226" height="278" rx="22" fill="#483298"/>
+    <rect width="226" height="272" rx="22" fill="url(#board)"/>
+    <rect x="15" y="15" width="196" height="241" rx="12" fill="#fff"/>
+    <path d="M70 0h20a23 23 0 0 1 46 0h20q9 0 9 9v16q0 9-9 9H70q-9 0-9-9V9q0-9 9-9" fill="#392d75"/>
+    <circle cx="113" r="9" fill="#ddd4ff"/>
+    <path d="M37 65h108" stroke="#8b75eb" stroke-width="10" stroke-linecap="round"/>
+    <use href="#row" x="33" y="97"/>
+    <use href="#tick" x="33" y="97"/>
+    <use href="#row" x="33" y="148"/>
+    <use href="#tick" x="33" y="148"/>
+    <use href="#row" x="33" y="199"/>
+  </g>
+  <g transform="translate(583 205) rotate(35)">
+    <rect width="42" height="52" rx="13" fill="#fc8585"/>
+    <path d="M0 36h42v130H0z" fill="#ffcc60"/>
+    <path d="M27 36h15v130H27z" fill="#f49f32"/>
+    <path d="M0 26h42v16H0z" fill="#ffe4d2"/>
+    <path d="m0 166 21 47 21-47" fill="#ffdfb3"/>
+    <path d="m13 195 8 18 8-18Z" fill="#372763"/>
+  </g>
+  <g transform="translate(158 242)">
+    <path d="M25 0h91a25 25 0 0 1 25 25v37a25 25 0 0 1-25 25h-10v25L77 87H25A25 25 0 0 1 0 62V25A25 25 0 0 1 25 0Z" fill="#7761db"/>
+    <g fill="#fff">
+      <circle cx="41" cy="44" r="8"/>
+      <circle cx="70" cy="44" r="8"/>
+      <circle cx="99" cy="44" r="8"/>
+    </g>
+  </g>
+  <path d="M510 84l8-18m22 35 20-11m-13 40 21 3" stroke="#9d8be5" stroke-width="8" stroke-linecap="round"/>
+  <path d="m89 332 5 15 15 5-15 5-5 15-5-15-15-5 15-5zM350 87l4 12 12 4-12 4-4 12-4-12-12-4 12-4z" fill="#9984e8"/>
+</svg>

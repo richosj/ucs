@@ -14,7 +14,7 @@ test.beforeEach(async ({ page }) => {
   await expect(page.locator("body.ready .stage")).toBeVisible();
 });
 
-test("글리프 정보, 글자 모드, 프로젝트 수와 배경 문구", async ({ page }) => {
+test("글리프 정보, 글자 모드,  배경 문구", async ({ page }) => {
   await expect(page.locator(".menu a")).toHaveText(["KRDS", "Project", "Template", "About"]);
   await page.locator(".f-c").hover();
   await expect(page.locator("#insWord")).toHaveText("Creative");
@@ -24,8 +24,7 @@ test("글리프 정보, 글자 모드, 프로젝트 수와 배경 문구", async
     await page.locator(`.f-u button[data-mode="${mode}"]`).click();
     await expect(page.locator(".f-u .glyph")).toHaveAttribute("data-mode", mode);
   }
-  const count = (await page.locator(".coord").textContent())!.match(/W\s+(\d+)/)![1];
-  for (const text of ["Archive & Lab", "Make it Clear", "Since 2017", `${count} Projects`, "UI/UX Creative Service"]) {
+  for (const text of ["Creative Archive", "UIUX LAB", "Since 2017", "UI/UX Creative Service"]) {
     await page.locator(".abox-1").click();
     await expect(page.locator("#headline")).toHaveText(text);
   }
@@ -85,9 +84,7 @@ test("좁은 화면에서 세로로 배치하고 도구를 숨긴다", async ({ 
   const first = (await page.locator(".f-u").boundingBox())!;
   const second = (await page.locator(".f-c").boundingBox())!;
   expect(second.y).toBeGreaterThan(first.y + first.height);
-  const menu = (await page.locator(".menu").boundingBox())!;
-  const footer = (await page.locator(".foot-pink").boundingBox())!;
-  expect(footer.y).toBeGreaterThan(menu.y + menu.height);
+  await expect(page.locator(".menu")).toBeVisible();
   expect(await page.evaluate(() => document.body.scrollWidth)).toBeLessThanOrEqual(390);
 });
 
@@ -97,4 +94,3 @@ test("유휴 데모는 사용자 입력으로 중단된다", async ({ page }) =>
   await page.mouse.move(300, 200);
   await expect(page.locator("#ghost.on")).toHaveCount(0);
 });
-

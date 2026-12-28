@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="./assets/logo-BTGzra8I.svg" type="image/svg+xml">
+
+  <title>관리자 로그인</title>
+  <link rel="stylesheet" href="./assets/common-DflToPGg.css">
+<script defer src="./assets/ucsadmin.js"></script>
+</head>
+<body data-page="login">
+  <div id="krds-masthead" role="region" aria-label="공식 누리집 안내">
+  <div class="toggle-wrap">
+    <div class="toggle-head">
+      <div class="inner">
+        <span class="nuri-txt">이 누리집은 대한민국 공식 전자정부 누리집입니다.</span>
+        <button type="button" class="krds-btn xsmall text toggle-btn" data-action="masthead" aria-expanded="false" aria-controls="masthead-body">
+          <span class="masthead-prefix">공식 누리집</span> 확인방법
+          <span class="sr-only">열림</span>
+        </button>
+      </div>
+    </div>
+    <div class="toggle-body" id="masthead-body" hidden>
+      <div class="inner">
+        <ul class="krds-info-list decimal masthead-help" role="list">
+          <li role="listitem">웹 브라우저 주소창의 주소가 <strong>go.kr</strong> 또는 <strong>or.kr</strong>로 끝나는지 확인합니다.</li>
+          <li role="listitem">주소창의 자물쇠를 눌러 보안 연결이 적용됐는지 확인합니다.</li>
+          <li role="listitem">누리집 안내에서 운영 주체와 개인정보 처리 안내가 있는지 확인합니다.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+  <main class="login">
+    <a class="brand" href="./index.html">
+  <img src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2048.548%2048'%20fill='none'%3e%3cpath%20d='M48.5479%2024C48.5479%2037.2527%2037.6779%2048%2024.274%2048C10.87%2048%200%2037.2527%200%2024C0%2010.7473%2010.87%200%2024.274%200C37.6779%200%2048.5479%2010.7473%2048.5479%2024Z'%20fill='white'/%3e%3cpath%20d='M35.6614%2022.3245C31.804%2019.7314%2026.8653%2020.7846%2024.2668%2024.6862C22.1041%2027.9415%2018.8358%2028.3485%2017.5769%2028.3485C13.4452%2028.3485%2010.6288%2025.4761%209.78959%2022.508C9.78959%2022.508%209.77345%2022.4522%209.76538%2022.4203C9.75731%2022.3884%209.74924%2022.3564%209.74117%2022.3245C9.41031%2021.0798%209.32961%2020.4974%209.32961%2019.1809C9.32961%2012.0878%2016.6973%204.1809%2027.3011%204.1809C37.9048%204.1809%2044.3848%2012.3591%2045.9907%2016.907C45.9584%2016.8192%2045.9342%2016.7474%2045.91%2016.6676C42.8193%207.77133%2034.2976%201.38037%2024.2507%201.38037C11.6295%201.38037%201.38086%2011.5054%201.38086%2024.0001C1.38086%2035.1703%209.52328%2044.7208%2020.8291%2044.7208C29.835%2044.7208%2035.8954%2039.7261%2038.6714%2032.8405C40.1966%2029.0745%2039.1152%2024.6463%2035.6614%2022.3245Z'%20fill='%23003964'/%3e%3cpath%20d='M46.1284%2017.3377C44.7888%2012.9016%2038.5266%204.17285%2027.3015%204.17285C16.6978%204.17285%209.33008%2012.0798%209.33008%2019.1729C9.33008%2020.4893%209.41078%2021.0798%209.74164%2022.3165C9.60445%2021.7739%209.53182%2021.2314%209.53182%2020.7048C9.53182%2013.3085%2017.0125%208.19413%2024.7111%208.19413C35.1292%208.19413%2043.5783%2016.5399%2043.5783%2026.8404C43.5783%2034.9149%2038.8817%2041.9042%2032.0546%2045.2633C40.8588%2042.1197%2047.1371%2033.7819%2047.1371%2023.992C47.1371%2021.6782%2046.8224%2019.6356%2046.1364%2017.3377'%20fill='%23ED1A3B'/%3e%3c/svg%3e" width="38" height="38" alt="">
+  <span data-brand>UCS Admin</span>
+  <small>DEMO</small>
+</a>
+
+    <section class="panel">
+      <h1>관리자 로그인</h1>
+      <p class="demo-help">화면 체험용입니다. 아래 체험 계정을 사용해 주세요.</p>
+      <form id="login" class="form-stack">
+        <label>아이디<input class="krds-input" name="login" placeholder="아이디를 입력하세요" required autocomplete="username"></label>
+        <div>
+          <label for="password">비밀번호</label>
+          <div class="password">
+            <input class="krds-input" type="password" name="password" id="password" placeholder="비밀번호를 입력하세요" autocomplete="current-password" required>
+            <button type="button" class="icon-btn" id="show-password" aria-label="비밀번호 표시" aria-pressed="false"><i data-lucide="eye"></i></button>
+          </div>
+        </div>
+        <div class="krds-form-check">
+          <input type="checkbox" id="remember">
+          <label for="remember">아이디 저장</label>
+        </div>
+        <p id="login-error" role="alert" hidden></p>
+        <button type="submit" class="krds-btn primary large">로그인</button>
+      </form>
+      <div class="demo">
+        <p><strong>체험 계정</strong><br>admin &nbsp; / &nbsp; admin1234</p>
+        <button class="krds-btn secondary small" id="fill">자동 입력</button>
+      </div>
+    </section>
+  </main>
+  <div class="toast" role="status" aria-atomic="true"></div>
+<dialog id="confirm" class="dialog" aria-labelledby="confirm-title" aria-describedby="confirm-message">
+  <form method="dialog">
+    <h2 id="confirm-title">확인</h2>
+    <p id="confirm-message"></p>
+    <div class="actions">
+      <button class="krds-btn tertiary medium" value="cancel">취소</button>
+      <button class="krds-btn primary medium" value="ok">확인</button>
+    </div>
+  </form>
+</dialog>
+
+</body>
+</html>

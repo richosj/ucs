@@ -1,19 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { memo, useCallback, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { memo, useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { Glyph, Inspector, letters, originals, type Letter, type Mode, type Point } from "./Glyph";
 import { attachStage, type Tool } from "./stage";
 
-type HomeProps = {
-  count: number;
-  clients: number;
-  firstYear: string;
-  latestYear: string;
-  children: ReactNode;
-};
+const titles = ["UI/UX Creative Service", "Creative Archive", "UIUX LAB", "Since 2017"];
 
-export default function HomeStage({ count, clients, firstYear, latestYear, children }: HomeProps) {
+export default function HomeStage({ children }: { children: ReactNode }) {
   const stage = useRef<HTMLElement>(null);
   const ghost = useRef<HTMLDivElement>(null);
   const [tool, setTool] = useState<Tool>("move");
@@ -25,8 +19,12 @@ export default function HomeStage({ count, clients, firstYear, latestYear, child
     inspect(letter);
     setShowInspector(true);
   }, []);
-  const titles = ["UI/UX Creative Service", "Archive & Lab", "Make it Clear", "Since 2017", `${count} Projects`];
   const nextTitle = useCallback(() => setHeadline((index) => index + 1), []);
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = window.setTimeout(nextTitle, 4500);
+    return () => window.clearTimeout(timer);
+  }, [headline, nextTitle]);
 
   const setMode = useCallback((letter: Letter, mode: Mode) => {
     inspectLetter(letter);
@@ -52,8 +50,8 @@ export default function HomeStage({ count, clients, firstYear, latestYear, child
   }, [tool]);
 
   useLayoutEffect(() => attachStage(stage.current!, ghost.current!, {
-    setTool, setPoint, setMode, nextTitle, reset,
-  }), [setPoint, setMode, nextTitle, reset]);
+    setTool, setPoint, setMode, reset,
+  }), [setPoint, setMode, reset]);
 
   return (
     <>
@@ -62,7 +60,7 @@ export default function HomeStage({ count, clients, firstYear, latestYear, child
         <div key={headline} className={headline ? "headline swap" : "headline"} id="headline" aria-hidden="true">
           {titles[headline % titles.length]}
         </div>
-        {[1, 2, 4].map((i) => <div key={i} className={`dotfield dot-${i}`} />)}
+        {[1, 4].map((i) => <div key={i} className={`dotfield dot-${i}`} />)}
         <img className="dot-logo dot-logo-1" src="/ucs/dot-logo-1.svg" alt="" width={269} height={206} />
         <img className="dot-logo dot-logo-2" src="/ucs/dot-logo-2.svg" alt="" width={325} height={248} />
         {letters.map((letter) => (
@@ -77,17 +75,12 @@ export default function HomeStage({ count, clients, firstYear, latestYear, child
           <span className="design">design</span>
           <span className="publishing">publishing</span>
         </div>
-        <p className="coord">
-          X {firstYear}<br />Y {latestYear}<br /><br />
-          W {count}<br />H {clients}
-        </p>
         {showInspector && <Inspector letter={inspected} />}
         {[1, 2, 3].map((i) => (
           <button key={i} className={`abox abox-${i}`} aria-label="배경 문구 바꾸기" onClick={nextTitle}>
             <span className="bar"><span>×</span><span>»</span></span><b>A</b>
           </button>
         ))}
-        <p className="coordtag" id="ctL">Y 0<br />X 0</p>
         <p className="coordtag" id="ctR">Y 0<br />X 0</p>
         {children}
         <Decorations />
@@ -146,10 +139,6 @@ const Artboards = memo(function Artboards() {
         </Link>
         <span className="xy" />
       </div>
-      <div className="frame grid f-yellow" data-frame="">
-        <div className="shape" />
-        <span className="xy" />
-      </div>
       <div className="frame dots f-pill" data-frame="">
         <svg className="art" viewBox="0 0 200 130" aria-hidden="true">
           <rect className="pill" x="36" y="34" width="128" height="62" rx="31" stroke="#141414" strokeWidth="3.5" />
@@ -182,7 +171,7 @@ const Artboards = memo(function Artboards() {
 const Decorations = memo(function Decorations() {
   return (
     <>
-      {["l", "r"].map((side) => (
+      {["r"].map((side) => (
         <div key={side} className={`edge-arrow ${side}`} aria-hidden="true">
           <svg viewBox="0 0 46 30">
             <path d="M0 15 H30 M22 3 L42 15 L22 27 Z" fill="#141414" stroke="#141414" strokeWidth="7" strokeLinejoin="round" />

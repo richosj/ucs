@@ -1,31 +1,6 @@
 /* UCS Inspector — landing and three working views */
 .shell {max-width:1280px}
-.hero {grid-template-columns:minmax(0,1fr) 29%; align-items:center;gap:4%;margin-bottom:36px}
-.hero h1 {font-size:min(7.8vw,103px)}
-.hero h2 {font-size:clamp(22px,2.2vw,33px);margin-top:22px;font-weight:800}
-.hero p {margin:10px 0 20px}
-.hero::before {right:24%;top:0;width:11%;height:46px}
-.hero-actions .scan-jump {order:-2}
-.hero-actions .guide-download {order:-1}
-.scope-card {margin:0}
-.scope-card ol {padding:0;list-style:none;margin:12px 0 0;counter-reset:step}
-.scope-card li {position:relative;padding:13px 0 13px 43px;font-size:14px;color:var(--subtle);line-height:1.45;word-break:keep-all}
-.scope-card li+li {border-top:1px solid var(--border)}
-.scope-card li::before {counter-increment:step;content:counter(step,decimal-leading-zero);position:absolute;left:0;top:14px;font:800 22px Inter;color:var(--blue)}
-.scope-card b {display:block;font-size:17px;color:var(--ink);letter-spacing:-.03em}
-.inspection-overview {display:grid;grid-template-columns:30% 1fr;gap:16px 4%;border-top:3px solid;padding-top:30px}
-.scope-intro {display:flex;flex-direction:column;align-items:flex-start}
-.scope-intro>b,.stage-title>b {font:800 15px Inter,sans-serif;color:var(--blue);text-transform:uppercase}
-.scope-intro h2 {margin:8px 0 0;border:0}
-.scope-intro p {margin:0;color:var(--subtle);word-break:keep-all}
-.scope-intro .inspection-sources {margin-top:auto;padding-top:20px;display:grid;gap:6px}
-#home .inspection-cards {display:block;border:3px solid;border-radius:16px;overflow:hidden}
-#home .inspection-cards article {display:grid;grid-template-columns:33% 1fr;align-items:center;gap:6px 12px;padding:16px 24px;border:none;border-radius:0}
-#home article+article {border-top:1px solid var(--border)!important}
-#home article b {justify-self:start}
-#home article h3 {font-size:19px;margin:0;grid-column:1}
-#home article p {grid-area:1/2/3/3;margin:0;line-height:1.55}
-.inspection-details {grid-column:1/-1}
+.stage-title>b {font:800 15px Inter,sans-serif;color:var(--blue);text-transform:uppercase}
 .stage-title h1 {font-size:clamp(28px,3vw,42px);letter-spacing:-.05em;margin:6px 0;outline:none}
 .stage-title p {margin:0 0 18px;color:var(--subtle);word-break:keep-all}
 #progress {display:flex;align-items:center;justify-content:space-between;border-block:2px solid;padding:14px 0;margin:0 0 24px;gap:14px}
@@ -107,12 +82,6 @@
 .finding-address button {justify-self:start;margin-top:6px}
 #findings-count {font-weight:700;margin:20px 0 10px}
 @media(max-width:960px){
-  .hero,.inspection-overview {grid-template-columns:1fr}
-  .hero {gap:24px}
-  .hero h1 {font-size:11.5vw}
-  .scope-card {display:block}
-  .scope-card ol {display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-  .scope-card li+li {border:0}
   .split {grid-template-columns:1fr}
   .box {padding:18px}
 }
@@ -124,10 +93,6 @@
   #progress button:not(:last-child) {flex:initial}
 }
 @media(max-width:620px){
-  .scope-card ol {display:block}
-  .scope-card li+li {border-top:1px solid var(--border)}
-  #home .inspection-cards article {display:block;padding:18px}
-  #home article h3 {margin:8px 0}
   #progress {gap:6px;align-items:start}
   #progress button {flex-direction:column;gap:6px;text-align:center;font-size:13px;word-break:keep-all;width:33%}
   .stage-title p {font-size:14px}
@@ -150,8 +115,4 @@
 #scan-result-note {margin:0 0 12px;color:var(--subtle);font-size:14px}
 #list-tools input {width:100%;flex-basis:130px}
 
-/* UCS supplies the site header and navigation outside this document. */
-.embedded.topbar {position:static;border-bottom:0}
-.embedded .topbar-inner {display:flex;justify-content:space-between;min-height:0;padding:20px 0 0}
-.embedded + main {padding-top:22px}
 :root {scroll-padding-top:12px}

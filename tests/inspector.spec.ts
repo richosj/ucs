@@ -1,6 +1,31 @@
 import { createServer } from "node:http";
 import { test, expect } from "@playwright/test";
 
+test("KRDS 시작 화면의 검사 흐름과 검사 기준 확대 보기", async ({page}) => {
+  await page.goto("/ucs/krds");
+  const inspector = page.frameLocator('iframe[title="KRDS Inspector"]');
+  await expect(inspector.locator(".landing-steps h3")).toHaveText([
+    "URL 수집과 대상 선택", "PDF 보고서 생성", "문제 위치와 판정 근거"
+  ]);
+  await expect(inspector.locator(".guide-download")).toHaveAttribute("href", "./guides/krds-2025-08.pdf");
+  await inspector.locator("#open-workflow-guide").click();
+  await expect(inspector.locator("#workflow-guide")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(inspector.locator("#workflow-guide")).toBeHidden();
+
+  await page.setViewportSize({width:390, height:844});
+  const home = inspector.locator("#home");
+  await expect.poll(() => home.evaluate(el => el.clientHeight === innerHeight && el.scrollWidth <= innerWidth)).toBe(true);
+  await inspector.locator("#audit-prev").click();
+  await expect(inspector.locator(".audit-pagination strong")).toHaveText("05");
+  await inspector.locator("#audit-expand").click();
+  await expect(inspector.locator("#audit-dialog .inspection-list").first()).toBeVisible();
+  await inspector.locator("#audit-close").click();
+  await inspector.locator("#audit-next").click();
+  await expect(inspector.locator("#inspection-heading")).toHaveText("검사 기준과 범위");
+  await expect(inspector.locator(".audit-pagination strong")).toHaveText("01");
+});
+
 test("KRDS Guide 진입부터 수집·검사·PDF·판정 근거까지", async ({page,request}) => {
   test.setTimeout(110_000);
   const site = createServer((req,res) => {
@@ -43,8 +68,9 @@ test("KRDS Guide 진입부터 수집·검사·PDF·판정 근거까지", async (
     await inspector.locator('[value="manual"]').check();
     await inspector.locator("#urls").fill(base+"/about");
     await expect(inspector.locator("#collected-list input")).toHaveCount(1);
-    await page.getByText("UCS의 KRDS 적용 가이드").click();
-    await expect(page.locator(".kr-parts")).toBeVisible();
+    await inspector.locator('a[href="#overview-title"]').click();
+    await expect(inspector.locator("#home")).toBeVisible();
+
     await page.getByRole("navigation",{name:"메뉴"}).getByText("About").click();
     await expect(page).toHaveURL("/ucs/about");
   } finally {

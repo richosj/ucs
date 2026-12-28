@@ -1,12 +1,9 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import HomeStage from "@/components/home/HomeStage";
-import { statistics } from "@/components/portfolio/statistics";
 import { homeNavigation } from "@/lib/navigation";
-import { listProjects } from "@/lib/server/projects";
 
 export const metadata = { title: "UCS — Creative Archive & Lab" };
-export const dynamic = "force-dynamic";
 
 const services = [
   "Planning",
@@ -17,11 +14,10 @@ const services = [
   "UX Optimization",
 ];
 
-export default async function HomePage() {
-  const { count, clients, firstYear, latestYear } = statistics(await listProjects());
+export default function HomePage() {
 
   return (
-    <HomeStage count={count} clients={clients} firstYear={firstYear ?? "—"} latestYear={latestYear ?? "—"}>
+    <HomeStage>
       <section className="info">
         <h2>
           <span className="t-u">U</span><span className="t-c">C</span><span className="t-s">S</span>:<i className="caret" />
@@ -34,9 +30,8 @@ export default async function HomePage() {
       </section>
 
       <nav className="menu" aria-label="메뉴">
-        {homeNavigation.map(({ id, href, label }) => <Link key={id} href={href}>{label}</Link>)}
+        {homeNavigation.map(({ id, href, label }) => <Link key={id} href={href}>{label}{id === "krds" && <img src="/ucs/krds-tag.svg" width="134" height="48" alt="" />}</Link>)}
       </nav>
-      <div className="foot-pink">ALL4LAND UI/UX Team · Since 2017</div>
     </HomeStage>
   );
 }
