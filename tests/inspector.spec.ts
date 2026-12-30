@@ -62,8 +62,17 @@ test("KRDS Guide 진입부터 수집·검사·PDF·판정 근거까지", async (
     await inspector.locator("#report-detailed").check();
     const pdf = page.waitForResponse(r=>r.url().endsWith("/api/report"));
     await inspector.locator("#preview").click();
-    expect((await (await pdf).body()).subarray(0,5).toString()).toBe("%PDF-");
+    const preview = await pdf;
+    expect(preview.status()).toBe(200);
+    expect((await preview.body()).subarray(0,5).toString()).toBe("%PDF-");
     await expect(inspector.locator("#download")).toBeVisible();
+    // Exercise another large IPC response in the same session and check the PDF trailer.
+    const detailed = await page.request.post("/ucs/krds/inspector/api/report", {
+      data: {id:result.id, mode:"per-url", detailed:true, evidence:true},
+      headers: {Origin:new URL(page.url()).origin}
+    });
+    expect(detailed.status()).toBe(200);
+    expect((await detailed.body()).subarray(-40).toString()).toContain("%%EOF");
     await inspector.locator('#report .forward').click();
     await expect(inspector.locator("#finding-menu")).toContainText("접근 가능한 이름");
     await inspector.locator("#filters button").filter({hasText:"전체"}).click();

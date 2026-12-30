@@ -29,19 +29,32 @@ let active = 0;
 // Keep Playwright page.evaluate functions outside the Next.js compiler/minifier.
 function execute(job:object, signal:AbortSignal) {
   return new Promise<Reply>((resolve,reject) => {
+    signal.throwIfAborted();
     const child = process.getBuiltinModule("node:child_process").fork(join(process.cwd(),"inspector","dist","worker.js"),[],{
       serialization:"advanced",execArgv:[],silent:true,
     });
     child.stderr?.pipe(process.stderr, {end:false});
     const cancel = () => { if (child.connected) child.disconnect(); };
     const timer = setTimeout(() => child.kill(), 45 * 60_000);
-    signal.addEventListener("abort",cancel,{once:true});
-    child.once("message", (reply:Reply) => resolve(reply));
-    child.once("error",reject);
-    child.once("close",() => {
+    const cleanup = () => {
       clearTimeout(timer);
       signal.removeEventListener("abort",cancel);
-      reject(new Error("Inspector stopped before returning a result"));
+    };
+    let received = false;
+    signal.addEventListener("abort",cancel,{once:true});
+    child.once("message", (reply:Reply) => {
+      received = true;
+      signal.removeEventListener("abort",cancel);
+      if (child.connected) child.send("received", error => { if (error) cancel(); });
+      resolve(reply);
+    });
+    child.once("error",error => {
+      cleanup();
+      reject(error);
+    });
+    child.once("exit",(code, terminationSignal) => {
+      cleanup();
+      if (!received) reject(new Error(`Inspector stopped before returning a result (exit ${code}, signal ${terminationSignal})`));
     });
     child.send(job);
   });
@@ -81,8 +94,9 @@ export async function POST(req:NextRequest,ctx:Context) {
     });
     return response;
   } catch (error) {
-    console.error("UCS inspector",error);
-    return failure("검사 엔진을 시작할 수 없습니다. 서버 실행 로그를 확인하세요.",500);
+    console.error("UCS inspector",action,error);
+    const stage = action === "report" ? "PDF 생성" : action === "discover" ? "페이지 수집" : "페이지 검사";
+    return failure(`${stage} 중 검사 엔진과의 연결이 끊겼습니다. 다시 시도해 주세요.`,500);
   } finally {
     active--;
   }

@@ -40,10 +40,22 @@ async function run(job: Job) {
   }
 }
 
+function reply(result: object) {
+  if (!process.connected) return;
+  // A completed write does not guarantee the parent has read a large IPC frame on Windows.
+  // Keep the channel open until the parent has deserialized the result.
+  process.once("message", () => {
+    if (process.connected) process.disconnect();
+  });
+  process.send!(result, (error: Error | null) => {
+    if (error && process.connected) process.disconnect();
+  });
+}
+
 process.once("message", async (job: Job) => {
   try {
     const data = await run(job);
-    if (process.connected) process.send!({data});
+    reply({data});
   } catch (error) {
     const missing = job.action === "report" && (error as NodeJS.ErrnoException).code === "ENOENT";
     const restricted = error instanceof Error && error.message === "PUBLIC_ONLY";
@@ -53,8 +65,6 @@ process.once("message", async (job: Job) => {
       : job.action === "report" ? "PDF를 만들지 못했습니다."
       : job.action === "discover" ? "페이지를 수집하지 못했습니다. 시작 주소를 확인하세요."
       : "검사를 실행하지 못했습니다. 서버의 Chromium 설치와 실행 로그를 확인하세요.";
-    if (process.connected) process.send!({error:message,status:missing ? 404 : 422});
-  } finally {
-    if (process.connected) process.disconnect();
+    reply({error:message,status:missing ? 404 : 422});
   }
 });

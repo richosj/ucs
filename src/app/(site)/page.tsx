@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import HomeStage from "@/components/home/HomeStage";
-import { homeNavigation } from "@/lib/navigation";
+import { navigation } from "@/lib/navigation";
 
 export const metadata = { title: "UCS — Creative Archive & Lab" };
 
@@ -30,7 +30,7 @@ export default function HomePage() {
       </section>
 
       <nav className="menu" aria-label="메뉴">
-        {homeNavigation.map(({ id, href, label }) => <Link key={id} href={href}>{label}{id === "krds" && <img src="/ucs/krds-tag.svg" width="134" height="48" alt="" />}</Link>)}
+        {navigation.map(({ id, href, label }) => <Link key={id} href={href}>{label}{id === "krds" && <img src="/ucs/krds-tag.svg" width="134" height="48" alt="" />}</Link>)}
       </nav>
     </HomeStage>
   );
