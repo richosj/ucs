@@ -77,20 +77,19 @@ button.card{width:100%}
 .count-line b{color:var(--ink)}
 
 .project-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(20px,2.1vw,40px) clamp(18px,2.9vw,56px);padding:8px var(--pad) 56px}
-.project-grid .pj{display:flex;flex-direction:column;aspect-ratio:320/386;padding:12px;min-width:0;border:3px solid transparent;border-radius:36px;overflow:hidden}
-.pj .thumb{position:relative;width:100%;height:100%;flex:none;overflow:hidden;border:2px solid var(--ink);border-radius:26px;background:#f1f1f1;transition:height .25s var(--ease)}
+.project-grid .pj{display:flex;flex-direction:column;aspect-ratio:320/386;padding:12px;min-width:0;border:3px solid var(--ink);border-radius:36px;box-shadow:8px 8px var(--ink);overflow:hidden}
+.pj .thumb{position:relative;width:100%;height:calc(100% - 54px);flex:none;overflow:hidden;border:2px solid var(--ink);border-radius:26px;background:#f1f1f1}
 .pj .thumb img{width:100%;height:100%;object-fit:cover}
-.pj .meta,.pj h4{width:100%;flex:none;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;opacity:0;transition:opacity .2s}
+.pj .meta,.pj h4{width:100%;flex:none;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .pj .meta{margin:10px 0 3px;padding-inline:10px;color:#666;font-size:12px;line-height:16px}
 .pj h4{padding-inline:10px;font-size:16px;font-weight:700;line-height:22px;letter-spacing:-.025em}
-.project-grid .pj:is(:hover,:focus-visible){border-color:var(--ink);box-shadow:8px 8px var(--ink)}
-.pj:is(:hover,:focus-visible) .thumb,.pj.missing .thumb{height:calc(100% - 54px)}
-.pj:is(:hover,:focus-visible,.missing) :is(.meta,h4){opacity:1}
+.project-grid .pj:is(:hover,:focus-visible){box-shadow:12px 12px var(--ink)}
 @media(max-width:1450px){.project-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:1100px){.project-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:780px){.project-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 10px}}
+@media(max-width:780px){.project-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 18px}}
 @media(max-width:540px){
-  .project-grid .pj{padding:5px;border-radius:20px}
+  .project-grid .pj{padding:5px;border-radius:20px;box-shadow:5px 5px var(--ink)}
+  .project-grid .pj:is(:hover,:focus-visible){box-shadow:8px 8px var(--ink)}
   .pj .thumb{border-radius:15px}
   .pj .meta,.pj h4{padding-inline:2px;font-size:12px}
 }

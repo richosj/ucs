@@ -18,6 +18,9 @@ test("프로젝트 정보, 상세 이동, 닫기와 연도 구분 없는 더 보
   const first = cards.first();
   const firstName = await first.locator("h4").innerText();
   const secondName = await cards.nth(1).locator("h4").innerText();
+  // Card details are visible before any hover.
+  await expect(first.locator("h4")).toHaveCSS("opacity", "1");
+  await expect(first).toHaveCSS("border-top-color", "rgb(20, 20, 20)");
   await cards.nth(1).hover();
   await expect(page.locator("#piName")).toContainText(secondName);
   await first.focus();

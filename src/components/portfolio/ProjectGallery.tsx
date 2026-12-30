@@ -105,7 +105,7 @@ export function ProjectGallery({ projects }: { projects: Project[] }) {
           const src = imageUrl(project.img);
           return (
             <button
-              className={src ? "card pj reveal" : "card pj reveal missing"}
+              className="card pj reveal"
               key={project.id}
               data-i={index}
               ref={index === 0 ? first : undefined}
@@ -122,10 +122,7 @@ export function ProjectGallery({ projects }: { projects: Project[] }) {
                     loading="lazy"
                     ref={sizeThumbnail}
                     onLoad={(event) => sizeThumbnail(event.currentTarget)}
-                    onError={({ currentTarget: img }) => {
-                      img.hidden = true;
-                      img.closest("button")?.classList.add("missing");
-                    }}
+                    onError={({ currentTarget: img }) => { img.hidden = true; }}
                   />
                 )}
               </div>
