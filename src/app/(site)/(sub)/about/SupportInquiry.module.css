@@ -105,11 +105,109 @@
   gap: 12px;
 }
 
-.actions button {
+.buttons {
+  display: flex;
   flex-shrink: 0;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.actions button {
+  flex: 1 0 auto;
   justify-content: center;
   min-height: 44px;
 }
+
+.actions button:disabled {
+  opacity: .6;
+  cursor: progress;
+  translate: none;
+}
+
+.done {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 20px;
+  padding: 44px var(--gap) 36px;
+  text-align: center;
+  overflow: hidden;
+  word-break: keep-all;
+}
+
+.check {
+  width: 84px;
+  height: 84px;
+  overflow: visible;
+  filter: drop-shadow(3px 3px 0 var(--ink));
+  animation: pop .5s var(--pop) both;
+}
+
+.check circle {
+  fill: var(--green);
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+
+.check path {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  animation: draw .4s .25s ease-out both;
+}
+
+.done strong {
+  display: block;
+  font-size: clamp(22px, 5vw, 26px);
+  font-weight: 800;
+  letter-spacing: -.04em;
+}
+
+.done p {
+  margin-top: 8px;
+  color: #555;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.done b {
+  display: inline-block;
+  max-width: 100%;
+  margin-top: 10px;
+  padding: 6px 14px;
+  background: var(--pink);
+  border-radius: 99px;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+.done button {
+  justify-content: center;
+  min-width: 140px;
+  min-height: 44px;
+}
+
+.done small {
+  margin-top: -8px;
+  color: #666;
+  font-size: 13px;
+}
+
+.timer {
+  position: absolute;
+  inset: auto 0 0;
+  height: 6px;
+  background: var(--green);
+  transform-origin: left;
+  animation: shrink var(--delay) linear both;
+}
+
+@keyframes pop { from { scale: .4; opacity: 0; } }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes shrink { to { scale: 0 1; } }
 
 @media (max-width: 520px) {
   .sender { grid-template-columns: 1fr; }

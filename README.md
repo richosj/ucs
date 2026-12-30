@@ -46,6 +46,12 @@ node preview/package-templates.mjs "$HOME\muindo-map" "..\ucsadmin"
 - 검사 결과 JSON은 .ucs-local/inspector 아래에 브라우저 세션별로 저장합니다. 세션 쿠키를 지우면 기존 PDF를 다시 요청할 수 없습니다. 파일은 자동으로 삭제되지 않습니다.
 - 운영 모드는 공개 IPv4 사이트의 기본 HTTP·HTTPS 포트로 검사 대상을 제한합니다. 로컬 개발 모드에서는 테스트용 로컬 주소도 허용합니다. 외부 공개 전에는 검사 전용 계정과 네트워크 격리, 사용자별 요청 한도, 결과 보관 기간을 설정하세요.
 
+## About 문의 메일
+
+About의 Support 요청은 그룹웨어 SMTP로 담당자에게 메일을 보냅니다. 서버에 `SMTP_USER`와 `SMTP_PASS`를 설정하면 켜지며, 기본 서버는 `mail.all4land.com:465`입니다. 보내는 주소와 받는 주소는 `SUPPORT_MAIL_FROM`, `SUPPORT_MAIL_TO`로 바꿀 수 있습니다. 발송 코드는 `src/lib/server/mail.ts`와 `src/app/api/support/route.ts`에 있습니다.
+
+SMTP 계정이 없거나 GitHub Pages 미리보기에서는 문의 내용 복사만 제공합니다. 발송 횟수는 접속 주소당 10분에 10건, 전체 1시간에 50건으로 제한하며 재시작하면 초기화됩니다. 리버스 프록시를 쓴다면 `Host` 헤더를 유지하고 `X-Real-IP`를 전달하세요.
+
 ## 저장과 인증
 
 프로젝트는 `ucs.project`, 관리자 계정은 `ucs.member`에서 읽습니다. 연결 문자열은 서버 전용 `DATABASE_URL`입니다. 화면의 등록과 수정은 읽기 전용이라 저장되지 않습니다. 이미지는 기존 UCS 이미지 주소를 사용하므로 네트워크 상태에 따라 표시되지 않을 수 있습니다.

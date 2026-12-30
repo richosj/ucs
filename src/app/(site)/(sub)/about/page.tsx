@@ -1,5 +1,6 @@
 import { Letters } from "@/components/portfolio/Letters";
 import { Reveal } from "@/components/portfolio/Reveal";
+import { isSupportMailEnabled } from "@/lib/server/mail";
 import { SupportInquiry } from "./SupportInquiry";
 
 export const metadata = { title: "About — UCS Creative Service" };
@@ -45,7 +46,8 @@ const services = [
   },
 ];
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const canSend = await isSupportMailEnabled();
   return (
     <>
       <section className="hero">
@@ -87,7 +89,7 @@ export default function AboutPage() {
         <div className="card contact reveal">
           <h3>UI/UX 업무에 대한<br />지원이 필요하신가요?</h3>
           <div className="go">
-            <SupportInquiry />
+            <SupportInquiry canSend={canSend} />
             <a className="pill-btn" href="https://www.all4land.com/" target="_blank" rel="noopener">ALL4LAND ↗</a>
           </div>
         </div>

@@ -22,6 +22,8 @@ import projects from "../../../preview/projects.json";
 import type { Project } from "../project";
 export async function listProjects(): Promise<Project[]> { return projects; }
 `);
+// Static hosting has no mail server, so the inquiry dialog only copies its text.
+write("src/lib/server/mail.ts", "export async function isSupportMailEnabled() { return false; }");
 write("next.config.mjs", 'export default { basePath: "/ucs", output: "export", trailingSlash: true };');
 for (const file of readdirSync(join(dir, "src/app"), { recursive: true })) {
   if (file.endsWith("page.tsx")) {

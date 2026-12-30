@@ -1,3 +1,4 @@
+import { createServer } from "node:net";
 import { expect, test } from "@playwright/test";
 
 // Keep the local tests independent of the archive image host.
@@ -84,23 +85,87 @@ test("모바일에서 홈과 공통 메뉴를 통해 공개 화면 이동", asyn
   await expect(page.locator(".stage")).toBeVisible();
 });
 
-test("About 문의 팝업에서 이메일을 검증하고 문의 내용을 복사", async ({ page, context }) => {
+// Minimal SMTP server on the port configured in playwright.config.ts.
+async function fakeSmtp() {
+  const received: string[] = [];
+  const server = createServer((socket) => {
+    let buffer = "", inData = false, session = "";
+    socket.on("error", () => {});
+    socket.write("220 test ESMTP\r\n");
+    socket.on("data", (chunk) => {
+      buffer += chunk;
+      for (let end; (end = buffer.indexOf("\r\n")) >= 0;) {
+        const line = buffer.slice(0, end);
+        buffer = buffer.slice(end + 2);
+        if (inData) {
+          if (line !== ".") { session += line + "\n"; continue; }
+          inData = false;
+          received.push(session);
+          socket.write("250 queued\r\n");
+        } else if (line.startsWith("EHLO")) socket.write("250-test\r\n250 AUTH PLAIN\r\n");
+        else if (line.startsWith("AUTH")) socket.write("235 ok\r\n");
+        else if (line === "DATA") { inData = true; socket.write("354 go\r\n"); }
+        else if (line === "QUIT") socket.end("221 bye\r\n");
+        else { session += line + "\n"; socket.write("250 ok\r\n"); }
+      }
+    });
+  });
+  await new Promise<void>((resolve) => server.listen(3182, "127.0.0.1", resolve));
+  return { received, close: () => new Promise((resolve) => server.close(resolve)) };
+}
+
+test("About 문의 팝업에서 메일을 보내고 실패하면 내용을 복사", async ({ page, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.goto("/ucs/about");
   await page.getByRole("button", { name: "Support 요청" }).click();
   const inquiry = page.getByRole("dialog", { name: "UI/UX 지원 문의" });
-  const copy = inquiry.getByRole("button", { name: "문의 내용 복사" });
+  const send = inquiry.getByRole("button", { name: "문의 보내기" });
+  const status = inquiry.getByRole("status");
   await inquiry.getByLabel("이름").fill("테스트");
   const email = inquiry.getByLabel("답변받을 이메일");
+  const message = inquiry.getByLabel("문의 내용");
   await email.fill("invalid");
-  await inquiry.getByLabel("문의 내용").fill("디자인 지원 요청");
-  await copy.click();
+  await message.fill("디자인 지원 요청");
+  await send.click();
   await expect(email).toBeFocused();
   await email.fill("test@example.com");
-  await copy.click();
-  await expect(inquiry.getByRole("status")).toHaveText("문의 내용을 복사했습니다.");
+
+  // The mail server is still down.
+  await send.click();
+  await expect(status).toContainText("메일을 보내지 못했습니다.");
+  await expect(message).toHaveValue("디자인 지원 요청");
+  await inquiry.getByRole("button", { name: "문의 내용 복사" }).click();
+  await expect(status).toHaveText("문의 내용을 복사했습니다.");
   expect(await page.evaluate(() => navigator.clipboard.readText())).toContain("디자인 지원 요청");
+
+  const smtp = await fakeSmtp();
+  try {
+    await send.click();
+    await expect(status).toContainText("문의를 보냈습니다");
+    await expect(status).toContainText("test@example.com");
+    expect(smtp.received).toHaveLength(1);
+    expect(smtp.received[0]).toContain("RCPT TO:<team@example.com>");
+    expect(smtp.received[0]).toMatch(/Reply-To:.*<test@example\.com>/);
+  } finally {
+    await smtp.close();
+  }
+  // The dialog closes by itself and reopens with an empty form.
+  await expect(inquiry).toBeHidden({ timeout: 8000 });
+  await page.getByRole("button", { name: "Support 요청" }).click();
+  await expect(message).toHaveValue("");
   await inquiry.getByRole("button", { name: "닫기" }).click();
   await expect(inquiry).toBeHidden();
   await expect(page).toHaveURL("/ucs/about");
+});
+
+test("문의 메일 API는 다른 출처와 잘못된 입력을 거부", async ({ request, baseURL }) => {
+  const post = (data: object, origin = baseURL!) =>
+    request.post("/ucs/api/support", { data, headers: { origin } });
+  const valid = { name: "테스트", email: "test@example.com", message: "문의" };
+  expect((await post(valid, "https://example.com")).status()).toBe(403);
+  expect((await post({ ...valid, email: "a@example.com,b@example.com" })).status()).toBe(400);
+  expect((await post({ ...valid, name: "a\r\nBcc: b@example.com" })).status()).toBe(400);
+  expect((await post({ ...valid, message: " " })).status()).toBe(400);
+  // A filled trap field is accepted without delivery.
+  expect((await post({ ...valid, website: "spam" })).status()).toBe(200);
 });

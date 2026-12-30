@@ -13,6 +13,13 @@ export default defineConfig({
     reuseExistingServer: false,
     env: {
       NEXT_TELEMETRY_DISABLED: "1",
+      // Tests deliver to a local fake SMTP server, never to a real mailbox.
+      SMTP_HOST: "127.0.0.1",
+      SMTP_PORT: "3182",
+      SMTP_USER: "sender@example.com",
+      SMTP_PASS: "test",
+      SUPPORT_MAIL_FROM: "sender@example.com",
+      SUPPORT_MAIL_TO: "team@example.com",
     },
   },
 });
