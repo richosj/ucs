@@ -1,11 +1,8 @@
 import { Letters } from "@/components/portfolio/Letters";
-import { Numbers } from "@/components/portfolio/Numbers";
 import { Reveal } from "@/components/portfolio/Reveal";
-import { statistics } from "@/components/portfolio/statistics";
-import { listProjects } from "@/lib/server/projects";
+import { SupportInquiry } from "./SupportInquiry";
 
 export const metadata = { title: "About — UCS Creative Service" };
-export const dynamic = "force-dynamic";
 
 function Word({ color, children }: { color: string; children: string }) {
   return <span className={`word c-${color}`}><i /><i />{children}</span>;
@@ -48,8 +45,7 @@ const services = [
   },
 ];
 
-export default async function AboutPage() {
-  const stats = statistics(await listProjects());
+export default function AboutPage() {
   return (
     <>
       <section className="hero">
@@ -73,8 +69,6 @@ export default async function AboutPage() {
           <Word color="pink">디자인</Word>, <Word color="yellow">퍼블리싱</Word>까지
           사용자의 시선을 사로잡는 UI/UX를 만듭니다.
         </p>
-        <div className="section-title"><h3>Numbers</h3><span>UCS 프로젝트 페이지 등록 기준</span></div>
-        <Numbers stats={stats} />
         <div className="section-title"><h3>What we do</h3><span>UI Creative Service</span></div>
         <div className="services">
           {services.map(({ color, name, title, icon, description }) => (
@@ -93,7 +87,7 @@ export default async function AboutPage() {
         <div className="card contact reveal">
           <h3>UI/UX 업무에 대한<br />지원이 필요하신가요?</h3>
           <div className="go">
-            <a className="pill-btn main" href="https://ucs.all4land.com/ucs/support.do" target="_blank" rel="noopener">Support 요청 ↗</a>
+            <SupportInquiry />
             <a className="pill-btn" href="https://www.all4land.com/" target="_blank" rel="noopener">ALL4LAND ↗</a>
           </div>
         </div>

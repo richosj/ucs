@@ -58,7 +58,6 @@ test("모바일에서 홈과 공통 메뉴를 통해 공개 화면 이동", asyn
   await expect(nav.getByRole("link")).toHaveText(labels);
   await expect(nav.locator('[aria-current="page"]')).toHaveText("Project");
   await expect(page.locator("#pinspect")).toBeHidden();
-  const total = await page.locator("#count b").first().innerText();
   await nav.getByRole("link", { name: "KRDS" }).click();
   await expect(page).toHaveURL("/ucs/krds");
   await expect(nav.getByRole("link")).toHaveText(labels);
@@ -71,10 +70,37 @@ test("모바일에서 홈과 공통 메뉴를 통해 공개 화면 이동", asyn
   await expect(page).toHaveURL("/ucs/about");
   await expect(nav.getByRole("link")).toHaveText(labels);
   await expect(nav.locator('[aria-current="page"]')).toHaveText("About");
-  const count = page.locator(".stat b").first();
-  await count.scrollIntoViewIfNeeded();
-  await expect(count).toHaveText(total);
+  await expect(page.locator("#stats")).toHaveCount(0);
+  await expect(page.locator(".section-title h3")).toHaveText(["What we do", "Contact"]);
+  const support = page.getByRole("button", { name: "Support 요청" });
+  await support.click();
+  const inquiry = page.getByRole("dialog", { name: "UI/UX 지원 문의" });
+  await expect(inquiry).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(inquiry).toBeHidden();
+  await expect(support).toBeFocused();
   await page.locator(".topbar .brand").click();
   await expect(page).toHaveURL("/ucs");
   await expect(page.locator(".stage")).toBeVisible();
+});
+
+test("About 문의 팝업에서 이메일을 검증하고 문의 내용을 복사", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("/ucs/about");
+  await page.getByRole("button", { name: "Support 요청" }).click();
+  const inquiry = page.getByRole("dialog", { name: "UI/UX 지원 문의" });
+  const copy = inquiry.getByRole("button", { name: "문의 내용 복사" });
+  await inquiry.getByLabel("이름").fill("테스트");
+  const email = inquiry.getByLabel("답변받을 이메일");
+  await email.fill("invalid");
+  await inquiry.getByLabel("문의 내용").fill("디자인 지원 요청");
+  await copy.click();
+  await expect(email).toBeFocused();
+  await email.fill("test@example.com");
+  await copy.click();
+  await expect(inquiry.getByRole("status")).toHaveText("문의 내용을 복사했습니다.");
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain("디자인 지원 요청");
+  await inquiry.getByRole("button", { name: "닫기" }).click();
+  await expect(inquiry).toBeHidden();
+  await expect(page).toHaveURL("/ucs/about");
 });
