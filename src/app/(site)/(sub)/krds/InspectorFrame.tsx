@@ -18,18 +18,18 @@ export default function InspectorFrame() {
       const home = doc?.getElementById("home");
       if (!doc || !home) return;
 
-      // Fit the introduction in the UCS page. The report workspace scrolls independently.
-      let inWorkspace = home.hidden;
+      const main = doc.querySelector("main");
+      if (!main) return;
+      // Keep a single scroll area from the site header to the footer on every step.
+      const resetScroll = () => window.scrollTo(0, 0);
+      const view = doc.defaultView;
+      view?.addEventListener("hashchange", resetScroll);
       const sync = () => {
-        if (inWorkspace !== home.hidden) {
-          inWorkspace = home.hidden;
-          window.scrollTo(0, 0);
-        }
-        wrapper.style.height = inWorkspace ? "" : home.offsetHeight + "px";
+        wrapper.style.height = Math.ceil(main.getBoundingClientRect().height) + "px";
         wrapper.toggleAttribute("data-modal", !!doc.querySelector("dialog[open]"));
       };
       const size = new ResizeObserver(sync);
-      size.observe(home);
+      size.observe(main);
       const state = new MutationObserver(sync);
       state.observe(home, { attributes: true, attributeFilter: ["hidden"] });
       doc.querySelectorAll("dialog").forEach(dialog =>
@@ -37,6 +37,7 @@ export default function InspectorFrame() {
       );
       sync();
       detach = () => {
+        view?.removeEventListener("hashchange", resetScroll);
         size.disconnect();
         state.disconnect();
       };

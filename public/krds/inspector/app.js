@@ -1,4 +1,4 @@
-import { setupFindings } from './findings.js?v=2.14';
+import { setupFindings } from './findings.js?v=3';
 
 const select = selector => document.querySelector(selector);
 const form = select('#scan-form');
@@ -27,15 +27,13 @@ const selectionCount = select('#selection-count');
 const toggleTargets = select('#toggle-targets');
 const urlModes = [...form.querySelectorAll('input[name=url-mode]')];
 const findings = setupFindings();
-import { setupSummary } from './summary.js?v=1';
-const showSummary = setupSummary(index => {
-  findings.selectPage(index);
+import { setupSummary } from './summary.js?v=3';
+const showSummary = setupSummary((index,ruleId) => {
+  findings.selectPage(index,ruleId);
   location.hash = 'findings';
 });
 const stages = [
-  ['scan-setup','Configuration','검사 설정','프로젝트명과 검사 대상을 입력하고 검사할 페이지를 선택하세요.'],
-  ['report','PDF Report','PDF 보고서','검사한 페이지 목록과 요약을 확인하고 보고서에 넣을 내용을 선택하세요.'],
-  ['findings','Evidence & Location','문제 위치와 판정 근거','검사 페이지와 판정 항목을 선택해 해당 요소와 KRDS 조항을 확인하세요.']
+  ['scan-setup','검사설정'], ['report','PDF 보고서'], ['findings','문제 위치와 판정 근거']
 ];
 const stepButtons = [...document.querySelectorAll('#progress button')];
 function route() {
@@ -49,6 +47,8 @@ function route() {
   stepButtons.forEach((button,i) => {
     select('#' + stages[i][0]).hidden = i !== current;
     button.disabled = i > 0 && !reportId;
+    button.classList.toggle('done',i < current);
+    button.querySelector('i').textContent = i < current ? '✓' : i + 1;
     if (i === current) button.setAttribute('aria-current','step');
     else button.removeAttribute('aria-current');
     button.querySelector('small').textContent = i === current ? '진행 중' : i < current ? '완료' : '대기';
@@ -58,10 +58,7 @@ function route() {
     else window.scrollTo(0,0);
     return;
   }
-  const [,label,title,intro] = stages[current];
-  select('#stage-label').textContent = label;
-  select('#stage-name').textContent = title;
-  select('#stage-intro').textContent = intro;
+  select('#stage-name').textContent = stages[current][1];
   select('#stage-name').focus({preventScroll:true});
   window.scrollTo(0,0);
 }
@@ -69,6 +66,7 @@ stepButtons.forEach(button => button.addEventListener('click',() => { location.h
 window.addEventListener('hashchange',route);
 function togglePdf(visible) {
   previewPane.hidden = !visible;
+  select('#summary-tabs').hidden = visible;
   select('#report-summary').hidden = visible;
   select('#summary-toggle').hidden = !previewUrl;
   select('#summary-toggle').textContent = visible ? '요약 보기' : 'PDF 보기';
@@ -121,7 +119,14 @@ const selectedUrls = () => targetChecks().filter(box => box.checked).map(box => 
 function updateTargets() {
   const checks = targetChecks();
   const selected = selectedUrls().length;
-  selectionCount.textContent = checks.length ? `전체 ${checks.length}개 중 ${selected}개 선택` : '';
+  select('#scan-info').textContent = (select('#project').value.trim() || '기관 대표 누리집') + ' · 검사 URL ' + selected + '개';
+  select('#list-hint').hidden = !checks.length;
+  selectionCount.textContent = checks.length ? '전체 ' + checks.length + '개 중 ' : '';
+  if (checks.length) {
+    const amount = document.createElement('strong');
+    amount.textContent = selected + '개 선택';
+    selectionCount.append(amount);
+  }
   const shown = checks.filter(box => !box.closest('li').hidden);
   toggleTargets.textContent = shown.length && shown.every(box => box.checked) ? '전체 해제' : '전체 선택';
   if (search.value) toggleTargets.textContent = '검색 결과 ' + toggleTargets.textContent;
@@ -130,7 +135,7 @@ function updateTargets() {
   const empty = select('#empty-targets');
   empty.hidden = shown.length > 0;
   empty.textContent = checks.length ? '검색 결과가 없습니다.' : collecting ? '페이지를 수집하고 있습니다…' :
-    autoMode() ? '시작 URL을 입력하고 페이지 수집을 누르면 여기에 목록이 표시됩니다.' : '한 줄에 주소 하나씩 입력하세요. 검사에서 제외할 주소는 체크를 해제하세요.';
+    autoMode() ? '시작 URL을 입력하고 페이지 수집을 누르면 여기에 목록이 표시됩니다.' : '한 줄에 주소 하나씩 입력하세요.\n검사에서 제외할 주소는 체크를 해제하세요.';
   manualUrls.readOnly = scanning;
   select('#project').readOnly = scanning;
   for (const box of checks) box.disabled = scanning;
@@ -141,6 +146,8 @@ function updateTargets() {
   scanButton.disabled = scanning || collecting || selected === 0;
 }
 
+select('#project').addEventListener('input',updateTargets);
+form.addEventListener('input',()=>{ if (!scanning) statusMessage.textContent=''; });
 function updateMode() {
   const auto = autoMode();
   automaticTargets.hidden = !auto;

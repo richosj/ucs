@@ -1,7 +1,7 @@
 import { createServer } from "node:http";
 import { test, expect } from "@playwright/test";
 
-test("KRDS 시작 화면의 검사 흐름과 검사 기준 확대 보기", async ({page}) => {
+test("KRDS 시작 화면의 검사 흐름과 검사 예시 펼치기", async ({page}) => {
   await page.goto("/ucs/krds");
   const inspector = page.frameLocator('iframe[title="KRDS Inspector"]');
   await expect(inspector.locator(".landing-steps h3")).toHaveText([
@@ -15,15 +15,15 @@ test("KRDS 시작 화면의 검사 흐름과 검사 기준 확대 보기", async
 
   await page.setViewportSize({width:390, height:844});
   const home = inspector.locator("#home");
-  await expect.poll(() => home.evaluate(el => el.clientHeight === innerHeight && el.scrollWidth <= innerWidth)).toBe(true);
-  await inspector.locator("#audit-prev").click();
-  await expect(inspector.locator(".audit-pagination strong")).toHaveText("05");
-  await inspector.locator("#audit-expand").click();
-  await expect(inspector.locator("#audit-dialog .inspection-list").first()).toBeVisible();
-  await inspector.locator("#audit-close").click();
-  await inspector.locator("#audit-next").click();
+  await expect(inspector.locator(".inspection-cards article")).toHaveCount(3);
+  const examples = inspector.locator(".inspection-details summary");
+  await examples.click();
+  await expect(inspector.locator(".audit-grid article")).toHaveCount(4);
+  await expect(inspector.locator(".sample-rates")).toBeVisible();
+  await expect.poll(() => home.evaluate(el => Math.abs(el.clientHeight - innerHeight) <= 1 && el.scrollWidth <= innerWidth)).toBe(true);
+  await examples.click();
+  await expect(inspector.locator(".audit-body")).toBeHidden();
   await expect(inspector.locator("#inspection-heading")).toHaveText("검사 기준과 범위");
-  await expect(inspector.locator(".audit-pagination strong")).toHaveText("01");
 });
 
 test("KRDS Guide 진입부터 수집·검사·PDF·판정 근거까지", async ({page,request}) => {
@@ -55,6 +55,10 @@ test("KRDS Guide 진입부터 수집·검사·PDF·판정 근거까지", async (
     expect(result.results).toHaveLength(1);
     expect(result.results[0].error).toBeUndefined();
     await expect(inspector.locator("#report-name")).toHaveText("UCS 통합 테스트");
+    await inspector.locator("#detail-tab").click();
+    await expect(inspector.locator("#summary-rows h3")).toContainText("확인이 필요한 항목");
+    await inspector.locator("#cover-tab").click();
+    await expect(inspector.locator("#summary-rows button")).toHaveCount(1);
     await inspector.locator("#report-detailed").check();
     const pdf = page.waitForResponse(r=>r.url().endsWith("/api/report"));
     await inspector.locator("#preview").click();
@@ -62,6 +66,8 @@ test("KRDS Guide 진입부터 수집·검사·PDF·판정 근거까지", async (
     await expect(inspector.locator("#download")).toBeVisible();
     await inspector.locator('#report .forward').click();
     await expect(inspector.locator("#finding-menu")).toContainText("접근 가능한 이름");
+    await inspector.locator("#filters button").filter({hasText:"전체"}).click();
+    await expect(inspector.locator("#finding-menu button")).toHaveCount(result.results[0].findings.length);
     const denied = await request.post("/ucs/krds/inspector/api/report",{data:{id:result.id},headers:{Origin:new URL(page.url()).origin}});
     expect(denied.status()).toBe(404);
     await inspector.locator('[data-step="scan-setup"]').click();

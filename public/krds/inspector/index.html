@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>KRDS Inspector</title>
   <link rel="icon" type="image/svg+xml" href="./icons/scan-line.svg">
-  <link rel="stylesheet" href="./style.css?v=19">
+  <link rel="stylesheet" href="./style.css?v=20">
   <link rel="stylesheet" href="./workflow-guide.css?v=2.10.5">
-  <link rel="stylesheet" href="./flow.css?v=2">
-  <link rel="stylesheet" href="./landing.css">
-  <link rel="stylesheet" href="./audit-scope.css">
+  <link rel="stylesheet" href="./flow.css?v=3">
+  <link rel="stylesheet" href="./landing.css?v=2">
+  <link rel="stylesheet" href="./audit-scope.css?v=2">
 </head>
 <body>
   <main class="shell">
@@ -77,38 +77,59 @@
           <p>초기 화면과 검사기로 실행한 일부 동작을 판단합니다. 모바일, 로그인 뒤 화면, 신청 절차 전체, 스크린리더 실사용, 문구의 적절성은 담당자가 별도로 확인합니다.</p>
         </article>
       </div>
-      <details class="help inspection-details">
-        <summary>실제 검사 예시와 결과 읽는 법 <img class="icon" src="./icons/chevron-down.svg" alt="" aria-hidden="true" width="20" height="20"></summary>
-        <div class="inspection-details-body">
-          <h3>검사 항목별 확인 방법</h3>
-          <dl class="inspection-list">
-            <div><dt>공식 배너와 페이지네이션</dt><dd>공식 안내 문구와 상단 배치를 확인합니다(222·224쪽). 페이지네이션은 같은 목록에서 번호가 바뀌는 링크 등으로 찾아 탐색 영역, 목록 구조, 현재 페이지 표시를 확인합니다(333쪽).</dd></div>
-            <div><dt>입력란 이름과 이미지 대체텍스트</dt><dd>브라우저가 읽는 이름을 확인합니다. 입력란은 연결된 레이블 등 가이드에 허용된 방법을 인정하며 입력 힌트만 있으면 미준수입니다(695쪽). 이미지의 ALT는 누락과 공란을 구분하고, 장식용 표기가 확인되면 공란을 허용합니다. 이미지 용도가 불명확하면 검토가 필요합니다(420·422쪽).</dd></div>
-            <div><dt>글자와 배경의 명도 대비</dt><dd>일반 화면에서 일반 글자 4.5:1, 큰 글자 3:1을 적용합니다(122쪽). 단색은 색상값으로 계산하고, 이미지·그라데이션 배경은 분리해 읽을 수 있는 위치의 스크린샷 픽셀을 측정합니다. 배경이 움직이는 등 값이 불확실하거나 이미지에 글자가 합쳐진 경우에는 사람 확인이 필요합니다.</dd></div>
-            <div><dt>키보드와 클릭 동작</dt><dd>본문 바로가기는 목적지가 본문인지 확인한 뒤 Tab과 Enter로 초점 이동을 확인합니다(261쪽). 화면 안의 버튼은 최대 8개에서 초점 전후 픽셀을 비교합니다(519쪽). 탭·캐러셀의 전환, 펼침 영역의 열림·복원, 모달의 열기·닫기와 초점 복귀는 대표 조작으로 확인합니다. 연결이나 복합 표시를 확정하기 어려운 경우 검토가 필요합니다.</dd></div>
-          </dl>
-          <h3>판정과 준수율 읽는 법</h3>
-          <dl class="inspection-list">
-            <div><dt>준수 / 미준수</dt><dd>해당 페이지에서 확인한 세부 조건을 충족했거나, 위반 사례를 확인했습니다.</dd></div>
-            <div><dt>검토 필요 / 해당 없음 / 검사 오류</dt><dd>근거가 불충분하거나 예외 적용을 확인해야 하면 ‘검토 필요’, 검사한 화면에서 해당 유형을 찾지 못하면 ‘해당 없음’, 페이지를 열거나 측정하지 못하면 ‘검사 오류’입니다.</dd></div>
-            <div><dt>필수 / 권장 / 별도 검토</dt><dd>필수는 적용 조건에 해당할 때 요구되는 기준입니다. 권장과 별도 검토는 판정표에서 확인할 수 있습니다. URL마다 규칙 하나가 한 건이며, 비율은 필수 항목으로 계산합니다.</dd></div>
-            <div><dt>준수율 / 자동 확정률</dt><dd>필수 항목이 준수 8건, 미준수 2건, 검토 필요 10건이면 준수율은 확정된 10건 중 8건으로 80%입니다. 자동 확정률은 검토 필요를 포함한 20건 중 확정된 10건으로 50%입니다.</dd></div>
-          </dl>
-          <p class="inspection-note">납품 검수에는 검사한 URL과 함께 ‘검토 필요’ 항목, 기관별 예외, 모바일·로그인 등 별도 검수 결과를 확인하세요.</p>
+      <details class="inspection-details">
+        <summary><i>?</i>실제 검사 예시와 결과 읽는 법<span></span></summary>
+        <div class="audit-body">
+          <section><h3><b>01</b> 검사 항목별 확인 방법</h3>
+            <div class="audit-grid">
+              <article><h4><i>A</i>공식 배너와 페이지네이션</h4>
+                <ul><li>공식 안내 문구와 상단 배치를 확인합니다.</li><li>페이지네이션은 같은 목록에서 번호가 바뀌는 링크 등으로 찾아 탐색 영역, 목록 구조, 현재 페이지 표시를 확인합니다.</li></ul>
+                <footer><a href="./guides/krds-2025-08.pdf#page=222" target="_blank" rel="noopener">222·224쪽</a><a href="./guides/krds-2025-08.pdf#page=333" target="_blank" rel="noopener">333쪽</a></footer>
+              </article>
+              <article><h4><i>B</i>입력란 이름과 이미지 대체텍스트</h4>
+                <ul><li>브라우저가 읽는 이름을 확인합니다.</li><li>입력란은 연결된 레이블 등 가이드에 허용된 방법을 인정하며, 입력 힌트만 있으면 미준수입니다.</li><li>이미지 ALT는 누락과 공란을 구분합니다. 장식용 표기가 확인되면 공란을 허용하고, 용도가 불명확하면 검토가 필요합니다.</li></ul>
+                <footer><a href="./guides/krds-2025-08.pdf#page=695" target="_blank" rel="noopener">695쪽</a><a href="./guides/krds-2025-08.pdf#page=420" target="_blank" rel="noopener">420·422쪽</a></footer>
+              </article>
+              <article><h4><i>C</i>글자와 배경의 명도 대비</h4>
+                <p><strong>4.5:1</strong> 일반 글자　<strong>3:1</strong> 큰 글자</p>
+                <ul><li>단색은 색상값으로 계산하고, 이미지·그라데이션 배경은 읽을 수 있는 위치의 스크린샷 픽셀을 측정합니다.</li><li>배경이 움직이는 등 값이 불확실하거나 이미지에 글자가 합쳐진 경우 사람 확인이 필요합니다.</li></ul>
+                <footer><a href="./guides/krds-2025-08.pdf#page=122" target="_blank" rel="noopener">122쪽</a></footer>
+              </article>
+              <article><h4><i>D</i>키보드와 클릭 동작</h4>
+                <ul><li>본문 바로가기는 목적지가 본문인지 확인한 뒤 <kbd>Tab</kbd>과 <kbd>Enter</kbd>로 초점 이동을 확인합니다.</li><li>화면 안의 버튼은 최대 8개까지 초점 전후 픽셀을 비교합니다.</li><li>탭과 캐러셀 전환, 펼침과 복원, 모달 열기·닫기와 초점 복귀는 대표 조작으로 확인합니다. 확정이 어려우면 검토가 필요합니다.</li></ul>
+                <footer><a href="./guides/krds-2025-08.pdf#page=261" target="_blank" rel="noopener">261쪽</a><a href="./guides/krds-2025-08.pdf#page=519" target="_blank" rel="noopener">519쪽</a></footer>
+              </article>
+            </div>
+          </section>
+          <section class="audit-read"><h3><b>02</b> 판정과 준수율 읽는 법</h3>
+            <article><h4>판정 결과 5가지</h4>
+              <p><span class="badge pass">준수</span>해당 페이지에서 확인한 세부 조건을 충족했습니다.</p>
+              <p><span class="badge fail">미준수</span>위반 사례를 확인했습니다.</p>
+              <p><span class="badge review">검토 필요</span>근거가 불충분하거나 예외 적용을 확인해야 합니다.</p>
+              <p><span class="badge na">해당 없음</span>검사한 화면에서 해당 유형을 찾지 못했습니다.</p>
+              <p><span class="badge error">검사 오류</span>페이지를 열거나 측정하지 못했습니다.</p>
+            </article>
+            <article><h4>필수 / 권장 / 별도 검토</h4>필수는 적용 조건에 해당할 때 요구되는 기준입니다. 권장과 별도 검토는 판정표에서 확인할 수 있습니다. URL마다 규칙 하나가 한 건이며, 비율은 <strong>필수 항목</strong>으로 계산합니다.</article>
+            <article><h4>준수율 / 자동 확정률　<small>예시 · 필수 20건</small></h4>
+              <div class="sample-bar"><span class="pass">준수 8</span><span class="fail">2</span><span class="review">검토 필요 10</span></div>
+              <div class="sample-rates"><p><strong>80%</strong> 준수율 <small>확정 10건 중 준수 8건</small></p><p><strong>50%</strong> 자동 확정률 <small>전체 20건 중 확정 10건</small></p></div>
+            </article>
+            <article>납품 검수에는 검사한 URL과 함께 ‘검토 필요’ 항목, 기관별 예외, 모바일·로그인 등 별도 검수 결과를 확인하세요.</article>
+          </section>
         </div>
       </details>
     </section>
 
     </div>
     <div id="workspace" hidden>
-      <header class="stage-title">
-        <b id="stage-label"></b><h1 id="stage-name" tabindex="-1"></h1><p id="stage-intro"></p>
+      <div class="stage-head"><header class="stage-title">
+        <b>KRDS Inspector</b><h1 id="stage-name" tabindex="-1"></h1>
       </header>
       <nav id="progress" aria-label="검사 단계">
         <button type="button" data-step="scan-setup"><i>1</i><span>검사 설정<small></small></span></button>
         <button type="button" data-step="report" disabled><i>2</i><span>PDF 보고서<small></small></span></button>
         <button type="button" data-step="findings" disabled><i>3</i><span>문제 위치와 판정 근거<small></small></span></button>
-      </nav>
+      </nav></div>
     <section id="scan-setup" hidden aria-label="검사 설정">
       <form id="scan-form" class="split">
         <div class="box">
@@ -136,17 +157,18 @@
             </div>
             <button id="collect" class="button-secondary" type="button">페이지 수집</button>
           </div>
-          <p id="collect-hint" class="field-hint">같은 사이트에서 시작 페이지를 포함해 입력한 수까지 수집합니다. 1~50개를 입력할 수 있습니다.</p>
+          <p id="collect-hint" class="field-hint">같은 사이트에서 시작 페이지를 포함해 입력한 수까지 수집합니다.<br>1~50개를 입력할 수 있습니다.</p>
           <p id="collect-status" role="status"></p>
         </div>
         <div id="manual-targets" class="field" hidden>
           <label class="field-label" for="urls">검사 URL</label>
-          <textarea id="urls" rows="4" placeholder="https://www.example.go.kr" aria-describedby="urls-hint" required disabled></textarea>
+          <textarea id="urls" rows="6" placeholder="https://www.example.go.kr/about&#10;https://www.example.go.kr/notices" aria-describedby="urls-hint" required disabled></textarea>
           <p id="urls-hint" class="field-hint">한 줄에 하나씩, 최대 50개까지 입력할 수 있습니다.</p>
         </div>
         </div>
         <section id="collected" class="box" aria-labelledby="collected-heading">
-          <div class="toolbar"><h2 id="collected-heading">검사할 페이지 선택</h2><span id="selection-count" role="status"></span></div>
+          <div class="toolbar"><h2 id="collected-heading">검사 할 페이지 선택</h2><span id="selection-count" role="status"></span></div>
+          <p id="list-hint" hidden>검사에서 제외할 페이지는 체크를 해제하세요.</p>
           <div class="toolbar" id="list-tools" hidden>
             <input id="target-search" type="search" placeholder="페이지명·URL 검색" aria-label="페이지명 또는 URL 검색">
             <button id="toggle-targets" class="button-secondary" type="button">전체 해제</button>
@@ -156,7 +178,7 @@
         </section>
         <div class="form-foot">
           <a href="#overview-title" class="button-link">← 이전으로</a>
-          <p id="status" role="status"></p>
+          <p id="status" role="status"></p><span id="scan-info"></span>
           <div class="actions"><button id="scan" type="submit" disabled>검사 시작 <img class="icon" src="./icons/arrow-right.svg" alt="" aria-hidden="true" width="20" height="20"></button></div>
         </div>
       </form>
@@ -165,77 +187,65 @@
     <section id="report" hidden aria-label="PDF 보고서">
       <div class="split">
       <div class="box">
-      <h2>보고서 구성 설정</h2>
+      <h2>보고서 구성</h2>
       <fieldset id="report-options" class="report-options">
-        <legend>보고서 구성</legend>
+        <legend>구성방식</legend>
         <div class="report-modes">
-          <label><input type="radio" name="report-mode" value="combined" checked> 전체 URL 종합 · 요약 한 장</label>
-          <label><input type="radio" name="report-mode" value="per-url"> URL별 · 요약 각각 한 장</label>
+          <label><input type="radio" name="report-mode" value="combined" checked><span>전체 URL 종합 · 요약 한 장<small>모든 페이지의 준수율과 주요 미준수 항목을 1페이지로 압축합니다.</small></span></label>
+          <label><input type="radio" name="report-mode" value="per-url"><span>URL별 · 요약 각각 한 장<small>페이지별 요약과 문제 위치를 각각 한 장씩 배정합니다.</small></span></label>
         </div>
-        <label class="detail-option"><input id="report-detailed" type="checkbox"> 판정 상세 페이지 추가</label>
+        <label class="detail-option"><input id="report-detailed" type="checkbox"> 판정 상세 페이지 추가 <small>항목별 근거와 수정 권고</small></label>
+        <details class="extra"><summary>추가 자료</summary>
         <label class="detail-option"><input id="report-evidence" type="checkbox" aria-describedby="evidence-hint"> 실사 근거표 추가</label>
         <p id="evidence-hint" class="field-hint">페이지별 최종 주소, 검사 시각, 가이드 조항, 검사 조건과 실제 측정 기록을 첨부합니다. 해당 없음은 건수로 표시합니다.</p>
+        <a id="download-data" class="open-pdf" download>검사 원본 저장(JSON)</a></details>
       </fieldset>
       <dl id="metadata"><div><dt>프로젝트</dt><dd id="report-name"></dd></div><div><dt>검사 URL</dt><dd id="report-size"></dd></div><div><dt>예상 분량</dt><dd id="report-pages"></dd></div></dl>
       <div class="actions">
-        <button id="save-pdf" type="button">PDF 보고서 내려받기</button>
-        <button id="preview" type="button"><img class="icon" src="./icons/file-text.svg" alt="" aria-hidden="true" width="20" height="20"> PDF 미리보기</button>
+        <button id="save-pdf" type="button"><img class="icon" src="./icons/download.svg" alt=""> PDF 보고서 내려받기</button>
+        <button id="preview" type="button">미리보기 갱신</button>
         <a id="download" class="button-link" hidden><img class="icon" src="./icons/download.svg" alt="" aria-hidden="true" width="20" height="20"> PDF 저장</a>
         <a id="open-pdf" class="open-pdf" target="_blank" rel="noopener" hidden><img class="icon" src="./icons/external-link.svg" alt="" aria-hidden="true" width="20" height="20"> 새 탭에서 열기</a>
       </div>
-      <p id="report-status" role="status"></p>
-      <a id="download-data" class="open-pdf" download>검사 원본 저장(JSON)</a>
+      <p class="field-hint">PDF는 선택한 구성으로 저장됩니다.</p><p id="report-status" role="status"></p>
       </div>
       <div class="box summary-box">
-        <div class="toolbar"><h2>보고서 미리보기</h2>
-          <button id="summary-toggle" type="button" class="button-secondary" hidden>요약 보기</button>
+        <div class="toolbar"><h2>PDF 미리보기</h2>
+          <div class="segments" id="summary-tabs"><button id="cover-tab" type="button">표지 요약</button><button id="detail-tab" type="button">URL별 상세</button></div>
+          <button id="summary-toggle" type="button" hidden>요약 보기</button>
         </div>
         <div id="report-summary">
-          <p id="scan-result-note" role="status"></p>
-          <h3 id="summary-title"></h3>
+          <p id="scan-result-note" class="sr-only" role="status"></p>
+          <div id="summary-title"></div>
           <div id="metrics"></div>
-          <p class="field-hint">필수 항목 중 준수와 미준수로 확정된 건만 준수율에 반영합니다.</p>
           <div id="summary-rows"></div>
-          <div class="pager"><button id="prev-summary" aria-label="이전 요약">←</button><span id="summary-index"></span><button id="next-summary" aria-label="다음 요약">→</button></div>
+          <div class="paper-foot"><span>KRDS Inspector</span><span id="sheet-number"></span></div>
+          <div class="pager"><button id="prev-summary" aria-label="이전 요약">‹</button><span id="summary-index"></span><button id="next-summary" aria-label="다음 요약">›</button></div>
         </div>
       <div id="preview-pane" class="preview-pane" hidden>
         <iframe id="preview-frame" title="KRDS PDF 보고서 미리보기"></iframe>
       </div>
       </div>
       </div>
-      <div class="form-foot"><a href="#scan-setup" class="button-link">← 이전으로</a><a class="forward" href="#findings">문제 위치와 판정 근거 보기 →</a></div>
+      <div class="form-foot"><a href="#scan-setup" class="button-link">← 이전으로</a><span id="report-info"></span><a class="forward" href="#findings">문제 위치와 판정 근거 →</a></div>
     </section>
     <section id="findings" aria-label="문제 위치와 판정 근거" hidden>
       <div class="box">
-        <div class="toolbar"><h2>검사 페이지</h2><span id="page-index"></span>
-        <div class="pager"><button id="prev-page" aria-label="이전 페이지">←</button><button id="next-page" aria-label="다음 페이지">→</button></div></div>
-        <div class="findings-filters">
-          <div>
-            <label for="finding-page" class="sr-only">검사 페이지</label>
-            <select id="finding-page"></select>
-          </div>
-          <div>
-            <label for="finding-filter" class="sr-only">판정</label>
-            <select id="finding-filter">
-              <option value="issues">미준수·검토 필요·검사 오류</option>
-              <option value="FAIL">미준수</option>
-              <option value="REVIEW">검토 필요</option>
-              <option value="ERROR">검사 오류</option>
-              <option value="PASS">준수</option>
-              <option value="NA">해당 없음</option>
-              <option value="all">전체 판정</option>
-            </select>
-          </div>
+        <h2>검사 페이지 <small id="page-index"></small></h2>
+        <div class="page-selector">
+          <button id="prev-page" aria-label="이전 페이지">‹</button>
+          <select id="finding-page" aria-label="검사 페이지"></select>
+          <button id="next-page" aria-label="다음 페이지">›</button>
         </div>
         <div class="toolbar address"><a id="findings-url" class="findings-url" target="_blank" rel="noopener"></a>
         <button class="button-secondary" id="copy-url">주소 복사</button><a id="visit-url" class="button-link" target="_blank" rel="noopener noreferrer">열기 ↗</a></div>
+        <div id="filters" role="group" aria-label="판정 보기"><strong>판정 보기</strong></div>
         </div>
-        <p id="findings-count" role="status"></p>
         <div class="evidence-grid">
-          <ol id="finding-menu" class="box"></ol>
+          <section class="box"><h2>판정 항목 <small id="findings-count" role="status"></small></h2><ol id="finding-menu"></ol></section>
           <ol id="findings-list" class="box" aria-live="polite"></ol>
         </div>
-        <div class="form-foot"><a class="button-link" href="#report">← PDF 보고서</a><a href="#scan-setup" class="forward">검사 설정으로</a></div>
+        <div class="form-foot"><a class="button-link" href="#report">← PDF 보고서</a><span id="findings-info"></span><a href="#scan-setup" class="forward">새 검사 설정 ↻</a></div>
     </section>
     </div>
   </main>
@@ -309,8 +319,7 @@
       </footer>
     </div>
   </dialog>
-  <script type="module" src="./app.js?v=2.14.2"></script>
-  <script type="module" src="./audit-scope.js"></script>
+  <script type="module" src="./app.js?v=3"></script>
   <script type="module" src="./workflow-guide.js?v=2.14"></script>
 </body>
 </html>

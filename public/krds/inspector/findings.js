@@ -12,9 +12,10 @@ export function setupFindings() {
   const menu = document.querySelector('#finding-menu');
   const prev = document.querySelector('#prev-page');
   const next = document.querySelector('#next-page');
-  function selectPage(index) {
+  function selectPage(index, ruleId) {
+    if (ruleId) selected = 'issues';
     page.selectedIndex = index;
-    render();
+    render(ruleId);
   }
   prev.onclick = () => selectPage(page.selectedIndex - 1);
   next.onclick = () => selectPage(page.selectedIndex + 1);
@@ -32,7 +33,19 @@ export function setupFindings() {
   }
   copyButton(document.querySelector('#copy-url'),() => url.textContent);
   const page = document.querySelector('#finding-page');
-  const filter = document.querySelector('#finding-filter');
+  const filters = document.querySelector('#filters');
+  let selected = 'issues';
+  const buttons = new Map();
+  for (const status of ['all','issues','FAIL','REVIEW','ERROR','PASS','NA']) {
+    const button = element('button',statuses[status] || (status === 'issues' ? '확인 필요' : '전체'));
+    button.append(element('span','',status.toLowerCase()));
+    button.onclick = () => {
+      selected = status;
+      render();
+    };
+    buttons.set(status,button);
+    filters.append(button);
+  }
   const list = document.querySelector('#findings-list');
   const url = document.querySelector('#findings-url');
   const count = document.querySelector('#findings-count');
@@ -91,7 +104,7 @@ export function setupFindings() {
     container.append(row);
   }
 
-  function render() {
+  function render(ruleId) {
     list.replaceChildren();
     menu.replaceChildren();
     menu.scrollTop = 0;
@@ -106,15 +119,25 @@ export function setupFindings() {
     prev.disabled = index <= 0;
     next.disabled = index >= report.results.length - 1;
     document.querySelector('#page-index').textContent = (index + 1) + ' / ' + report.results.length;
-    const visible = result.findings.filter(row => filter.value === 'all' || row.status === filter.value ||
-      (filter.value === 'issues' && ['FAIL','REVIEW','ERROR'].includes(row.status)));
-    count.textContent = visible.length ? `${visible.length}개 항목` : '선택한 판정에 해당하는 항목이 없습니다.';
+    const totals = {all:result.findings.length, PASS:0, REVIEW:0, FAIL:0, NA:0, ERROR:0};
+    for (const row of result.findings) totals[row.status]++;
+    totals.issues = totals.FAIL + totals.REVIEW + totals.ERROR;
+    for (const [status,button] of buttons) {
+      button.lastElementChild.textContent = totals[status];
+      button.setAttribute('aria-pressed', String(status === selected));
+      button.disabled = status !== 'all' && !totals[status] && status !== selected;
+    }
+    document.querySelector('#findings-info').textContent = (result.title || result.url) +
+      ' · 미준수 ' + totals.FAIL + ' · 검토 필요 ' + totals.REVIEW + ' · 검사 오류 ' + totals.ERROR;
+    const visible = result.findings.filter(row => selected === 'all' || row.status === selected ||
+      (selected === 'issues' && ['FAIL','REVIEW','ERROR'].includes(row.status)));
+    count.textContent = visible.length || '선택한 항목 없음';
     menu.hidden = !!result.error || !visible.length;
     list.hidden = !result.error && !visible.length;
     if (result.error) {
       count.textContent = '페이지 검사 실패 · 비율 집계 제외';
       const card = element('li','','finding-card');
-      card.append(element('span','검사 오류','finding-badge error'),
+      card.append(element('span','검사 오류','badge error'),
         element('p',result.error,'finding-reason'),
         element('p',`요청 주소 ${result.url}`,'finding-evidence'),
         element('p',`${result.httpStatus ? 'HTTP ' + result.httpStatus + ' · ' : ''}${result.findings.length}개 항목의 판정을 보류했습니다.`,'finding-context'));
@@ -122,18 +145,19 @@ export function setupFindings() {
       return;
     }
 
+    const active = Math.max(0,visible.findIndex(row => row.ruleId === ruleId));
     for (const [position,finding] of visible.entries()) {
       const rule = rules.get(finding.ruleId);
       const card = element('li','','finding-card');
       const item = element('li');
       const button = element('button');
       const info = element('span',rule?.title || finding.ruleId);
-      info.append(element('small',[statuses[finding.status],levels[rule?.level],rule?.source.section].filter(Boolean).join(' · ')));
-      button.append(element('b',String(position + 1)),info);
-      button.setAttribute('aria-pressed',String(position === 0));
+      info.append(element('small',[levels[rule?.level],rule?.source.section].filter(Boolean).join(' · ')));
+      button.append(element('b',String(position + 1)),info,element('span',statuses[finding.status], 'badge ' + finding.status.toLowerCase()));
+      button.setAttribute('aria-pressed',String(position === active));
       item.append(button);
       menu.append(item);
-      card.hidden = position !== 0;
+      card.hidden = position !== active;
       button.onclick = () => {
         for (const other of menu.querySelectorAll('button')) other.setAttribute('aria-pressed',String(other === button));
         for (const child of list.children) child.hidden = child !== card;
@@ -141,7 +165,7 @@ export function setupFindings() {
         if (matchMedia('(max-width:800px)').matches) list.scrollIntoView({block:'start'});
       };
       const heading = element('div','','finding-heading');
-      heading.append(element('span',statuses[finding.status], 'finding-badge ' + finding.status.toLowerCase()),
+      heading.append(element('span',statuses[finding.status], 'badge ' + finding.status.toLowerCase()),
         element('h3',rule?.title ?? finding.ruleId));
       if (rule?.source?.pages && /^https?:\/\//i.test(rule.source.url)) {
         const source = element('a',`KRDS ${rule.source.pages}쪽`,'finding-source');
@@ -152,21 +176,21 @@ export function setupFindings() {
       }
       card.append(heading);
       if (rule?.level) card.append(element('p',`${levels[rule.level]} · ${rule.source.section}`,'finding-context'));
-      card.append(element('h4','판정 근거'),element('p',finding.summary,'finding-reason'));
+      card.append(element('h4','판정 근거 및 수정 권고'),element('p',finding.summary,'finding-reason'));
       if (finding.observations && !finding.summary.startsWith('대상 ')) {
         const obs = finding.observations;
         card.append(element('p',`대상 ${obs.candidates} · 충족 ${obs.passed} · 미충족 ${obs.failed} · 확인 필요 ${obs.review}`,'finding-context'));
       }
       if (rule?.appliesWhen && rule.method) {
-        const criteria = element('details','','finding-criteria');
+        const criteria = element('section','','finding-criteria');
         const conditions = element('p');
         conditions.append(element('strong','적용 대상'), ` ${rule.appliesWhen}`);
         const method = element('p');
         method.append(element('strong','확인 방법'), ` ${rule.method}`);
-        criteria.append(element('summary','적용 대상·확인 방법·한계'),conditions,method);
+        criteria.append(element('h4','적용 대상 · 확인 방법 · 한계'),conditions,method);
         if (rule.limitations) {
           const limitations = element('p');
-          limitations.append(element('strong','판정 범위'), ` ${rule.limitations}`);
+          limitations.append(element('strong','한계'), ` ${rule.limitations}`);
           criteria.append(limitations);
         }
         card.append(criteria);
@@ -187,8 +211,7 @@ export function setupFindings() {
     }
   }
 
-  page.addEventListener('change',render);
-  filter.addEventListener('change',render);
+  page.addEventListener('change',() => selectPage(page.selectedIndex));
   return {
     selectPage,
     clear() {
@@ -204,7 +227,7 @@ export function setupFindings() {
         option.value = String(index);
         page.append(option);
       });
-      filter.value = 'issues';
+      selected = 'issues';
       if (data.audit?.catalog) {
         rules.clear();
         for (const rule of data.audit.catalog) rules.set(rule.id,rule);

@@ -109,7 +109,8 @@ main.shell:has(#home:not([hidden])) { width:100%; max-width:none; padding:0 }
   background:#ffdb43;
   border:2px solid;
 }
-.landing-links button::before { background:var(--pink) }
+.landing-links :is(a,button)::before {display:grid;place-items:center;color:var(--ink);content:"↓";font-size:14px}
+.landing-links button::before {content:"▶";font-size:10px;background:var(--pink)}
 .landing-links :is(a,button):hover { background:var(--ink); color:white }
 .landing-steps {
   display:grid;
