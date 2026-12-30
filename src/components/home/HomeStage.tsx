@@ -71,6 +71,7 @@ export default function HomeStage({ children }: { children: ReactNode }) {
         <div className="anatomy" aria-hidden="true">
           <i className="diamond back" />
           <i className="diamond front" />
+          <img className="link" src="/ucs/anatomy-line.svg" alt="" width={37.8} height={130} />
           <span className="planning">planning</span>
           <span className="design">design</span>
           <span className="publishing">publishing</span>

@@ -232,6 +232,8 @@ body.tool-marquee,body.tool-pen{cursor:crosshair}
 .anatomy .diamond{position:absolute; top:0; width:73.9%; aspect-ratio:1; border:3px solid var(--ink); rotate:45deg}
 .anatomy .diamond.back{left:36.9%; background:white}
 .anatomy .diamond.front{left:63.1%; background:#ffede5}
+/* 버튼 세 개를 잇는 점선 — 첫 버튼과 마지막 버튼 중심을 연결 */
+.anatomy .link{position:absolute; z-index:1; left:calc(43.7% + 50px); top:32.3%; width:7.3%; height:35.4%; max-width:none; pointer-events:none}
 .anatomy span{position:absolute; z-index:2; display:flex; align-items:center; gap:.45em; height:10.6%; padding:0 .7em 0 .55em;
   background:#fff; border:2.5px solid var(--ink); border-radius:99px; font-size:clamp(12px, 1.05vw, 18px); font-weight:800; letter-spacing:-.02em}
 .anatomy span::before{content:''; width:.7em; height:.7em; border:2px solid var(--ink); border-radius:50%; background:var(--c)}
@@ -291,7 +293,6 @@ body.tool-marquee,body.tool-pen{cursor:crosshair}
   .stage .abox-3{left:44.5vw;top:61vh}
   .stage .f-c .palette{left:-.78vw}
   .stage .deco-3{top:22vh;left:72vw}
-  .stage .anatomy::before{content:"";position:absolute;left:60%;top:34%;height:33%;border-left:1.5px dashed var(--ink);rotate:-15deg}
 
 
 }
@@ -320,7 +321,7 @@ body.tool-marquee,body.tool-pen{cursor:crosshair}
   .stage .anatomy .planning{left:48%}
   .stage .anatomy .design{left:51.7%}
   .stage .anatomy .publishing{left:55.4%}
-  .stage .anatomy::before{left:67%}
+  .stage .anatomy .link{left:63.85%;top:31.85%;width:7.7%;height:36.1%}
   .stage .edge-arrow.r{top:54vh}
   #ctR{top:51vh}
 }
