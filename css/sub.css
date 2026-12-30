@@ -73,8 +73,25 @@ button.card{width:100%}
 /* ==========================================================================
    2. Project
    ========================================================================== */
-.count-line{margin:8px 0 22px; padding:0 var(--pad); color:#888; font-size:13px; font-weight:700}
+/* 목록 위 도구 줄 — 왼쪽 개수, 오른쪽 연도 선택·정렬 */
+.project-bar{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px 16px; margin:8px 0 22px; padding:0 var(--pad)}
+.count-line{color:#888; font-size:13px; font-weight:700; white-space:nowrap}
 .count-line b{color:var(--ink)}
+.project-sort{display:flex; align-items:center; gap:8px; margin-left:auto}
+.project-sort select,.sort-order{height:38px; background:#fff; border:2.5px solid var(--ink); border-radius:99px; font-size:13px; font-weight:800; letter-spacing:-.01em}
+.project-sort select{appearance:none; padding:0 36px 0 16px; color:var(--ink); font-family:inherit; cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%23141414' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 1.5 6 6l4.5-4.5'/%3E%3C/svg%3E");
+  background-repeat:no-repeat; background-position:right 14px center; background-size:12px 8px; transition:background-color .15s}
+.project-sort select:hover{background-color:#f3f3f3}
+.project-sort select.on{background-color:var(--sc)}
+.project-sort option{background:#fff; color:var(--ink)}
+.sort-order{display:flex; overflow:hidden}
+.sort-order button{padding:0 14px; white-space:nowrap; transition:background-color .15s}
+.sort-order button + button{border-left:2.5px solid var(--ink)}
+.sort-order button:hover{background:#f3f3f3}
+.sort-order button[aria-pressed="true"]{background:var(--ink); color:#fff}
+.project-sort select:focus-visible{outline:none; box-shadow:3px 3px 0 var(--ink)}
+.sort-order button:focus-visible{outline:3px solid var(--blue); outline-offset:-5px}
 
 .project-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(20px,2.1vw,40px) clamp(18px,2.9vw,56px);padding:8px var(--pad) 56px}
 .project-grid .pj{display:flex;flex-direction:column;aspect-ratio:320/386;padding:12px;min-width:0;border:3px solid var(--ink);border-radius:36px;box-shadow:8px 8px var(--ink);overflow:hidden}
@@ -88,6 +105,11 @@ button.card{width:100%}
 @media(max-width:1100px){.project-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:780px){.project-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 18px}}
 @media(max-width:540px){
+  .project-bar{column-gap:8px}
+  .project-sort{gap:6px}
+  .project-sort select,.sort-order{height:36px; font-size:12px}
+  .project-sort select{padding:0 28px 0 11px; background-position:right 10px center; background-size:10px 7px}
+  .sort-order button{padding:0 10px}
   .project-grid .pj{padding:5px;border-radius:20px;box-shadow:5px 5px var(--ink)}
   .project-grid .pj:is(:hover,:focus-visible){box-shadow:8px 8px var(--ink)}
   .pj .thumb{border-radius:15px}

@@ -2,7 +2,7 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { imageUrl, projectUrl, type Project } from "@/lib/project";
-import { projectCode, TargetIcon, typeStyle } from "./ProjectBadge";
+import { TargetIcon, typeStyle } from "./ProjectBadge";
 import styles from "./ProjectDialog.module.css";
 
 function Board({ name, file }: { name: string; file: string }) {
@@ -33,13 +33,14 @@ function Board({ name, file }: { name: string; file: string }) {
 
 interface ProjectDialogProps {
   projects: Project[];
+  codeOf: (project: Project) => string;
   start: number;
   onClose: () => void;
 }
 
 const mobileQuery = "(max-width: 760px)";
 
-export function ProjectDialog({ projects, start, onClose }: ProjectDialogProps) {
+export function ProjectDialog({ projects, codeOf, start, onClose }: ProjectDialogProps) {
   const dialog = useRef<HTMLDialogElement>(null);
   const side = useRef<HTMLElement>(null);
   const [index, setIndex] = useState(start);
@@ -96,7 +97,7 @@ export function ProjectDialog({ projects, start, onClose }: ProjectDialogProps) 
       <div className="doc-win" id="docWin">
         <aside className="doc-side" ref={side}>
           <div className="doc-ctrl">
-            <span className="code"><TargetIcon type={project.ty} />{projectCode(projects.length, index)}</span>
+            <span className="code"><TargetIcon type={project.ty} />{codeOf(project)}</span>
             <span className="sp" />
             <button data-step="-1" aria-label="이전 프로젝트" onClick={() => step(-1)}>←</button>
             <button data-step="1" aria-label="다음 프로젝트" onClick={() => step(1)}>→</button>

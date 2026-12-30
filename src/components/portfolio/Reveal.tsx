@@ -7,11 +7,13 @@ export function Reveal({
   id,
   className,
   count,
+  revision,
 }: {
   children: ReactNode;
   id?: string;
   className?: string;
   count?: number;
+  revision?: string;
 }) {
   const container = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -28,7 +30,7 @@ export function Reveal({
       observer.observe(item);
     });
     return () => observer.disconnect();
-  }, [count]);
+  }, [count, revision]);
 
   return <div ref={container} id={id} className={className}>{children}</div>;
 }

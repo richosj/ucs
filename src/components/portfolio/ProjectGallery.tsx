@@ -10,6 +10,13 @@ import { statistics } from "./statistics";
 
 const PAGE_SIZE = 20;
 
+const SORT_ORDERS = [
+  { value: "newest", label: "최신순" },
+  { value: "oldest", label: "오래된순" },
+] as const;
+
+type SortOrder = (typeof SORT_ORDERS)[number]["value"];
+
 function sizeThumbnail(img: HTMLImageElement | null) {
   if (img && img.naturalWidth > img.naturalHeight) {
     img.parentElement?.style.setProperty("--cover", `url("${img.src}")`);
@@ -59,7 +66,9 @@ function Inspector({ project, code, position }: { project: Project; code: string
 }
 
 export function ProjectGallery({ projects }: { projects: Project[] }) {
-  const [shown, setShown] = useState(() => Math.min(PAGE_SIZE, projects.length));
+  const [limit, setLimit] = useState(PAGE_SIZE);
+  const [year, setYear] = useState("");
+  const [order, setOrder] = useState<SortOrder>("newest");
   const [inspected, setInspected] = useState<ReturnType<typeof cardPosition>>();
   const [opened, setOpened] = useState<number | null>(null);
   const first = useRef<HTMLButtonElement>(null);
@@ -73,12 +82,37 @@ export function ProjectGallery({ projects }: { projects: Project[] }) {
       range.replaceAll(" ", ""),
     ];
   }, [count, clients, range]);
-  const next = Math.min(shown + PAGE_SIZE, projects.length);
+  // Codes stay attached to each project when the list is filtered or reordered.
+  const codes = useMemo(
+    () => new Map(projects.map((project, index) => [project.id, projectCode(projects.length, index)])),
+    [projects],
+  );
+  const codeOf = (project: Project) => codes.get(project.id) ?? "";
+  const years = useMemo(
+    () => [...new Set(projects.map((project) => project.y).filter(Boolean))].sort().reverse(),
+    [projects],
+  );
+  const list = useMemo(() => {
+    // The source list is newest first; reversing also flips the order within a year.
+    const sorted = [...projects].sort((a, b) => b.y.localeCompare(a.y));
+    if (order === "oldest") sorted.reverse();
+    return year ? sorted.filter((project) => project.y === year) : sorted;
+  }, [projects, year, order]);
+  const shown = Math.min(limit, list.length);
+  const next = Math.min(shown + PAGE_SIZE, list.length);
   const active = inspected?.index ?? 0;
+
+  function arrange(nextYear: string, nextOrder: SortOrder) {
+    if (nextYear === year && nextOrder === order) return;
+    setYear(nextYear);
+    setOrder(nextOrder);
+    setLimit(PAGE_SIZE);
+    setInspected(undefined);
+  }
 
   useEffect(() => {
     if (first.current) setInspected(cardPosition(0, first.current));
-  }, [projects]);
+  }, [list]);
 
   return (
     <>
@@ -89,19 +123,41 @@ export function ProjectGallery({ projects }: { projects: Project[] }) {
           {firstYear && `${firstYear}년부터 지금까지, `}공공과 기업의 서비스를 사용자 중심으로 다시 설계해 온 기록입니다.<br />
           {projects.length ? "카드를 눌러 프로젝트를 열어보세요." : "등록된 프로젝트가 없습니다."}
         </p>
-        {projects[active] && (
+        {list[active] && (
           <Inspector
-            project={projects[active]}
-            code={projectCode(projects.length, active)}
+            project={list[active]}
+            code={codeOf(list[active])}
             position={inspected?.position}
           />
         )}
       </section>
-      <p className="count-line" id="count" aria-live="polite">
-        <b>{projects.length}</b>개 중 <b>{shown}</b>개
-      </p>
-      <Reveal className="project-grid" id="grid" count={shown}>
-        {projects.slice(0, shown).map((project, index) => {
+      <div className="project-bar">
+        <p className="count-line" id="count" aria-live="polite">
+          <b>{list.length}</b>개 중 <b>{shown}</b>개
+        </p>
+        {projects.length > 0 && (
+          <div className="project-sort">
+            <select
+              aria-label="연도 선택"
+              value={year}
+              className={year ? "on" : undefined}
+              onChange={(e) => arrange(e.target.value, order)}
+            >
+              <option value="">전체 연도</option>
+              {years.map((value) => <option key={value} value={value}>{value}년</option>)}
+            </select>
+            <div className="sort-order" role="group" aria-label="연도 정렬">
+              {SORT_ORDERS.map(({ value, label }) => (
+                <button key={value} type="button" aria-pressed={order === value} onClick={() => arrange(year, value)}>
+                  {label}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+      <Reveal className="project-grid" id="grid" count={shown} revision={`${year}-${order}`}>
+        {list.slice(0, shown).map((project, index) => {
           const src = imageUrl(project.img);
           return (
             <button
@@ -135,12 +191,12 @@ export function ProjectGallery({ projects }: { projects: Project[] }) {
         })}
       </Reveal>
       <div className="more-wrap">
-        <button className="more" id="more" hidden={shown >= projects.length} onClick={() => setShown(next)}>
+        <button className="more" id="more" hidden={shown >= list.length} onClick={() => setLimit(next)}>
           더 보기 +{next - shown}
         </button>
       </div>
-      {opened !== null && projects[opened] && (
-        <ProjectDialog projects={projects} start={opened} onClose={() => setOpened(null)} />
+      {opened !== null && list[opened] && (
+        <ProjectDialog projects={list} codeOf={codeOf} start={opened} onClose={() => setOpened(null)} />
       )}
     </>
   );

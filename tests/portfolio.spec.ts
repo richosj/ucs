@@ -50,6 +50,48 @@ test("프로젝트 정보, 상세 이동, 닫기와 연도 구분 없는 더 보
   await expect(page.locator(".year-h")).toHaveCount(0);
 });
 
+test("프로젝트 목록을 연도별로 정렬하고 고르기", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/ucs/projects");
+  const cards = page.locator("#grid .pj");
+  const total = page.locator("#count b").first();
+  const yearSelect = page.getByLabel("연도 선택");
+  const oldest = page.getByRole("button", { name: "오래된순" });
+  const years = (await yearSelect.locator("option").allTextContents()).slice(1).map((text) => text.replace("년", ""));
+  const all = await total.innerText();
+  const firstName = await cards.first().locator("h4").innerText();
+  await expect(page.locator("#piYear")).toHaveText(years[0]);
+  await expect(page.locator("#piXY")).toContainText("X");
+
+  await page.locator("#more").click();
+  await oldest.click();
+  await expect(oldest).toHaveAttribute("aria-pressed", "true");
+  await expect(cards).toHaveCount(20);
+  await expect(cards.first()).toHaveClass(/\bin\b/);
+  await expect(page.locator("#piYear")).toHaveText(years.at(-1)!);
+  await expect(page.locator("#piCode")).toHaveText("P-001");
+  const secondName = await cards.nth(1).locator("h4").innerText();
+  await cards.first().click();
+  const detail = page.getByRole("dialog", { name: "프로젝트 상세" });
+  await expect(detail.locator(".code")).toHaveText("P-001");
+  await page.keyboard.press("ArrowRight");
+  await expect(detail.locator("h2")).toHaveText(secondName);
+  await expect(detail.locator(".code")).toHaveText("P-002");
+  await page.keyboard.press("Escape");
+
+  await yearSelect.selectOption(years[1]);
+  await expect(page.locator("#piYear")).toHaveText(years[1]);
+  await expect(cards.first()).toHaveClass(/\bin\b/);
+  expect(Number(await total.innerText())).toBeLessThan(Number(all));
+  await cards.last().focus();
+  await expect(page.locator("#piYear")).toHaveText(years[1]);
+
+  await yearSelect.selectOption("");
+  await page.getByRole("button", { name: "최신순" }).click();
+  await expect(total).toHaveText(all);
+  await expect(cards.first().locator("h4")).toHaveText(firstName);
+});
+
 test("모바일에서 홈과 공통 메뉴를 통해 공개 화면 이동", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ reducedMotion: "reduce" });
